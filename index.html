@@ -170,6 +170,8 @@
     body.brand .login-sep { color: rgba(255,255,255,.8); }
     body.brand .login-sep span { background: rgba(255,255,255,.4); }
     body.brand .login-btn { background: #fff; color: #17304d; }
+    body.brand .login-msg.ok { color: #fff; }
+    body.brand .login-msg.err { color: #ffe1e1; }
 
     /* ===== Écran de démarrage (ouverture continue depuis l'icône) ===== */
     #splash { position: fixed; inset: 0; z-index: 9999; overflow: hidden;
@@ -256,7 +258,7 @@ const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
 
 const APP_URL = window.location.origin + window.location.pathname;
-const VERSION = "V7.08";
+const VERSION = "V7.09";
 
 // Mode aperçu (test) : ?preview=itfr (italien), ?preview=frit (français), ?preview=pick (écran de choix)
 // En aperçu, AUCUNE sauvegarde n'est faite : les données du compte ne sont jamais modifiées.
@@ -1370,6 +1372,7 @@ async function sendLoginLink() {
     } else {
       msg.textContent = t("login_error", (err && err.message ? err.message : t("login_cannot_send")));
     }
+  } finally {
     btn.disabled = false; btn.textContent = t("login_send");
   }
 }

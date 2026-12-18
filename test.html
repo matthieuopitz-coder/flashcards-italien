@@ -127,9 +127,6 @@
     .login-btn:disabled { opacity: 0.6; cursor: wait; }
     .login-sep { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; color: #bbb; font-size: 13px; }
     .login-sep span { flex: 1; height: 1px; background: #ddd; }
-    .login-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
-    .login-tab { flex: 1; padding: 11px 0; border-radius: 10px; border: none; font-size: 14.5px; font-weight: 600; cursor: pointer; background: #eef0f3; color: #555; transition: background .15s, color .15s; }
-    .login-tab.active { background: var(--primary); color: #fff; }
     .btn-google { width: 100%; padding: 13px 0; border-radius: 12px; border: 1px solid #ccc; background: #fff; color: #333; font-size: 16px; font-weight: 600; cursor: pointer; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; }
     .btn-google:disabled { opacity: 0.6; cursor: wait; }
     .g-logo { width: 18px; height: 18px; flex-shrink: 0; }
@@ -175,8 +172,6 @@
     body.brand .login-btn { background: #fff; color: #17304d; }
     body.brand .login-msg.ok { color: #fff; }
     body.brand .login-msg.err { color: #ffe1e1; }
-    body.brand .login-tab { background: rgba(255,255,255,.18); color: rgba(255,255,255,.9); }
-    body.brand .login-tab.active { background: #fff; color: #17304d; }
 
     /* ===== Écran de démarrage (ouverture continue depuis l'icône) ===== */
     #splash { position: fixed; inset: 0; z-index: 9999; overflow: hidden;
@@ -219,6 +214,67 @@
       #splash .sp-sq { display: none; }
       #splash .splash-title, #splash #sp-fr, #splash #sp-it { animation: none; opacity: 1; transform: none; }
     }
+
+  /* ===== vars manquantes + exercices (V8.09) ===== */
+  :root { --ink:#17304d; --warn:#E08A1E; }
+  #root .homebtn { display:block; margin:0 auto 12px; padding:6px 14px; border-radius:18px; border:1.5px solid rgba(255,255,255,.5); background:rgba(255,255,255,.14); color:#fff; font-size:13px; font-weight:600; cursor:pointer; }
+  .hub-day { text-align:center; color:rgba(255,255,255,.9); font-size:13px; margin:2px 0 20px; }
+  .hub-tiles { display:flex; flex-direction:column; gap:14px; }
+  .hub-tile { display:flex; flex-direction:column; align-items:flex-start; gap:3px; text-align:left; width:100%; background:#fff; border:none; border-radius:18px; padding:20px; box-shadow:0 10px 28px rgba(0,0,0,.15); cursor:pointer; }
+  .hub-tile:active { transform:translateY(1px); }
+  .hub-tile .ht-emo { font-size:30px; line-height:1.1; }
+  .hub-tile .ht-main { font-size:18px; font-weight:700; color:var(--ink); }
+  .hub-tile .ht-sub { font-size:13px; color:#8a97a8; }
+  #exroot { width:100%; }
+  #exroot .ex-head { text-align:center; color:#fff; margin-bottom:14px; }
+  #exroot .ex-title { font-size:22px; font-weight:500; }
+  #exroot .ex-sub { font-size:12.5px; opacity:.88; margin-top:2px; }
+  #exroot .ex-hint { text-align:center; color:rgba(255,255,255,.8); font-size:11.5px; margin:-4px 0 10px; }
+  #exroot .ex-tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-bottom:10px; }
+  #exroot .ex-tab { padding:7px 13px; border-radius:20px; border:none; cursor:pointer; font-size:13.5px; font-weight:500; background:transparent; color:rgba(255,255,255,.82); transition:all .18s; }
+  #exroot .ex-tab.ex-on { background:rgba(255,255,255,.96); color:var(--ink); }
+  #exroot .ex-tab.dim { opacity:.45; }
+  #exroot .revrow { display:flex; justify-content:center; margin-bottom:18px; }
+  #exroot .revbtn { padding:7px 18px; border-radius:20px; cursor:pointer; font-size:13.5px; font-weight:600; background:rgba(255,255,255,.18); color:#fff; border:1.5px solid rgba(255,255,255,.5); }
+  #exroot .revbtn.ex-on { background:#f3ecdd; color:#9a7524; border-color:#f3ecdd; }
+  #exroot .ex-card { background:#fff; border:2.5px solid #d9dfe6; border-radius:16px; padding:22px 20px 18px; box-shadow:0 12px 34px rgba(0,0,0,.16); transition:border-color .2s, box-shadow .2s; }
+  #exroot .ex-card.good { border-color:var(--success); box-shadow:inset 0 0 26px 3px rgba(0,146,70,.42); }
+  #exroot .ex-card.near { border-color:var(--warn); box-shadow:inset 0 0 26px 3px rgba(224,138,30,.42); }
+  #exroot .ex-card.bad { border-color:var(--danger); box-shadow:inset 0 0 26px 3px rgba(206,43,55,.40); }
+  #exroot .scoreline { display:flex; justify-content:space-between; align-items:center; font-size:12.5px; color:#8a97a8; margin-bottom:16px; }
+  #exroot .scoreline b { color:var(--ink); font-weight:700; }
+  #exroot .sentence { font-size:19px; line-height:1.9; text-align:center; margin:4px 0 18px; color:var(--ink); }
+  #exroot .sentence .inf { color:#9aa6b4; font-style:italic; font-size:15px; }
+  #exroot .blank-input { font:inherit; font-size:18px; text-align:center; font-weight:700; color:var(--ink); -webkit-text-fill-color:var(--ink); border:none; border-bottom:2.5px solid #c2ccd6; background:transparent; min-width:80px; max-width:200px; width:130px; padding:2px 4px; outline:none; }
+  #exroot .blank-input:focus { border-bottom-color:#7c8794; }
+  #exroot .blank-input.res-ok { color:var(--success); -webkit-text-fill-color:var(--success); border-bottom-color:var(--success); }
+  #exroot .blank-input.res-near { color:var(--warn); -webkit-text-fill-color:var(--warn); border-bottom-color:var(--warn); }
+  #exroot .blank-input.res-ko { color:var(--danger); -webkit-text-fill-color:var(--danger); border-bottom-color:var(--danger); }
+  #exroot .feedback { font-size:14.5px; line-height:1.5; margin-bottom:14px; min-height:1px; color:var(--ink); }
+  #exroot .feedback .sol { font-weight:700; }
+  #exroot .feedback.bad .sol { color:var(--danger); }
+  #exroot .feedback .note { display:block; margin-top:6px; font-size:12.5px; color:#8a97a8; }
+  #exroot .feedback .xnote { display:block; margin-top:6px; font-size:13px; color:#2a6b45; }
+  #exroot .feedback .xnote b { color:#17304d; }
+  #exroot .btn { width:100%; border:none; cursor:pointer; font-size:16px; font-weight:600; border-radius:12px; padding:14px 0; }
+  #exroot .btn-primary { background:var(--primary); color:#fff; }
+  #exroot .btn-primary:active { transform:translateY(1px); }
+  #exroot .btn-secondary { width:100%; margin-top:10px; background:#fff; color:#7c8794; border:1.5px solid #d7dde3; border-radius:12px; padding:12px 0; font-size:14.5px; font-weight:600; cursor:pointer; }
+  #exroot .btn-secondary:active { background:#f5f7f9; }
+  #exroot .consigne { text-align:center; color:rgba(255,255,255,.88); font-size:13px; margin:16px 4px 12px; line-height:1.45; }
+  #exroot .rappel { background:#fff; border:1px solid #cfd8e0; border-radius:14px; overflow:hidden; }
+  #exroot .rappel .ex-sum { list-style:none; cursor:pointer; padding:13px 16px; font-size:14.5px; font-weight:600; color:var(--ink); display:flex; align-items:center; justify-content:space-between; }
+  #exroot .rappel .ex-sum::-webkit-details-marker { display:none; }
+  #exroot .rappel .ex-sum .chev { transition:transform .2s; color:#9aa6b4; font-size:13px; }
+  #exroot .rappel[open] .ex-sum .chev { transform:rotate(90deg); }
+  #exroot .ex-rbody { padding:2px 16px 15px; border-top:1px solid #eef1f4; }
+  #exroot .rap-title { font-size:12.5px; color:#8a97a8; margin:12px 0 8px; }
+  #exroot .rap-grid { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; font-size:14.5px; }
+  #exroot .rap-grid .p { color:#6b7786; }
+  #exroot .rap-grid .e { font-weight:700; color:var(--ink); }
+  #exroot .rap-line { font-size:13px; line-height:1.55; color:#55616f; margin-top:10px; }
+  #exroot .rap-line b { color:var(--ink); }
+
   </style>
 </head>
 <body>
@@ -263,7 +319,7 @@ const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
 
 const APP_URL = window.location.origin + window.location.pathname;
-const VERSION = "V7.08";
+const VERSION = "V8.09";
 
 // Mode aperçu (test) : ?preview=itfr (italien), ?preview=frit (français), ?preview=pick (écran de choix)
 // En aperçu, AUCUNE sauvegarde n'est faite : les données du compte ne sont jamais modifiées.
@@ -381,11 +437,6 @@ var UI = {
     logout_confirm:"Se déconnecter ? Tes cartes sont sauvegardées dans le cloud.",
     loading:"Chargement de tes cartes...",
     login_subtitle:"Connecte-toi pour retrouver tes cartes sur tous tes appareils.",
-    login_tab_login:"Se connecter", login_tab_signup:"Créer un compte",
-    login_subtitle_login:"Retrouve tes cartes sur tous tes appareils. La connexion reste active : le lien email n'est demandé que sur un nouvel appareil.",
-    login_subtitle_signup:"Crée ton compte pour sauvegarder et synchroniser tes cartes sur tous tes appareils.",
-    login_google_signup:"S'inscrire avec Google",
-    login_send_signup:"Recevoir le lien d'inscription",
     login_google:"Se connecter avec Google", login_or_email:"ou par email",
     login_email_ph:"ton@email.com",
     login_gmail_hint:"💡 Tu as une adresse Gmail ? Utilise plutôt le bouton <b>« Se connecter avec Google »</b> ci-dessus : c'est instantané et sans attente.",
@@ -449,11 +500,6 @@ var UI = {
     logout_confirm:"Disconnettersi? Le tue carte sono salvate nel cloud.",
     loading:"Caricamento delle tue carte...",
     login_subtitle:"Accedi per ritrovare le tue carte su tutti i tuoi dispositivi.",
-    login_tab_login:"Accedi", login_tab_signup:"Crea un account",
-    login_subtitle_login:"Ritrova le tue carte su tutti i tuoi dispositivi. L'accesso resta attivo: il link email serve solo su un nuovo dispositivo.",
-    login_subtitle_signup:"Crea il tuo account per salvare e sincronizzare le tue carte su tutti i tuoi dispositivi.",
-    login_google_signup:"Registrati con Google",
-    login_send_signup:"Ricevere il link di registrazione",
     login_google:"Accedi con Google", login_or_email:"o tramite email",
     login_email_ph:"tua@email.com",
     login_gmail_hint:"💡 Hai un indirizzo Gmail? Usa piuttosto il pulsante <b>« Accedi con Google »</b> qui sopra: è immediato e senza attese.",
@@ -544,6 +590,7 @@ var reviewMode = false;
 var studyFilter = "all";
 var currentUser = null;
 var syncState = "";
+var activity = "cards";
 
 // ===== Compteurs journaliers =====
 function todayKey() {
@@ -585,7 +632,7 @@ async function saveToCloud() {
   if (!currentUser || PREVIEW) return;
   try {
     await setDoc(doc(db, "users", currentUser.uid), {
-      cards: cards, scores: scores, mode: MODE, updated: Date.now()
+      cards: cards, scores: scores, mode: MODE, exercises: exProgress, updated: Date.now()
     });
     syncState = t("sync_saved");
     updateSyncStatus();
@@ -614,6 +661,7 @@ async function loadFromCloud() {
         ? { known: data.mode.known, learn: data.mode.learn }
         : { known: "fr", learn: "it" };   // comptes existants = FR→IT
       nextId = cards.length ? Math.max.apply(null, cards.map(function(c){ return c.id; })) + 1 : 1;
+      exProgress = normalizeEx(data.exercises); window.exProgress = exProgress;
       saveLocal();
       return { needsPicker:false };
     } else {
@@ -629,6 +677,7 @@ async function loadFromCloud() {
     cards = (lr && Array.isArray(lr)) ? lr.map(normalizeCard) : INITIAL_CARDS.map(normalizeCard);
     try { scores = JSON.parse(localStorage.getItem(localScoresKey()) || "{}"); } catch (e) { scores = {}; }
     MODE = { known: "fr", learn: "it" };
+    exProgress = defaultEx(); window.exProgress = exProgress;
     nextId = cards.length ? Math.max.apply(null, cards.map(function(c){ return c.id; })) + 1 : 1;
     return { needsPicker:false };
   }
@@ -713,6 +762,8 @@ function buildDeck() {
 
 // ===== Rendu principal =====
 function render() {
+  if (activity === "home") { renderHome(); return; }
+  if (activity === "exercises") { if (window.EX) window.EX.open(); return; }
   var savedScroll = {};
   var al = document.getElementById("active-list");
   var ml = document.getElementById("mastered-list");
@@ -730,6 +781,7 @@ function render() {
 
   var html = "";
   html += "<h2>" + appTitle() + "</h2>";
+  if (MODE.learn === "it") html += "<button class='homebtn' onclick='goHome()'>\u2190 Accueil</button>";
   html += "<div class='tabs'>";
   html += "<button class='tab " + (view==="study"?"active":"") + "' onclick=\"setView('study')\">" + t("tab_study") + "</button>";
   html += "<button class='tab " + (view==="add"?"active":"") + "' onclick=\"setView('add')\">" + t("tab_add") + "</button>";
@@ -1191,38 +1243,19 @@ function setFooter() {
   if (f) f.innerHTML = esc(t("footer_by")) + "<span class='version'>" + VERSION + "</span>";
 }
 
-var loginMode = "login"; // "login" = compte existant, "signup" = nouveau compte
-
-function setLoginMode(m) {
-  if (m === loginMode) return;
-  loginMode = m;
-  var cur = "";
-  var el = document.getElementById("login-email");
-  if (el) cur = el.value;
-  renderLogin();
-  var el2 = document.getElementById("login-email");
-  if (el2 && cur) { el2.value = cur; checkGmailHint(); }
-}
-window.setLoginMode = setLoginMode;
-
 function renderLogin(msg, msgType) {
   document.body.className = "brand";
   uiLang = loginLang;
-  var isSignup = (loginMode === "signup");
   var root = document.getElementById("root");
   root.innerHTML =
     "<div class='login-wrap'>" +
     "<h1><span class='brandname'>Flashcards</span> 🇮🇹🇫🇷</h1>" +
-    "<div class='login-tabs'>" +
-      "<button class='login-tab" + (isSignup ? "" : " active") + "' onclick=\"setLoginMode('login')\">" + t("login_tab_login") + "</button>" +
-      "<button class='login-tab" + (isSignup ? " active" : "") + "' onclick=\"setLoginMode('signup')\">" + t("login_tab_signup") + "</button>" +
-    "</div>" +
-    "<p>" + (isSignup ? t("login_subtitle_signup") : t("login_subtitle_login")) + "</p>" +
-    "<button class='btn-google' id='btn-google' onclick='loginWithGoogle()'>" + GOOGLE_SVG + (isSignup ? t("login_google_signup") : t("login_google")) + "</button>" +
+    "<p>" + t("login_subtitle") + "</p>" +
+    "<button class='btn-google' id='btn-google' onclick='loginWithGoogle()'>" + GOOGLE_SVG + t("login_google") + "</button>" +
     "<div class='login-sep'><span></span>" + t("login_or_email") + "<span></span></div>" +
     "<input class='login-input' id='login-email' type='email' placeholder='" + esc(t("login_email_ph")) + "' oninput='checkGmailHint()' />" +
     "<div id='gmail-hint' style='display:none;font-size:13px;color:#9a7524;background:#f3ecdd;border-radius:10px;padding:10px 12px;margin-bottom:14px;line-height:1.4'>" + t("login_gmail_hint") + "</div>" +
-    "<button class='login-btn' id='login-btn' onclick='sendLoginLink()'>" + (isSignup ? t("login_send_signup") : t("login_send")) + "</button>" +
+    "<button class='login-btn' id='login-btn' onclick='sendLoginLink()'>" + t("login_send") + "</button>" +
     "<div id='login-msg' class='login-msg " + (msgType || "") + "'>" + (msg || "") + "</div>" +
     "</div>";
   setFooter();
@@ -1244,12 +1277,14 @@ function renderPicker() {
 
 async function chooseMode(known, learn) {
   MODE = { known: known, learn: learn };
+  exProgress = defaultEx(); window.exProgress = exProgress;
   uiLang = known;
   applyTheme();
   cards = INITIAL_CARDS.map(normalizeCard);
   scores = {};
   nextId = cards.length ? Math.max.apply(null, cards.map(function(c){ return c.id; })) + 1 : 1;
   view = "study";
+  activity = (learn === "it") ? "home" : "cards";
   saveLocal();
   buildDeck();
   render();
@@ -1406,7 +1441,8 @@ async function sendLoginLink() {
     } else {
       msg.textContent = t("login_error", (err && err.message ? err.message : t("login_cannot_send")));
     }
-    btn.disabled = false; btn.textContent = (loginMode === "signup") ? t("login_send_signup") : t("login_send");
+  } finally {
+    btn.disabled = false; btn.textContent = t("login_send");
   }
 }
 
@@ -1457,6 +1493,7 @@ onAuthStateChanged(auth, async function(user) {
     else if (PREVIEW === "frit") MODE = { known: "fr", learn: "it" };
     uiLang = MODE.known;
     applyTheme();
+    activity = (MODE.learn === "it") ? "home" : "cards";
     buildDeck();
     render();
     if (!PREVIEW) maybeShowWhatsNew();
@@ -1474,6 +1511,269 @@ function renderLoadingState() {
   root.innerHTML = "<div class='login-wrap'><h1><span class='brandname'>Flashcards</span> 🇮🇹🇫🇷</h1><p>" + t("loading") + "</p></div>";
   setFooter();
 }
+
+// ===== Exercices · intégration (V8.09) =====
+function defaultEx(){ return { missed:[], selMode:"all", selSet:{}, daily:{ date:todayKey(), right:0, wrong:0 } }; }
+function normalizeEx(e){
+  if(!e||typeof e!=="object") return defaultEx();
+  var dy=(e.daily&&e.daily.date===todayKey())?{date:todayKey(),right:+e.daily.right||0,wrong:+e.daily.wrong||0}:{date:todayKey(),right:0,wrong:0};
+  return { missed:Array.isArray(e.missed)?e.missed.slice():[], selMode:(e.selMode==="custom")?"custom":"all", selSet:(e.selSet&&typeof e.selSet==="object")?e.selSet:{}, daily:dy };
+}
+var exProgress = defaultEx();
+window.exProgress = exProgress;
+function exCloudSave(){ if(PREVIEW) return; save(); }
+window.exSaveMissed = function(arr){ exProgress.missed = arr; exCloudSave(); };
+window.exSetSel = function(m,s){ exProgress.selMode = m; exProgress.selSet = s; exCloudSave(); };
+window.exTally = function(worst){ if(!exProgress.daily||exProgress.daily.date!==todayKey()) exProgress.daily={date:todayKey(),right:0,wrong:0}; if(worst==="ko") exProgress.daily.wrong++; else exProgress.daily.right++; exCloudSave(); };
+
+function renderHome(){
+  document.body.className="";
+  var root=document.getElementById("root");
+  var d=(exProgress.daily&&exProgress.daily.date===todayKey())?exProgress.daily:{right:0,wrong:0};
+  var exToday=(d.right||0)+(d.wrong||0);
+  var cardsToday=dailyStats.studyRight+dailyStats.studyWrong+dailyStats.reviewRight+dailyStats.reviewWrong;
+  var h="";
+  h+="<h2>"+appTitle()+"</h2>";
+  h+="<p class='hub-day'>Aujourd\u2019hui &nbsp;\u00b7&nbsp; \ud83c\udccf "+cardsToday+" &nbsp;\u00b7&nbsp; \u270d\ufe0f "+exToday+"</p>";
+  h+="<div class='hub-tiles'>";
+  h+="<button class='hub-tile' onclick=\"goActivity('cards')\"><span class='ht-emo'>\ud83c\udccf</span><span class='ht-main'>R\u00e9viser les cartes</span><span class='ht-sub'>M\u00e9moriser le vocabulaire</span></button>";
+  h+="<button class='hub-tile' onclick=\"goActivity('exercises')\"><span class='ht-emo'>\u270d\ufe0f</span><span class='ht-main'>Exercices</span><span class='ht-sub'>Conjugaison &amp; grammaire</span></button>";
+  h+="</div>";
+  root.innerHTML=h; setFooter();
+}
+function goActivity(a){
+  activity=a;
+  if(a==="cards"){ view="study"; reviewMode=false; buildDeck(); render(); }
+  else { render(); }
+}
+function goHome(){ activity="home"; render(); }
+window.goActivity=goActivity; window.goHome=goHome; window.renderHome=renderHome;
+
+// ----- moteur d'exercices (isolé en IIFE) -----
+(function(){
+
+var IT_VERBS = [{"inf": "parlare", "pres": ["parlo", "parli", "parla", "parliamo", "parlate", "parlano"], "imperf": ["parlavo", "parlavi", "parlava", "parlavamo", "parlavate", "parlavano"], "fut": ["parlerò", "parlerai", "parlerà", "parleremo", "parlerete", "parleranno"], "remoto": ["parlai", "parlasti", "parlò", "parlammo", "parlaste", "parlarono"], "cong": ["parli", "parli", "parli", "parliamo", "parliate", "parlino"], "congimp": ["parlassi", "parlassi", "parlasse", "parlassimo", "parlaste", "parlassero"], "pp": [[["ho parlato"], ["ho parlato"]], [["hai parlato"], ["hai parlato"]], [["ha parlato"], ["ha parlato"]], [["abbiamo parlato"], ["abbiamo parlato"]], [["avete parlato"], ["avete parlato"]], [["hanno parlato"], ["hanno parlato"]]]}, {"inf": "ascoltare", "pres": ["ascolto", "ascolti", "ascolta", "ascoltiamo", "ascoltate", "ascoltano"], "imperf": ["ascoltavo", "ascoltavi", "ascoltava", "ascoltavamo", "ascoltavate", "ascoltavano"], "fut": ["ascolterò", "ascolterai", "ascolterà", "ascolteremo", "ascolterete", "ascolteranno"], "remoto": ["ascoltai", "ascoltasti", "ascoltò", "ascoltammo", "ascoltaste", "ascoltarono"], "cong": ["ascolti", "ascolti", "ascolti", "ascoltiamo", "ascoltiate", "ascoltino"], "congimp": ["ascoltassi", "ascoltassi", "ascoltasse", "ascoltassimo", "ascoltaste", "ascoltassero"], "pp": [[["ho ascoltato"], ["ho ascoltato"]], [["hai ascoltato"], ["hai ascoltato"]], [["ha ascoltato"], ["ha ascoltato"]], [["abbiamo ascoltato"], ["abbiamo ascoltato"]], [["avete ascoltato"], ["avete ascoltato"]], [["hanno ascoltato"], ["hanno ascoltato"]]]}, {"inf": "guardare", "pres": ["guardo", "guardi", "guarda", "guardiamo", "guardate", "guardano"], "imperf": ["guardavo", "guardavi", "guardava", "guardavamo", "guardavate", "guardavano"], "fut": ["guarderò", "guarderai", "guarderà", "guarderemo", "guarderete", "guarderanno"], "remoto": ["guardai", "guardasti", "guardò", "guardammo", "guardaste", "guardarono"], "cong": ["guardi", "guardi", "guardi", "guardiamo", "guardiate", "guardino"], "congimp": ["guardassi", "guardassi", "guardasse", "guardassimo", "guardaste", "guardassero"], "pp": [[["ho guardato"], ["ho guardato"]], [["hai guardato"], ["hai guardato"]], [["ha guardato"], ["ha guardato"]], [["abbiamo guardato"], ["abbiamo guardato"]], [["avete guardato"], ["avete guardato"]], [["hanno guardato"], ["hanno guardato"]]]}, {"inf": "aspettare", "pres": ["aspetto", "aspetti", "aspetta", "aspettiamo", "aspettate", "aspettano"], "imperf": ["aspettavo", "aspettavi", "aspettava", "aspettavamo", "aspettavate", "aspettavano"], "fut": ["aspetterò", "aspetterai", "aspetterà", "aspetteremo", "aspetterete", "aspetteranno"], "remoto": ["aspettai", "aspettasti", "aspettò", "aspettammo", "aspettaste", "aspettarono"], "cong": ["aspetti", "aspetti", "aspetti", "aspettiamo", "aspettiate", "aspettino"], "congimp": ["aspettassi", "aspettassi", "aspettasse", "aspettassimo", "aspettaste", "aspettassero"], "pp": [[["ho aspettato"], ["ho aspettato"]], [["hai aspettato"], ["hai aspettato"]], [["ha aspettato"], ["ha aspettato"]], [["abbiamo aspettato"], ["abbiamo aspettato"]], [["avete aspettato"], ["avete aspettato"]], [["hanno aspettato"], ["hanno aspettato"]]]}, {"inf": "chiamare", "pres": ["chiamo", "chiami", "chiama", "chiamiamo", "chiamate", "chiamano"], "imperf": ["chiamavo", "chiamavi", "chiamava", "chiamavamo", "chiamavate", "chiamavano"], "fut": ["chiamerò", "chiamerai", "chiamerà", "chiameremo", "chiamerete", "chiameranno"], "remoto": ["chiamai", "chiamasti", "chiamò", "chiamammo", "chiamaste", "chiamarono"], "cong": ["chiami", "chiami", "chiami", "chiamiamo", "chiamiate", "chiamino"], "congimp": ["chiamassi", "chiamassi", "chiamasse", "chiamassimo", "chiamaste", "chiamassero"], "pp": [[["ho chiamato"], ["ho chiamato"]], [["hai chiamato"], ["hai chiamato"]], [["ha chiamato"], ["ha chiamato"]], [["abbiamo chiamato"], ["abbiamo chiamato"]], [["avete chiamato"], ["avete chiamato"]], [["hanno chiamato"], ["hanno chiamato"]]]}, {"inf": "incontrare", "pres": ["incontro", "incontri", "incontra", "incontriamo", "incontrate", "incontrano"], "imperf": ["incontravo", "incontravi", "incontrava", "incontravamo", "incontravate", "incontravano"], "fut": ["incontrerò", "incontrerai", "incontrerà", "incontreremo", "incontrerete", "incontreranno"], "remoto": ["incontrai", "incontrasti", "incontrò", "incontrammo", "incontraste", "incontrarono"], "cong": ["incontri", "incontri", "incontri", "incontriamo", "incontriate", "incontrino"], "congimp": ["incontrassi", "incontrassi", "incontrasse", "incontrassimo", "incontraste", "incontrassero"], "pp": [[["ho incontrato"], ["ho incontrato"]], [["hai incontrato"], ["hai incontrato"]], [["ha incontrato"], ["ha incontrato"]], [["abbiamo incontrato"], ["abbiamo incontrato"]], [["avete incontrato"], ["avete incontrato"]], [["hanno incontrato"], ["hanno incontrato"]]]}, {"inf": "studiare", "pres": ["studio", "studi", "studia", "studiamo", "studiate", "studiano"], "imperf": ["studiavo", "studiavi", "studiava", "studiavamo", "studiavate", "studiavano"], "fut": ["studierò", "studierai", "studierà", "studieremo", "studierete", "studieranno"], "remoto": ["studiai", "studiasti", "studiò", "studiammo", "studiaste", "studiarono"], "cong": ["studi", "studi", "studi", "studiamo", "studiate", "studino"], "congimp": ["studiassi", "studiassi", "studiasse", "studiassimo", "studiaste", "studiassero"], "pp": [[["ho studiato"], ["ho studiato"]], [["hai studiato"], ["hai studiato"]], [["ha studiato"], ["ha studiato"]], [["abbiamo studiato"], ["abbiamo studiato"]], [["avete studiato"], ["avete studiato"]], [["hanno studiato"], ["hanno studiato"]]]}, {"inf": "lavorare", "pres": ["lavoro", "lavori", "lavora", "lavoriamo", "lavorate", "lavorano"], "imperf": ["lavoravo", "lavoravi", "lavorava", "lavoravamo", "lavoravate", "lavoravano"], "fut": ["lavorerò", "lavorerai", "lavorerà", "lavoreremo", "lavorerete", "lavoreranno"], "remoto": ["lavorai", "lavorasti", "lavorò", "lavorammo", "lavoraste", "lavorarono"], "cong": ["lavori", "lavori", "lavori", "lavoriamo", "lavoriate", "lavorino"], "congimp": ["lavorassi", "lavorassi", "lavorasse", "lavorassimo", "lavoraste", "lavorassero"], "pp": [[["ho lavorato"], ["ho lavorato"]], [["hai lavorato"], ["hai lavorato"]], [["ha lavorato"], ["ha lavorato"]], [["abbiamo lavorato"], ["abbiamo lavorato"]], [["avete lavorato"], ["avete lavorato"]], [["hanno lavorato"], ["hanno lavorato"]]]}, {"inf": "giocare", "pres": ["gioco/giuoco", "giochi/giuochi", "gioca/giuoca", "giochiamo", "giocate", "giocano/giuocano"], "imperf": ["giocavo", "giocavi", "giocava", "giocavamo", "giocavate", "giocavano"], "fut": ["giocherò", "giocherai", "giocherà", "giocheremo", "giocherete", "giocheranno"], "remoto": ["giocai", "giocasti", "giocò", "giocammo", "giocaste", "giocarono"], "cong": ["giochi/giuochi", "giochi/giuochi", "giochi/giuochi", "giochiamo", "giochiate", "giochino/giuochino"], "congimp": ["giocassi", "giocassi", "giocasse", "giocassimo", "giocaste", "giocassero"], "pp": [[["ho giocato"], ["ho giocato"]], [["hai giocato"], ["hai giocato"]], [["ha giocato"], ["ha giocato"]], [["abbiamo giocato"], ["abbiamo giocato"]], [["avete giocato"], ["avete giocato"]], [["hanno giocato"], ["hanno giocato"]]]}, {"inf": "cantare", "pres": ["canto", "canti", "canta", "cantiamo", "cantate", "cantano"], "imperf": ["cantavo", "cantavi", "cantava", "cantavamo", "cantavate", "cantavano"], "fut": ["canterò", "canterai", "canterà", "canteremo", "canterete", "canteranno"], "remoto": ["cantai", "cantasti", "cantò", "cantammo", "cantaste", "cantarono"], "cong": ["canti", "canti", "canti", "cantiamo", "cantiate", "cantino"], "congimp": ["cantassi", "cantassi", "cantasse", "cantassimo", "cantaste", "cantassero"], "pp": [[["ho cantato"], ["ho cantato"]], [["hai cantato"], ["hai cantato"]], [["ha cantato"], ["ha cantato"]], [["abbiamo cantato"], ["abbiamo cantato"]], [["avete cantato"], ["avete cantato"]], [["hanno cantato"], ["hanno cantato"]]]}, {"inf": "mangiare", "pres": ["mangio", "mangi", "mangia", "mangiamo", "mangiate", "mangiano"], "imperf": ["mangiavo", "mangiavi", "mangiava", "mangiavamo", "mangiavate", "mangiavano"], "fut": ["mangerò", "mangerai", "mangerà", "mangeremo", "mangerete", "mangeranno"], "remoto": ["mangiai", "mangiasti", "mangiò", "mangiammo", "mangiaste", "mangiarono"], "cong": ["mangi", "mangi", "mangi", "mangiamo", "mangiate", "mangino"], "congimp": ["mangiassi", "mangiassi", "mangiasse", "mangiassimo", "mangiaste", "mangiassero"], "pp": [[["ho mangiato"], ["ho mangiato"]], [["hai mangiato"], ["hai mangiato"]], [["ha mangiato"], ["ha mangiato"]], [["abbiamo mangiato"], ["abbiamo mangiato"]], [["avete mangiato"], ["avete mangiato"]], [["hanno mangiato"], ["hanno mangiato"]]]}, {"inf": "comprare", "pres": ["compro", "compri", "compra", "compriamo", "comprate", "comprano"], "imperf": ["compravo", "compravi", "comprava", "compravamo", "compravate", "compravano"], "fut": ["comprerò", "comprerai", "comprerà", "compreremo", "comprerete", "compreranno"], "remoto": ["comprai", "comprasti", "comprò", "comprammo", "compraste", "comprarono"], "cong": ["compri", "compri", "compri", "compriamo", "compriate", "comprino"], "congimp": ["comprassi", "comprassi", "comprasse", "comprassimo", "compraste", "comprassero"], "pp": [[["ho comprato"], ["ho comprato"]], [["hai comprato"], ["hai comprato"]], [["ha comprato"], ["ha comprato"]], [["abbiamo comprato"], ["abbiamo comprato"]], [["avete comprato"], ["avete comprato"]], [["hanno comprato"], ["hanno comprato"]]]}, {"inf": "portare", "pres": ["porto", "porti", "porta", "portiamo", "portate", "portano"], "imperf": ["portavo", "portavi", "portava", "portavamo", "portavate", "portavano"], "fut": ["porterò", "porterai", "porterà", "porteremo", "porterete", "porteranno"], "remoto": ["portai", "portasti", "portò", "portammo", "portaste", "portarono"], "cong": ["porti", "porti", "porti", "portiamo", "portiate", "portino"], "congimp": ["portassi", "portassi", "portasse", "portassimo", "portaste", "portassero"], "pp": [[["ho portato"], ["ho portato"]], [["hai portato"], ["hai portato"]], [["ha portato"], ["ha portato"]], [["abbiamo portato"], ["abbiamo portato"]], [["avete portato"], ["avete portato"]], [["hanno portato"], ["hanno portato"]]]}, {"inf": "trovare", "pres": ["trovo", "trovi", "trova", "troviamo", "trovate", "trovano"], "imperf": ["trovavo", "trovavi", "trovava", "trovavamo", "trovavate", "trovavano"], "fut": ["troverò", "troverai", "troverà", "troveremo", "troverete", "troveranno"], "remoto": ["trovai", "trovasti", "trovò", "trovammo", "trovaste", "trovarono"], "cong": ["trovi", "trovi", "trovi", "troviamo", "troviate", "trovino"], "congimp": ["trovassi", "trovassi", "trovasse", "trovassimo", "trovaste", "trovassero"], "pp": [[["ho trovato"], ["ho trovato"]], [["hai trovato"], ["hai trovato"]], [["ha trovato"], ["ha trovato"]], [["abbiamo trovato"], ["abbiamo trovato"]], [["avete trovato"], ["avete trovato"]], [["hanno trovato"], ["hanno trovato"]]]}, {"inf": "cercare", "pres": ["cerco", "cerchi", "cerca", "cerchiamo", "cercate", "cercano"], "imperf": ["cercavo", "cercavi", "cercava", "cercavamo", "cercavate", "cercavano"], "fut": ["cercherò", "cercherai", "cercherà", "cercheremo", "cercherete", "cercheranno"], "remoto": ["cercai", "cercasti", "cercò", "cercammo", "cercaste", "cercarono"], "cong": ["cerchi", "cerchi", "cerchi", "cerchiamo", "cerchiate", "cerchino"], "congimp": ["cercassi", "cercassi", "cercasse", "cercassimo", "cercaste", "cercassero"], "pp": [[["ho cercato"], ["ho cercato"]], [["hai cercato"], ["hai cercato"]], [["ha cercato"], ["ha cercato"]], [["abbiamo cercato"], ["abbiamo cercato"]], [["avete cercato"], ["avete cercato"]], [["hanno cercato"], ["hanno cercato"]]]}, {"inf": "pensare", "pres": ["penso", "pensi", "pensa", "pensiamo", "pensate", "pensano"], "imperf": ["pensavo", "pensavi", "pensava", "pensavamo", "pensavate", "pensavano"], "fut": ["penserò", "penserai", "penserà", "penseremo", "penserete", "penseranno"], "remoto": ["pensai", "pensasti", "pensò", "pensammo", "pensaste", "pensarono"], "cong": ["pensi", "pensi", "pensi", "pensiamo", "pensiate", "pensino"], "congimp": ["pensassi", "pensassi", "pensasse", "pensassimo", "pensaste", "pensassero"], "pp": [[["ho pensato"], ["ho pensato"]], [["hai pensato"], ["hai pensato"]], [["ha pensato"], ["ha pensato"]], [["abbiamo pensato"], ["abbiamo pensato"]], [["avete pensato"], ["avete pensato"]], [["hanno pensato"], ["hanno pensato"]]]}, {"inf": "ricordare", "pres": ["ricordo", "ricordi", "ricorda", "ricordiamo", "ricordate", "ricordano"], "imperf": ["ricordavo", "ricordavi", "ricordava", "ricordavamo", "ricordavate", "ricordavano"], "fut": ["ricorderò", "ricorderai", "ricorderà", "ricorderemo", "ricorderete", "ricorderanno"], "remoto": ["ricordai", "ricordasti", "ricordò", "ricordammo", "ricordaste", "ricordarono"], "cong": ["ricordi", "ricordi", "ricordi", "ricordiamo", "ricordiate", "ricordino"], "congimp": ["ricordassi", "ricordassi", "ricordasse", "ricordassimo", "ricordaste", "ricordassero"], "pp": [[["ho ricordato"], ["ho ricordato"]], [["hai ricordato"], ["hai ricordato"]], [["ha ricordato"], ["ha ricordato"]], [["abbiamo ricordato"], ["abbiamo ricordato"]], [["avete ricordato"], ["avete ricordato"]], [["hanno ricordato"], ["hanno ricordato"]]]}, {"inf": "imparare", "pres": ["imparo", "impari", "impara", "impariamo", "imparate", "imparano"], "imperf": ["imparavo", "imparavi", "imparava", "imparavamo", "imparavate", "imparavano"], "fut": ["imparerò", "imparerai", "imparerà", "impareremo", "imparerete", "impareranno"], "remoto": ["imparai", "imparasti", "imparò", "imparammo", "imparaste", "impararono"], "cong": ["impari", "impari", "impari", "impariamo", "impariate", "imparino"], "congimp": ["imparassi", "imparassi", "imparasse", "imparassimo", "imparaste", "imparassero"], "pp": [[["ho imparato"], ["ho imparato"]], [["hai imparato"], ["hai imparato"]], [["ha imparato"], ["ha imparato"]], [["abbiamo imparato"], ["abbiamo imparato"]], [["avete imparato"], ["avete imparato"]], [["hanno imparato"], ["hanno imparato"]]]}, {"inf": "insegnare", "pres": ["insegno", "insegni", "insegna", "insegniamo/insegnamo", "insegnate/insegniate", "insegnano"], "imperf": ["insegnavo", "insegnavi", "insegnava", "insegnavamo", "insegnavate", "insegnavano"], "fut": ["insegnerò", "insegnerai", "insegnerà", "insegneremo", "insegnerete", "insegneranno"], "remoto": ["insegnai", "insegnasti", "insegnò", "insegnammo", "insegnaste", "insegnarono"], "cong": ["insegni", "insegni", "insegni", "insegniamo/insegnamo", "insegniate/insegnate", "insegnino"], "congimp": ["insegnassi", "insegnassi", "insegnasse", "insegnassimo", "insegnaste", "insegnassero"], "pp": [[["ho insegnato"], ["ho insegnato"]], [["hai insegnato"], ["hai insegnato"]], [["ha insegnato"], ["ha insegnato"]], [["abbiamo insegnato"], ["abbiamo insegnato"]], [["avete insegnato"], ["avete insegnato"]], [["hanno insegnato"], ["hanno insegnato"]]]}, {"inf": "cucinare", "pres": ["cucino", "cucini", "cucina", "cuciniamo", "cucinate", "cucinano"], "imperf": ["cucinavo", "cucinavi", "cucinava", "cucinavamo", "cucinavate", "cucinavano"], "fut": ["cucinerò", "cucinerai", "cucinerà", "cucineremo", "cucinerete", "cucineranno"], "remoto": ["cucinai", "cucinasti", "cucinò", "cucinammo", "cucinaste", "cucinarono"], "cong": ["cucini", "cucini", "cucini", "cuciniamo", "cuciniate", "cucinino"], "congimp": ["cucinassi", "cucinassi", "cucinasse", "cucinassimo", "cucinaste", "cucinassero"], "pp": [[["ho cucinato"], ["ho cucinato"]], [["hai cucinato"], ["hai cucinato"]], [["ha cucinato"], ["ha cucinato"]], [["abbiamo cucinato"], ["abbiamo cucinato"]], [["avete cucinato"], ["avete cucinato"]], [["hanno cucinato"], ["hanno cucinato"]]]}, {"inf": "viaggiare", "pres": ["viaggio", "viaggi", "viaggia", "viaggiamo", "viaggiate", "viaggiano"], "imperf": ["viaggiavo", "viaggiavi", "viaggiava", "viaggiavamo", "viaggiavate", "viaggiavano"], "fut": ["viaggerò", "viaggerai", "viaggerà", "viaggeremo", "viaggerete", "viaggeranno"], "remoto": ["viaggiai", "viaggiasti", "viaggiò", "viaggiammo", "viaggiaste", "viaggiarono"], "cong": ["viaggi", "viaggi", "viaggi", "viaggiamo", "viaggiate", "viaggino"], "congimp": ["viaggiassi", "viaggiassi", "viaggiasse", "viaggiassimo", "viaggiaste", "viaggiassero"], "pp": [[["ho viaggiato"], ["ho viaggiato"]], [["hai viaggiato"], ["hai viaggiato"]], [["ha viaggiato"], ["ha viaggiato"]], [["abbiamo viaggiato"], ["abbiamo viaggiato"]], [["avete viaggiato"], ["avete viaggiato"]], [["hanno viaggiato"], ["hanno viaggiato"]]]}, {"inf": "nuotare", "pres": ["nuoto", "nuoti", "nuota", "nuotiamo", "nuotate", "nuotano"], "imperf": ["nuotavo", "nuotavi", "nuotava", "nuotavamo", "nuotavate", "nuotavano"], "fut": ["nuoterò", "nuoterai", "nuoterà", "nuoteremo", "nuoterete", "nuoteranno"], "remoto": ["nuotai", "nuotasti", "nuotò", "nuotammo", "nuotaste", "nuotarono"], "cong": ["nuoti", "nuoti", "nuoti", "nuotiamo", "nuotiate", "nuotino"], "congimp": ["nuotassi", "nuotassi", "nuotasse", "nuotassimo", "nuotaste", "nuotassero"], "pp": [[["ho nuotato"], ["ho nuotato"]], [["hai nuotato"], ["hai nuotato"]], [["ha nuotato"], ["ha nuotato"]], [["abbiamo nuotato"], ["abbiamo nuotato"]], [["avete nuotato"], ["avete nuotato"]], [["hanno nuotato"], ["hanno nuotato"]]]}, {"inf": "camminare", "pres": ["cammino", "cammini", "cammina", "camminiamo", "camminate", "camminano"], "imperf": ["camminavo", "camminavi", "camminava", "camminavamo", "camminavate", "camminavano"], "fut": ["camminerò", "camminerai", "camminerà", "cammineremo", "camminerete", "cammineranno"], "remoto": ["camminai", "camminasti", "camminò", "camminammo", "camminaste", "camminarono"], "cong": ["cammini", "cammini", "cammini", "camminiamo", "camminiate", "camminino"], "congimp": ["camminassi", "camminassi", "camminasse", "camminassimo", "camminaste", "camminassero"], "pp": [[["ho camminato"], ["ho camminato"]], [["hai camminato"], ["hai camminato"]], [["ha camminato"], ["ha camminato"]], [["abbiamo camminato"], ["abbiamo camminato"]], [["avete camminato"], ["avete camminato"]], [["hanno camminato"], ["hanno camminato"]]]}, {"inf": "aiutare", "pres": ["aiuto", "aiuti", "aiuta", "aiutiamo", "aiutate", "aiutano"], "imperf": ["aiutavo", "aiutavi", "aiutava", "aiutavamo", "aiutavate", "aiutavano"], "fut": ["aiuterò", "aiuterai", "aiuterà", "aiuteremo", "aiuterete", "aiuteranno"], "remoto": ["aiutai", "aiutasti", "aiutò", "aiutammo", "aiutaste", "aiutarono"], "cong": ["aiuti", "aiuti", "aiuti", "aiutiamo", "aiutiate", "aiutino"], "congimp": ["aiutassi", "aiutassi", "aiutasse", "aiutassimo", "aiutaste", "aiutassero"], "pp": [[["ho aiutato"], ["ho aiutato"]], [["hai aiutato"], ["hai aiutato"]], [["ha aiutato"], ["ha aiutato"]], [["abbiamo aiutato"], ["abbiamo aiutato"]], [["avete aiutato"], ["avete aiutato"]], [["hanno aiutato"], ["hanno aiutato"]]]}, {"inf": "amare", "pres": ["amo", "ami", "ama", "amiamo", "amate", "amano"], "imperf": ["amavo", "amavi", "amava", "amavamo", "amavate", "amavano"], "fut": ["amerò", "amerai", "amerà", "ameremo", "amerete", "ameranno"], "remoto": ["amai", "amasti", "amò", "amammo", "amaste", "amarono"], "cong": ["ami", "ami", "ami", "amiamo", "amiate", "amino"], "congimp": ["amassi", "amassi", "amasse", "amassimo", "amaste", "amassero"], "pp": [[["ho amato"], ["ho amato"]], [["hai amato"], ["hai amato"]], [["ha amato"], ["ha amato"]], [["abbiamo amato"], ["abbiamo amato"]], [["avete amato"], ["avete amato"]], [["hanno amato"], ["hanno amato"]]]}, {"inf": "credere", "pres": ["credo", "credi", "crede", "crediamo", "credete", "credono"], "imperf": ["credevo", "credevi", "credeva", "credevamo", "credevate", "credevano"], "fut": ["crederò", "crederai", "crederà", "crederemo", "crederete", "crederanno"], "remoto": ["credetti/credei", "credesti", "credette/credé", "credemmo", "credeste", "credettero/crederono"], "cong": ["creda", "creda", "creda", "crediamo", "crediate", "credano"], "congimp": ["credessi", "credessi", "credesse", "credessimo", "credeste", "credessero"], "pp": [[["ho creduto"], ["ho creduto"]], [["hai creduto"], ["hai creduto"]], [["ha creduto"], ["ha creduto"]], [["abbiamo creduto"], ["abbiamo creduto"]], [["avete creduto"], ["avete creduto"]], [["hanno creduto"], ["hanno creduto"]]]}, {"inf": "vendere", "pres": ["vendo", "vendi", "vende", "vendiamo", "vendete", "vendono"], "imperf": ["vendevo", "vendevi", "vendeva", "vendevamo", "vendevate", "vendevano"], "fut": ["venderò", "venderai", "venderà", "venderemo", "venderete", "venderanno"], "remoto": ["vendetti/vendei", "vendesti", "vendette/vendé", "vendemmo", "vendeste", "vendettero/venderono"], "cong": ["venda", "venda", "venda", "vendiamo", "vendiate", "vendano"], "congimp": ["vendessi", "vendessi", "vendesse", "vendessimo", "vendeste", "vendessero"], "pp": [[["ho venduto"], ["ho venduto"]], [["hai venduto"], ["hai venduto"]], [["ha venduto"], ["ha venduto"]], [["abbiamo venduto"], ["abbiamo venduto"]], [["avete venduto"], ["avete venduto"]], [["hanno venduto"], ["hanno venduto"]]]}, {"inf": "ricevere", "pres": ["ricevo", "ricevi", "riceve", "riceviamo", "ricevete", "ricevono"], "imperf": ["ricevevo", "ricevevi", "riceveva", "ricevevamo", "ricevevate", "ricevevano"], "fut": ["riceverò", "riceverai", "riceverà", "riceveremo", "riceverete", "riceveranno"], "remoto": ["ricevetti/ricevei", "ricevesti", "ricevette/ricevé", "ricevemmo", "riceveste", "ricevettero/riceverono"], "cong": ["riceva", "riceva", "riceva", "riceviamo", "riceviate", "ricevano"], "congimp": ["ricevessi", "ricevessi", "ricevesse", "ricevessimo", "riceveste", "ricevessero"], "pp": [[["ho ricevuto"], ["ho ricevuto"]], [["hai ricevuto"], ["hai ricevuto"]], [["ha ricevuto"], ["ha ricevuto"]], [["abbiamo ricevuto"], ["abbiamo ricevuto"]], [["avete ricevuto"], ["avete ricevuto"]], [["hanno ricevuto"], ["hanno ricevuto"]]]}, {"inf": "perdere", "pres": ["perdo", "perdi", "perde", "perdiamo", "perdete", "perdono"], "imperf": ["perdevo", "perdevi", "perdeva", "perdevamo", "perdevate", "perdevano"], "fut": ["perderò", "perderai", "perderà", "perderemo", "perderete", "perderanno"], "remoto": ["perdi/perdei/perdetti", "perdesti", "perde/perdé/perdette", "perdemmo", "perdeste", "perdero/perderono/perdettero"], "cong": ["perda", "perda", "perda", "perdiamo", "perdiate", "perdano"], "congimp": ["perdessi", "perdessi", "perdesse", "perdessimo", "perdeste", "perdessero"], "pp": [[["ho perso", "ho perduto"], ["ho perso", "ho perduto"]], [["hai perso", "hai perduto"], ["hai perso", "hai perduto"]], [["ha perso", "ha perduto"], ["ha perso", "ha perduto"]], [["abbiamo perso", "abbiamo perduto"], ["abbiamo perso", "abbiamo perduto"]], [["avete perso", "avete perduto"], ["avete perso", "avete perduto"]], [["hanno perso", "hanno perduto"], ["hanno perso", "hanno perduto"]]]}, {"inf": "prendere", "pres": ["prendo", "prendi", "prende", "prendiamo", "prendete", "prendono"], "imperf": ["prendevo", "prendevi", "prendeva", "prendevamo", "prendevate", "prendevano"], "fut": ["prenderò", "prenderai", "prenderà", "prenderemo", "prenderete", "prenderanno"], "remoto": ["presi", "prendesti", "prese", "prendemmo", "prendeste", "presero"], "cong": ["prenda", "prenda", "prenda", "prendiamo", "prendiate", "prendano"], "congimp": ["prendessi", "prendessi", "prendesse", "prendessimo", "prendeste", "prendessero"], "pp": [[["ho preso"], ["ho preso"]], [["hai preso"], ["hai preso"]], [["ha preso"], ["ha preso"]], [["abbiamo preso"], ["abbiamo preso"]], [["avete preso"], ["avete preso"]], [["hanno preso"], ["hanno preso"]]]}, {"inf": "mettere", "pres": ["metto", "metti", "mette", "mettiamo", "mettete", "mettono"], "imperf": ["mettevo", "mettevi", "metteva", "mettevamo", "mettevate", "mettevano"], "fut": ["metterò", "metterai", "metterà", "metteremo", "metterete", "metteranno"], "remoto": ["misi", "mettesti", "mise", "mettemmo", "metteste", "misero"], "cong": ["metta", "metta", "metta", "mettiamo", "mettiate", "mettano"], "congimp": ["mettessi", "mettessi", "mettesse", "mettessimo", "metteste", "mettessero"], "pp": [[["ho messo"], ["ho messo"]], [["hai messo"], ["hai messo"]], [["ha messo"], ["ha messo"]], [["abbiamo messo"], ["abbiamo messo"]], [["avete messo"], ["avete messo"]], [["hanno messo"], ["hanno messo"]]]}, {"inf": "scrivere", "pres": ["scrivo", "scrivi", "scrive", "scriviamo", "scrivete", "scrivono"], "imperf": ["scrivevo", "scrivevi", "scriveva", "scrivevamo", "scrivevate", "scrivevano"], "fut": ["scriverò", "scriverai", "scriverà", "scriveremo", "scriverete", "scriveranno"], "remoto": ["scrissi", "scrivesti", "scrisse", "scrivemmo", "scriveste", "scrissero"], "cong": ["scriva", "scriva", "scriva", "scriviamo", "scriviate", "scrivano"], "congimp": ["scrivessi", "scrivessi", "scrivesse", "scrivessimo", "scriveste", "scrivessero"], "pp": [[["ho scritto"], ["ho scritto"]], [["hai scritto"], ["hai scritto"]], [["ha scritto"], ["ha scritto"]], [["abbiamo scritto"], ["abbiamo scritto"]], [["avete scritto"], ["avete scritto"]], [["hanno scritto"], ["hanno scritto"]]]}, {"inf": "leggere", "pres": ["leggo", "leggi", "legge", "leggiamo", "leggete", "leggono"], "imperf": ["leggevo", "leggevi", "leggeva", "leggevamo", "leggevate", "leggevano"], "fut": ["leggerò", "leggerai", "leggerà", "leggeremo", "leggerete", "leggeranno"], "remoto": ["lessi", "leggesti", "lesse", "leggemmo", "leggeste", "lessero"], "cong": ["legga", "legga", "legga", "leggiamo", "leggiate", "leggano"], "congimp": ["leggessi", "leggessi", "leggesse", "leggessimo", "leggeste", "leggessero"], "pp": [[["ho letto"], ["ho letto"]], [["hai letto"], ["hai letto"]], [["ha letto"], ["ha letto"]], [["abbiamo letto"], ["abbiamo letto"]], [["avete letto"], ["avete letto"]], [["hanno letto"], ["hanno letto"]]]}, {"inf": "vivere", "pres": ["vivo", "vivi", "vive", "viviamo", "vivete", "vivono"], "imperf": ["vivevo", "vivevi", "viveva", "vivevamo", "vivevate", "vivevano"], "fut": ["vivrò", "vivrai", "vivrà", "vivremo", "vivrete", "vivranno"], "remoto": ["vissi", "vivesti", "visse", "vivemmo", "viveste", "vissero"], "cong": ["viva", "viva", "viva", "viviamo", "viviate", "vivano"], "congimp": ["vivessi", "vivessi", "vivesse", "vivessimo", "viveste", "vivessero"], "pp": [[["ho vissuto", "ho vivuto", "ho visso"], ["ho vissuto", "ho vivuto", "ho visso"]], [["hai vissuto", "hai vivuto", "hai visso"], ["hai vissuto", "hai vivuto", "hai visso"]], [["ha vissuto", "ha vivuto", "ha visso"], ["ha vissuto", "ha vivuto", "ha visso"]], [["abbiamo vissuto", "abbiamo vivuto", "abbiamo visso"], ["abbiamo vissuto", "abbiamo vivuto", "abbiamo visso"]], [["avete vissuto", "avete vivuto", "avete visso"], ["avete vissuto", "avete vivuto", "avete visso"]], [["hanno vissuto", "hanno vivuto", "hanno visso"], ["hanno vissuto", "hanno vivuto", "hanno visso"]]]}, {"inf": "chiedere", "pres": ["chiedo", "chiedi", "chiede", "chiediamo", "chiedete", "chiedono"], "imperf": ["chiedevo", "chiedevi", "chiedeva", "chiedevamo", "chiedevate", "chiedevano"], "fut": ["chiederò", "chiederai", "chiederà", "chiederemo", "chiederete", "chiederanno"], "remoto": ["chiesi", "chiedesti", "chiese", "chiedemmo", "chiedeste", "chiesero"], "cong": ["chieda", "chieda", "chieda", "chiediamo", "chiediate", "chiedano"], "congimp": ["chiedessi", "chiedessi", "chiedesse", "chiedessimo", "chiedeste", "chiedessero"], "pp": [[["ho chiesto"], ["ho chiesto"]], [["hai chiesto"], ["hai chiesto"]], [["ha chiesto"], ["ha chiesto"]], [["abbiamo chiesto"], ["abbiamo chiesto"]], [["avete chiesto"], ["avete chiesto"]], [["hanno chiesto"], ["hanno chiesto"]]]}, {"inf": "rispondere", "pres": ["rispondo", "rispondi", "risponde", "rispondiamo", "rispondete", "rispondono"], "imperf": ["rispondevo", "rispondevi", "rispondeva", "rispondevamo", "rispondevate", "rispondevano"], "fut": ["risponderò", "risponderai", "risponderà", "risponderemo", "risponderete", "risponderanno"], "remoto": ["risposi", "rispondesti", "rispose", "rispondemmo", "rispondeste", "risposero"], "cong": ["risponda", "risponda", "risponda", "rispondiamo", "rispondiate", "rispondano"], "congimp": ["rispondessi", "rispondessi", "rispondesse", "rispondessimo", "rispondeste", "rispondessero"], "pp": [[["ho risposto", "ho risposo"], ["ho risposto", "ho risposo"]], [["hai risposto", "hai risposo"], ["hai risposto", "hai risposo"]], [["ha risposto", "ha risposo"], ["ha risposto", "ha risposo"]], [["abbiamo risposto", "abbiamo risposo"], ["abbiamo risposto", "abbiamo risposo"]], [["avete risposto", "avete risposo"], ["avete risposto", "avete risposo"]], [["hanno risposto", "hanno risposo"], ["hanno risposto", "hanno risposo"]]]}, {"inf": "decidere", "pres": ["decido", "decidi", "decide", "decidiamo", "decidete", "decidono"], "imperf": ["decidevo", "decidevi", "decideva", "decidevamo", "decidevate", "decidevano"], "fut": ["deciderò", "deciderai", "deciderà", "decideremo", "deciderete", "decideranno"], "remoto": ["decisi", "decidesti", "decise", "decidemmo", "decideste", "decisero"], "cong": ["decida", "decida", "decida", "decidiamo", "decidiate", "decidano"], "congimp": ["decidessi", "decidessi", "decidesse", "decidessimo", "decideste", "decidessero"], "pp": [[["ho deciso"], ["ho deciso"]], [["hai deciso"], ["hai deciso"]], [["ha deciso"], ["ha deciso"]], [["abbiamo deciso"], ["abbiamo deciso"]], [["avete deciso"], ["avete deciso"]], [["hanno deciso"], ["hanno deciso"]]]}, {"inf": "vedere", "pres": ["vedo/veggo", "vedi", "vede", "vediamo", "vedete", "vedono/veggono"], "imperf": ["vedevo", "vedevi", "vedeva", "vedevamo", "vedevate", "vedevano"], "fut": ["vedrò", "vedrai", "vedrà", "vedremo", "vedrete", "vedranno"], "remoto": ["vidi", "vedesti", "vide", "vedemmo", "vedeste", "videro"], "cong": ["veda/vegga", "veda/vegga", "veda/vegga", "vediamo", "vediate", "vedano/veggano"], "congimp": ["vedessi", "vedessi", "vedesse", "vedessimo", "vedeste", "vedessero"], "pp": [[["ho veduto", "ho visto"], ["ho veduto", "ho visto"]], [["hai veduto", "hai visto"], ["hai veduto", "hai visto"]], [["ha veduto", "ha visto"], ["ha veduto", "ha visto"]], [["abbiamo veduto", "abbiamo visto"], ["abbiamo veduto", "abbiamo visto"]], [["avete veduto", "avete visto"], ["avete veduto", "avete visto"]], [["hanno veduto", "hanno visto"], ["hanno veduto", "hanno visto"]]]}, {"inf": "bere", "pres": ["bevo", "bevi", "beve", "beviamo", "bevete", "bevono"], "imperf": ["bevevo", "bevevi", "beveva", "bevevamo", "bevevate", "bevevano"], "fut": ["berrò", "berrai", "berrà", "berremo", "berrete", "berranno"], "remoto": ["bevvi/bevei/bevetti", "bevesti", "bevve/bevé/bevette", "bevemmo", "beveste", "bevvero/beverono/bevettero"], "cong": ["beva", "beva", "beva", "beviamo", "beviate", "bevano"], "congimp": ["bevessi", "bevessi", "bevesse", "bevessimo", "beveste", "bevessero"], "pp": [[["ho bevuto"], ["ho bevuto"]], [["hai bevuto"], ["hai bevuto"]], [["ha bevuto"], ["ha bevuto"]], [["abbiamo bevuto"], ["abbiamo bevuto"]], [["avete bevuto"], ["avete bevuto"]], [["hanno bevuto"], ["hanno bevuto"]]]}, {"inf": "conoscere", "pres": ["conosco", "conosci", "conosce", "conosciamo", "conoscete", "conoscono"], "imperf": ["conoscevo", "conoscevi", "conosceva", "conoscevamo", "conoscevate", "conoscevano"], "fut": ["conoscerò", "conoscerai", "conoscerà", "conosceremo", "conoscerete", "conosceranno"], "remoto": ["conobbi", "conoscesti", "conobbe", "conoscemmo", "conosceste", "conobbero"], "cong": ["conosca", "conosca", "conosca", "conosciamo", "conosciate", "conoscano"], "congimp": ["conoscessi", "conoscessi", "conoscesse", "conoscessimo", "conosceste", "conoscessero"], "pp": [[["ho conosciuto"], ["ho conosciuto"]], [["hai conosciuto"], ["hai conosciuto"]], [["ha conosciuto"], ["ha conosciuto"]], [["abbiamo conosciuto"], ["abbiamo conosciuto"]], [["avete conosciuto"], ["avete conosciuto"]], [["hanno conosciuto"], ["hanno conosciuto"]]]}, {"inf": "partire", "pres": ["parto", "parti", "parte", "partiamo", "partite", "partono"], "imperf": ["partivo", "partivi", "partiva", "partivamo", "partivate", "partivano"], "fut": ["partirò", "partirai", "partirà", "partiremo", "partirete", "partiranno"], "remoto": ["partii", "partisti", "partì", "partimmo", "partiste", "partirono"], "cong": ["parta", "parta", "parta", "partiamo", "partiate", "partano"], "congimp": ["partissi", "partissi", "partisse", "partissimo", "partiste", "partissero"], "pp": [[["sono partito"], ["sono partita"]], [["sei partito"], ["sei partita"]], [["è partito"], ["è partita"]], [["siamo partiti"], ["siamo partite"]], [["siete partiti"], ["siete partite"]], [["sono partiti"], ["sono partite"]]]}, {"inf": "dormire", "pres": ["dormo", "dormi", "dorme", "dormiamo", "dormite", "dormono"], "imperf": ["dormivo", "dormivi", "dormiva", "dormivamo", "dormivate", "dormivano"], "fut": ["dormirò", "dormirai", "dormirà", "dormiremo", "dormirete", "dormiranno"], "remoto": ["dormii", "dormisti", "dormì", "dormimmo", "dormiste", "dormirono"], "cong": ["dorma", "dorma", "dorma", "dormiamo", "dormiate", "dormano"], "congimp": ["dormissi", "dormissi", "dormisse", "dormissimo", "dormiste", "dormissero"], "pp": [[["ho dormito"], ["ho dormito"]], [["hai dormito"], ["hai dormito"]], [["ha dormito"], ["ha dormito"]], [["abbiamo dormito"], ["abbiamo dormito"]], [["avete dormito"], ["avete dormito"]], [["hanno dormito"], ["hanno dormito"]]]}, {"inf": "capire", "pres": ["capisco", "capisci", "capisce", "capiamo", "capite", "capiscono"], "imperf": ["capivo", "capivi", "capiva", "capivamo", "capivate", "capivano"], "fut": ["capirò", "capirai", "capirà", "capiremo", "capirete", "capiranno"], "remoto": ["capii", "capisti", "capì", "capimmo", "capiste", "capirono"], "cong": ["capisca", "capisca", "capisca", "capiamo", "capiate", "capiscano"], "congimp": ["capissi", "capissi", "capisse", "capissimo", "capiste", "capissero"], "pp": [[["ho capito"], ["ho capito"]], [["hai capito"], ["hai capito"]], [["ha capito"], ["ha capito"]], [["abbiamo capito"], ["abbiamo capito"]], [["avete capito"], ["avete capito"]], [["hanno capito"], ["hanno capito"]]]}, {"inf": "finire", "pres": ["finisco", "finisci", "finisce", "finiamo", "finite", "finiscono"], "imperf": ["finivo", "finivi", "finiva", "finivamo", "finivate", "finivano"], "fut": ["finirò", "finirai", "finirà", "finiremo", "finirete", "finiranno"], "remoto": ["finii", "finisti", "finì", "finimmo", "finiste", "finirono"], "cong": ["finisca", "finisca", "finisca", "finiamo", "finiate", "finiscano"], "congimp": ["finissi", "finissi", "finisse", "finissimo", "finiste", "finissero"], "pp": [[["ho finito"], ["ho finito"]], [["hai finito"], ["hai finito"]], [["ha finito"], ["ha finito"]], [["abbiamo finito"], ["abbiamo finito"]], [["avete finito"], ["avete finito"]], [["hanno finito"], ["hanno finito"]]]}, {"inf": "sentire", "pres": ["sento", "senti", "sente", "sentiamo", "sentite", "sentono"], "imperf": ["sentivo", "sentivi", "sentiva", "sentivamo", "sentivate", "sentivano"], "fut": ["sentirò", "sentirai", "sentirà", "sentiremo", "sentirete", "sentiranno"], "remoto": ["sentii", "sentisti", "sentì", "sentimmo", "sentiste", "sentirono"], "cong": ["senta", "senta", "senta", "sentiamo", "sentiate", "sentano"], "congimp": ["sentissi", "sentissi", "sentisse", "sentissimo", "sentiste", "sentissero"], "pp": [[["ho sentito"], ["ho sentito"]], [["hai sentito"], ["hai sentito"]], [["ha sentito"], ["ha sentito"]], [["abbiamo sentito"], ["abbiamo sentito"]], [["avete sentito"], ["avete sentito"]], [["hanno sentito"], ["hanno sentito"]]]}, {"inf": "aprire", "pres": ["apro", "apri", "apre", "apriamo", "aprite", "aprono"], "imperf": ["aprivo", "aprivi", "apriva", "aprivamo", "aprivate", "aprivano"], "fut": ["aprirò", "aprirai", "aprirà", "apriremo", "aprirete", "apriranno"], "remoto": ["aprii/apersi", "apristi", "aprì/aperse", "aprimmo", "apriste", "aprirono/apersero"], "cong": ["apra", "apra", "apra", "apriamo", "apriate", "aprano"], "congimp": ["aprissi", "aprissi", "aprisse", "aprissimo", "apriste", "aprissero"], "pp": [[["ho aperto"], ["ho aperto"]], [["hai aperto"], ["hai aperto"]], [["ha aperto"], ["ha aperto"]], [["abbiamo aperto"], ["abbiamo aperto"]], [["avete aperto"], ["avete aperto"]], [["hanno aperto"], ["hanno aperto"]]]}, {"inf": "uscire", "pres": ["esco", "esci", "esce", "usciamo", "uscite", "escono"], "imperf": ["uscivo", "uscivi", "usciva", "uscivamo", "uscivate", "uscivano"], "fut": ["uscirò", "uscirai", "uscirà", "usciremo", "uscirete", "usciranno"], "remoto": ["uscii", "uscisti", "uscì", "uscimmo", "usciste", "uscirono"], "cong": ["esca", "esca", "esca", "usciamo", "usciate", "escano"], "congimp": ["uscissi", "uscissi", "uscisse", "uscissimo", "usciste", "uscissero"], "pp": [[["sono uscito"], ["sono uscita"]], [["sei uscito"], ["sei uscita"]], [["è uscito"], ["è uscita"]], [["siamo usciti"], ["siamo uscite"]], [["siete usciti"], ["siete uscite"]], [["sono usciti"], ["sono uscite"]]]}, {"inf": "pulire", "pres": ["pulisco", "pulisci", "pulisce", "puliamo", "pulite", "puliscono"], "imperf": ["pulivo", "pulivi", "puliva", "pulivamo", "pulivate", "pulivano"], "fut": ["pulirò", "pulirai", "pulirà", "puliremo", "pulirete", "puliranno"], "remoto": ["pulii", "pulisti", "pulì", "pulimmo", "puliste", "pulirono"], "cong": ["pulisca", "pulisca", "pulisca", "puliamo", "puliate", "puliscano"], "congimp": ["pulissi", "pulissi", "pulisse", "pulissimo", "puliste", "pulissero"], "pp": [[["ho pulito"], ["ho pulito"]], [["hai pulito"], ["hai pulito"]], [["ha pulito"], ["ha pulito"]], [["abbiamo pulito"], ["abbiamo pulito"]], [["avete pulito"], ["avete pulito"]], [["hanno pulito"], ["hanno pulito"]]]}, {"inf": "venire", "pres": ["vengo", "vieni", "viene", "veniamo", "venite", "vengono"], "imperf": ["venivo", "venivi", "veniva", "venivamo", "venivate", "venivano"], "fut": ["verrò", "verrai", "verrà", "verremo", "verrete", "verranno"], "remoto": ["venni", "venisti", "venne", "venimmo", "veniste", "vennero"], "cong": ["venga", "venga", "venga", "veniamo", "veniate", "vengano"], "congimp": ["venissi", "venissi", "venisse", "venissimo", "veniste", "venissero"], "pp": [[["sono venuto"], ["sono venuta"]], [["sei venuto"], ["sei venuta"]], [["è venuto"], ["è venuta"]], [["siamo venuti"], ["siamo venute"]], [["siete venuti"], ["siete venute"]], [["sono venuti"], ["sono venute"]]]}, {"inf": "andare", "pres": ["vado", "vai", "va", "andiamo", "andate", "vanno"], "imperf": ["andavo", "andavi", "andava", "andavamo", "andavate", "andavano"], "fut": ["andrò", "andrai", "andrà", "andremo", "andrete", "andranno"], "remoto": ["andai", "andasti", "andò", "andammo", "andaste", "andarono"], "cong": ["vada", "vada", "vada", "andiamo", "andiate", "vadano"], "congimp": ["andassi", "andassi", "andasse", "andassimo", "andaste", "andassero"], "pp": [[["sono andato"], ["sono andata"]], [["sei andato"], ["sei andata"]], [["è andato"], ["è andata"]], [["siamo andati"], ["siamo andate"]], [["siete andati"], ["siete andate"]], [["sono andati"], ["sono andate"]]]}, {"inf": "arrivare", "pres": ["arrivo", "arrivi", "arriva", "arriviamo", "arrivate", "arrivano"], "imperf": ["arrivavo", "arrivavi", "arrivava", "arrivavamo", "arrivavate", "arrivavano"], "fut": ["arriverò", "arriverai", "arriverà", "arriveremo", "arriverete", "arriveranno"], "remoto": ["arrivai", "arrivasti", "arrivò", "arrivammo", "arrivaste", "arrivarono"], "cong": ["arrivi", "arrivi", "arrivi", "arriviamo", "arriviate", "arrivino"], "congimp": ["arrivassi", "arrivassi", "arrivasse", "arrivassimo", "arrivaste", "arrivassero"], "pp": [[["sono arrivato"], ["sono arrivata"]], [["sei arrivato"], ["sei arrivata"]], [["è arrivato"], ["è arrivata"]], [["siamo arrivati"], ["siamo arrivate"]], [["siete arrivati"], ["siete arrivate"]], [["sono arrivati"], ["sono arrivate"]]]}, {"inf": "tornare", "pres": ["torno", "torni", "torna", "torniamo", "tornate", "tornano"], "imperf": ["tornavo", "tornavi", "tornava", "tornavamo", "tornavate", "tornavano"], "fut": ["tornerò", "tornerai", "tornerà", "torneremo", "tornerete", "torneranno"], "remoto": ["tornai", "tornasti", "tornò", "tornammo", "tornaste", "tornarono"], "cong": ["torni", "torni", "torni", "torniamo", "torniate", "tornino"], "congimp": ["tornassi", "tornassi", "tornasse", "tornassimo", "tornaste", "tornassero"], "pp": [[["sono tornato"], ["sono tornata"]], [["sei tornato"], ["sei tornata"]], [["è tornato"], ["è tornata"]], [["siamo tornati"], ["siamo tornate"]], [["siete tornati"], ["siete tornate"]], [["sono tornati"], ["sono tornate"]]]}, {"inf": "salire", "pres": ["salgo", "sali", "sale", "saliamo", "salite", "salgono"], "imperf": ["salivo", "salivi", "saliva", "salivamo", "salivate", "salivano"], "fut": ["salirò", "salirai", "salirà", "saliremo", "salirete", "saliranno"], "remoto": ["salii", "salisti", "salì", "salimmo", "saliste", "salirono"], "cong": ["salga", "salga", "salga", "saliamo", "saliate", "salgano"], "congimp": ["salissi", "salissi", "salisse", "salissimo", "saliste", "salissero"], "pp": [[["ho salito"], ["ho salito"]], [["hai salito"], ["hai salito"]], [["ha salito"], ["ha salito"]], [["abbiamo salito"], ["abbiamo salito"]], [["avete salito"], ["avete salito"]], [["hanno salito"], ["hanno salito"]]]}, {"inf": "entrare", "pres": ["entro", "entri", "entra", "entriamo", "entrate", "entrano"], "imperf": ["entravo", "entravi", "entrava", "entravamo", "entravate", "entravano"], "fut": ["entrerò", "entrerai", "entrerà", "entreremo", "entrerete", "entreranno"], "remoto": ["entrai", "entrasti", "entrò", "entrammo", "entraste", "entrarono"], "cong": ["entri", "entri", "entri", "entriamo", "entriate", "entrino"], "congimp": ["entrassi", "entrassi", "entrasse", "entrassimo", "entraste", "entrassero"], "pp": [[["sono entrato"], ["sono entrata"]], [["sei entrato"], ["sei entrata"]], [["è entrato"], ["è entrata"]], [["siamo entrati"], ["siamo entrate"]], [["siete entrati"], ["siete entrate"]], [["sono entrati"], ["sono entrate"]]]}, {"inf": "restare", "pres": ["resto", "resti", "resta", "restiamo", "restate", "restano"], "imperf": ["restavo", "restavi", "restava", "restavamo", "restavate", "restavano"], "fut": ["resterò", "resterai", "resterà", "resteremo", "resterete", "resteranno"], "remoto": ["restai", "restasti", "restò", "restammo", "restaste", "restarono"], "cong": ["resti", "resti", "resti", "restiamo", "restiate", "restino"], "congimp": ["restassi", "restassi", "restasse", "restassimo", "restaste", "restassero"], "pp": [[["sono restato"], ["sono restata"]], [["sei restato"], ["sei restata"]], [["è restato"], ["è restata"]], [["siamo restati"], ["siamo restate"]], [["siete restati"], ["siete restate"]], [["sono restati"], ["sono restate"]]]}, {"inf": "essere", "pres": ["sono", "sei", "è", "siamo", "siete", "sono"], "imperf": ["ero", "eri", "era", "eravamo", "eravate", "erano"], "fut": ["sarò", "sarai", "sarà", "saremo", "sarete", "saranno"], "remoto": ["fui", "fosti", "fu", "fummo", "foste", "furono"], "cong": ["sia", "sia", "sia", "siamo", "siate", "siano"], "congimp": ["fossi", "fossi", "fosse", "fossimo", "foste", "fossero"], "pp": [[["sono stato"], ["sono stata"]], [["sei stato"], ["sei stata"]], [["è stato"], ["è stata"]], [["siamo stati"], ["siamo state"]], [["siete stati"], ["siete state"]], [["sono stati"], ["sono state"]]]}, {"inf": "avere", "pres": ["ho", "hai", "ha", "abbiamo", "avete", "hanno"], "imperf": ["avevo", "avevi", "aveva", "avevamo", "avevate", "avevano"], "fut": ["avrò", "avrai", "avrà", "avremo", "avrete", "avranno"], "remoto": ["ebbi", "avesti", "ebbe", "avemmo", "aveste", "ebbero"], "cong": ["abbia", "abbia", "abbia", "abbiamo", "abbiate", "abbiano"], "congimp": ["avessi", "avessi", "avesse", "avessimo", "aveste", "avessero"], "pp": [[["ho avuto"], ["ho avuto"]], [["hai avuto"], ["hai avuto"]], [["ha avuto"], ["ha avuto"]], [["abbiamo avuto"], ["abbiamo avuto"]], [["avete avuto"], ["avete avuto"]], [["hanno avuto"], ["hanno avuto"]]]}, {"inf": "fare", "pres": ["faccio/fo", "fai", "fa", "facciamo", "fate", "fanno"], "imperf": ["facevo", "facevi", "faceva", "facevamo", "facevate", "facevano"], "fut": ["farò", "farai", "farà", "faremo", "farete", "faranno"], "remoto": ["feci", "facesti", "fece", "facemmo", "faceste", "fecero"], "cong": ["faccia", "faccia", "faccia", "facciamo", "facciate", "facciano"], "congimp": ["facessi", "facessi", "facesse", "facessimo", "faceste", "facessero"], "pp": [[["ho fatto"], ["ho fatto"]], [["hai fatto"], ["hai fatto"]], [["ha fatto"], ["ha fatto"]], [["abbiamo fatto"], ["abbiamo fatto"]], [["avete fatto"], ["avete fatto"]], [["hanno fatto"], ["hanno fatto"]]]}, {"inf": "dire", "pres": ["dico", "dici", "dice", "diciamo", "dite", "dicono"], "imperf": ["dicevo", "dicevi", "diceva", "dicevamo", "dicevate", "dicevano"], "fut": ["dirò", "dirai", "dirà", "diremo", "direte", "diranno"], "remoto": ["dissi", "dicesti", "disse", "dicemmo", "diceste", "dissero"], "cong": ["dica", "dica", "dica", "diciamo", "diciate", "dicano"], "congimp": ["dicessi", "dicessi", "dicesse", "dicessimo", "diceste", "dicessero"], "pp": [[["ho detto"], ["ho detto"]], [["hai detto"], ["hai detto"]], [["ha detto"], ["ha detto"]], [["abbiamo detto"], ["abbiamo detto"]], [["avete detto"], ["avete detto"]], [["hanno detto"], ["hanno detto"]]]}, {"inf": "sapere", "pres": ["so", "sai", "sa", "sappiamo", "sapete", "sanno"], "imperf": ["sapevo", "sapevi", "sapeva", "sapevamo", "sapevate", "sapevano"], "fut": ["saprò", "saprai", "saprà", "sapremo", "saprete", "sapranno"], "remoto": ["seppi", "sapesti", "seppe", "sapemmo", "sapeste", "seppero"], "cong": ["sappia", "sappia", "sappia", "sappiamo", "sappiate", "sappiano"], "congimp": ["sapessi", "sapessi", "sapesse", "sapessimo", "sapeste", "sapessero"], "pp": [[["ho saputo"], ["ho saputo"]], [["hai saputo"], ["hai saputo"]], [["ha saputo"], ["ha saputo"]], [["abbiamo saputo"], ["abbiamo saputo"]], [["avete saputo"], ["avete saputo"]], [["hanno saputo"], ["hanno saputo"]]]}, {"inf": "potere", "pres": ["posso", "puoi", "può", "possiamo", "potete", "possono"], "imperf": ["potevo", "potevi", "poteva", "potevamo", "potevate", "potevano"], "fut": ["potrò", "potrai", "potrà", "potremo", "potrete", "potranno"], "remoto": ["potei/potetti", "potesti", "poté/potette", "potemmo", "poteste", "poterono/potettero"], "cong": ["possa", "possa", "possa", "possiamo", "possiate", "possano"], "congimp": ["potessi", "potessi", "potesse", "potessimo", "poteste", "potessero"], "pp": [[["ho potuto"], ["ho potuto"]], [["hai potuto"], ["hai potuto"]], [["ha potuto"], ["ha potuto"]], [["abbiamo potuto"], ["abbiamo potuto"]], [["avete potuto"], ["avete potuto"]], [["hanno potuto"], ["hanno potuto"]]]}, {"inf": "dovere", "pres": ["devo/debbo", "devi", "deve", "dobbiamo", "dovete", "devono/debbono"], "imperf": ["dovevo", "dovevi", "doveva", "dovevamo", "dovevate", "dovevano"], "fut": ["dovrò", "dovrai", "dovrà", "dovremo", "dovrete", "dovranno"], "remoto": ["dovei/dovetti", "dovesti", "dové/dovette", "dovemmo", "doveste", "doverono/dovettero"], "cong": ["deva/debba", "deva/debba", "deva/debba", "dobbiamo", "dobbiate", "devano/debbano"], "congimp": ["dovessi", "dovessi", "dovesse", "dovessimo", "doveste", "dovessero"], "pp": [[["ho dovuto"], ["ho dovuto"]], [["hai dovuto"], ["hai dovuto"]], [["ha dovuto"], ["ha dovuto"]], [["abbiamo dovuto"], ["abbiamo dovuto"]], [["avete dovuto"], ["avete dovuto"]], [["hanno dovuto"], ["hanno dovuto"]]]}, {"inf": "volere", "pres": ["voglio/vò", "vuoi", "vuole", "vogliamo", "volete", "vogliono"], "imperf": ["volevo", "volevi", "voleva", "volevamo", "volevate", "volevano"], "fut": ["vorrò", "vorrai", "vorrà", "vorremo", "vorrete", "vorranno"], "remoto": ["volli/volsi", "volesti", "volle/volse", "volemmo", "voleste", "vollero/volsero"], "cong": ["voglia", "voglia", "voglia", "vogliamo", "vogliate", "vogliano"], "congimp": ["volessi", "volessi", "volesse", "volessimo", "voleste", "volessero"], "pp": [[["ho voluto"], ["ho voluto"]], [["hai voluto"], ["hai voluto"]], [["ha voluto"], ["ha voluto"]], [["abbiamo voluto"], ["abbiamo voluto"]], [["avete voluto"], ["avete voluto"]], [["hanno voluto"], ["hanno voluto"]]]}, {"inf": "rimanere", "pres": ["rimango", "rimani", "rimane", "rimaniamo", "rimanete", "rimangono"], "imperf": ["rimanevo", "rimanevi", "rimaneva", "rimanevamo", "rimanevate", "rimanevano"], "fut": ["rimarrò", "rimarrai", "rimarrà", "rimarremo", "rimarrete", "rimarranno"], "remoto": ["rimasi", "rimanesti", "rimase", "rimanemmo", "rimaneste", "rimasero"], "cong": ["rimanga", "rimanga", "rimanga", "rimaniamo", "rimaniate", "rimangano"], "congimp": ["rimanessi", "rimanessi", "rimanesse", "rimanessimo", "rimaneste", "rimanessero"], "pp": [[["sono rimasto", "sono rimaso"], ["sono rimasta", "sono rimasa"]], [["sei rimasto", "sei rimaso"], ["sei rimasta", "sei rimasa"]], [["è rimasto", "è rimaso"], ["è rimasta", "è rimasa"]], [["siamo rimasti", "siamo rimasi"], ["siamo rimaste", "siamo rimase"]], [["siete rimasti", "siete rimasi"], ["siete rimaste", "siete rimase"]], [["sono rimasti", "sono rimasi"], ["sono rimaste", "sono rimase"]]]}, {"inf": "tenere", "pres": ["tengo", "tieni", "tiene", "teniamo", "tenete", "tengono"], "imperf": ["tenevo", "tenevi", "teneva", "tenevamo", "tenevate", "tenevano"], "fut": ["terrò", "terrai", "terrà", "terremo", "terrete", "terranno"], "remoto": ["tenni/tenei/tenetti", "tenesti", "tenne/tené/tenette", "tenemmo", "teneste", "tennero/tenerono/tenettero"], "cong": ["tenga", "tenga", "tenga", "teniamo", "teniate", "tengano"], "congimp": ["tenessi", "tenessi", "tenesse", "tenessimo", "teneste", "tenessero"], "pp": [[["ho tenuto"], ["ho tenuto"]], [["hai tenuto"], ["hai tenuto"]], [["ha tenuto"], ["ha tenuto"]], [["abbiamo tenuto"], ["abbiamo tenuto"]], [["avete tenuto"], ["avete tenuto"]], [["hanno tenuto"], ["hanno tenuto"]]]}, {"inf": "dare", "pres": ["do", "dai", "dà", "diamo", "date", "danno"], "imperf": ["davo", "davi", "dava", "davamo", "davate", "davano"], "fut": ["darò", "darai", "darà", "daremo", "darete", "daranno"], "remoto": ["diedi/detti", "desti", "diede/dette/dètte", "demmo", "deste", "diedero/dettero"], "cong": ["dia", "dia", "dia", "diamo", "diate", "diano"], "congimp": ["dessi", "dessi", "desse", "dessimo", "deste", "dessero"], "pp": [[["ho dato"], ["ho dato"]], [["hai dato"], ["hai dato"]], [["ha dato"], ["ha dato"]], [["abbiamo dato"], ["abbiamo dato"]], [["avete dato"], ["avete dato"]], [["hanno dato"], ["hanno dato"]]]}, {"inf": "stare", "pres": ["sto", "stai", "sta", "stiamo", "state", "stanno"], "imperf": ["stavo", "stavi", "stava", "stavamo", "stavate", "stavano"], "fut": ["starò", "starai", "starà", "staremo", "starete", "staranno"], "remoto": ["stetti", "stesti", "stette", "stemmo", "steste", "stettero"], "cong": ["stia", "stia", "stia", "stiamo", "stiate", "stiano"], "congimp": ["stessi", "stessi", "stesse", "stessimo", "steste", "stessero"], "pp": [[["sono stato"], ["sono stata"]], [["sei stato"], ["sei stata"]], [["è stato"], ["è stata"]], [["siamo stati"], ["siamo state"]], [["siete stati"], ["siete state"]], [["sono stati"], ["sono state"]]]}];
+
+/* ===== Noyaux (corrigés, compléments neutres) ===== */
+var CORES = [
+["io",0,"m","studiare","l'italiano con passione"],["tu",1,"m","parlare","troppo in fretta"],
+["mia sorella",2,"f","ascoltare","la stessa canzone"],["noi",3,"m","mangiare","una buona pizza insieme"],
+["i bambini",5,"m","giocare","in giardino"],["voi",4,"m","guardare","troppa televisione"],
+["Marco",2,"m","leggere","il giornale"],["io",0,"m","scrivere","una lettera ai miei amici"],
+["tu",1,"m","prendere","l'autobus per andare al lavoro"],["mio padre",2,"m","bere","un bicchiere di vino a cena"],
+["loro",5,"m","vivere","in una grande città"],["noi",3,"m","andare","al mare"],
+["io",0,"m","dormire","poco e male"],["mia madre",2,"f","cucinare","dei piatti deliziosi"],
+["tu",1,"m","capire","tutto molto in fretta"],["gli studenti",5,"m","finire","i compiti prima di cena"],
+["io",0,"m","lavorare","in un ufficio in centro"],["voi",4,"m","aspettare","l'autobus alla fermata"],
+["Maria",2,"f","cantare","una canzone napoletana"],["noi",3,"m","viaggiare","in treno per l'Italia"],
+["i miei amici",5,"m","arrivare","in ritardo alla riunione"],["tu",1,"m","perdere","le chiavi di casa"],
+["io",0,"m","comprare","il pane dal fornaio"],["lui",2,"m","vendere","la sua vecchia macchina"],
+["noi",3,"m","chiedere","aiuto al professore"],["loro",5,"m","rispondere","a tutte le domande"],
+["io",0,"m","ricevere","molte lettere dall'estero"],["tu",1,"m","aprire","la finestra della cucina"],
+["mia nonna",2,"f","dire","la verità a tutti"],["i turisti",5,"m","vedere","i monumenti della città"],
+["io",0,"m","conoscere","molte persone interessanti"],["tu",1,"m","sapere","tante cose sulla storia"],
+["noi",3,"m","uscire","con gli amici"],["lei",2,"f","salire","le scale di corsa"],
+["voi",4,"m","tornare","a casa molto tardi"],["io",0,"m","aiutare","i miei genitori in cucina"],
+["gli operai",5,"m","lavorare","in fabbrica"],["tu",1,"m","imparare","una lingua nuova"],
+["la professoressa",2,"f","insegnare","matematica al liceo"],["noi",3,"m","restare","a casa tutto il giorno"],
+["io",0,"m","pensare","al mio futuro"],["i miei cugini",5,"m","venire","a trovarci"],
+["tu",1,"m","mettere","le scarpe sbagliate"],["lui",2,"m","decidere","tutto all'ultimo momento"],
+["noi",3,"m","camminare","lungo il fiume"],["le ragazze",5,"f","nuotare","in piscina"],
+["io",0,"m","ricordare","i bei momenti insieme"],["voi",4,"m","portare","i bambini a scuola"],
+["mio fratello",2,"m","tenere","la stanza in disordine"],["io",0,"m","cercare","un nuovo lavoro"],
+["tu",1,"m","amare","la musica classica"],["noi",3,"m","incontrare","gli amici al bar"],
+["loro",5,"m","dare","una festa per il compleanno"],["io",0,"m","avere","molto lavoro da fare"],
+["tu",1,"m","essere","di buon umore"],["il treno",2,"m","arrivare","in anticipo"],
+["noi",3,"m","fare","una lunga passeggiata"],["i negozi",5,"m","aprire","molto presto"],
+["lei",2,"f","partire","per un lungo viaggio"],["voi",4,"m","finire","il progetto in tempo"],
+["io",0,"m","bere","troppo caffè"],["mia zia",2,"f","vivere","da sola in campagna"],
+["noi",3,"m","sentire","la mancanza di casa"],["i bambini",5,"m","dormire","con la luce accesa"],
+["tu",1,"m","pulire","la cucina dopo cena"],["lui",2,"m","studiare","ingegneria all'università"],
+["le mie amiche",5,"f","arrivare","puntuali all'appuntamento"],["tu",1,"m","cantare","sotto la doccia"]
+];
+/* ===== Noyaux multi-trous : [personne, genre, "testo con {0} {1}", [verbi]] ===== */
+var MULTICORES = [
+[2,"m","Marco {0} a casa e {1} qualcosa.",["arrivare","mangiare"]],
+[0,"m","io {0} il libro e {1} la prima pagina.",["aprire","leggere"]],
+[3,"m","noi {0} di casa e {1} al parco.",["uscire","andare"]],
+[1,"m","tu {0} il caffè e {1} il giornale.",["prendere","comprare"]],
+[5,"m","i bambini {0} in giardino e {1} felici.",["giocare","cantare"]],
+[0,"m","io {0} di casa, {1} l'autobus e {2} al lavoro.",["uscire","prendere","arrivare"]],
+[2,"f","Maria {0} la porta ed {1} in casa.",["aprire","entrare"]],
+[1,"m","tu {0} la lezione ma non {1} la risposta.",["ascoltare","capire"]],
+[3,"m","noi {0} al ristorante e {1} una buona pizza.",["andare","mangiare"]],
+[5,"m","i turisti {0} in città e {1} i monumenti.",["arrivare","vedere"]],
+[0,"m","io {0} un film e poi {1} subito.",["guardare","dormire"]],
+[2,"m","mio padre {0} dal lavoro e {1} un caffè.",["tornare","bere"]],
+[1,"m","tu {0} la domanda e {1} con calma.",["sentire","rispondere"]],
+[3,"m","noi {0} i biglietti e {1} per Roma.",["comprare","partire"]],
+[4,"m","voi {0} i compiti e poi {1} a casa.",["finire","restare"]],
+[0,"m","io {0} la finestra perché {1} caldo.",["aprire","avere"]],
+[2,"f","mia sorella {0} un amico e {1} a lungo con lui.",["chiamare","parlare"]],
+[5,"m","i miei amici {0} al bar e {1} di tutto.",["arrivare","parlare"]]
+];
+var WRAP = {
+  pres:["Di solito,","Spesso,","Ogni giorno,","Normalmente,","In genere,"],
+  imperf:["Da giovane,","Una volta,","Prima,","A quei tempi,","Allora,"],
+  fut:["Domani,","Presto,","L'anno prossimo,","Un giorno,","Fra poco,"],
+  remoto:["Molti anni fa,","Quell'anno,","Quel giorno,","Allora,","Tanto tempo fa,"],
+  prossimo:["Ieri,","Stamattina,","La settimana scorsa,","Poco fa,","Ieri sera,"],
+  cong:["Bisogna","È possibile","È importante","È meglio","Sembra"],
+  congimp:["Bisognava","Era possibile","Era importante","Era meglio","Sembrava"]
+};
+var IT_ORDER=["pres","prossimo","imperf","remoto","fut","cong","congimp"];
+var IT_LABEL={pres:"Presente",prossimo:"Passato prossimo",imperf:"Imperfetto",remoto:"Passato remoto",fut:"Futuro",cong:"Congiuntivo",congimp:"Cong. imperfetto"};
+var IT_NOTE={pres:"Presente : azione abituale o in corso.",prossimo:"Passato prossimo : ausiliare (avere/essere) + participio. Con essere, accordo col soggetto.",imperf:"Imperfetto : descrizione o abitudine nel passato.",remoto:"Passato remoto : azione passata e conclusa (racconto).",fut:"Futuro semplice : azione futura.",cong:"Congiuntivo presente : dopo bisogna che, è possibile che…",congimp:"Congiuntivo imperfetto : dopo un passato o « sarebbe meglio che… »."};
+function itvfind(inf){ for(var i=0;i<IT_VERBS.length;i++) if(IT_VERBS[i].inf===inf) return IT_VERBS[i]; return null; }
+function rand(a){ return Math.floor(Math.random()*a.length); }
+
+function blankData(v,gp,i,g){
+  var answer,accepts,cross=null,crossGp=null;
+  if(gp==="prossimo"){ var mf=v.pp[i],disp=(g==="f")?mf[1]:mf[0]; answer=disp[0]; accepts=mf[0].concat(mf[1]); cross=v.remoto[i].split("/"); crossGp="remoto"; }
+  else { var acc=v[gp][i].split("/"); answer=acc[0]; accepts=acc.slice(); if(gp==="remoto"){ var mf2=v.pp[i]; cross=mf2[0].concat(mf2[1]); crossGp="prossimo"; } }
+  return {inf:v.inf,answer:answer,accepts:accepts,cross:cross,crossGp:crossGp};
+}
+function buildSingle(gp,ci,wi){
+  var c=CORES[ci],v=itvfind(c[3]),sub=c[0],i=c[1],g=c[2],compl=c[4];
+  var text=(gp==="cong"||gp==="congimp")?WRAP[gp][wi]+" che "+sub+" {0} "+compl+".":WRAP[gp][wi]+" "+sub+" {0} "+compl+".";
+  return {id:"s|"+gp+"|"+ci+"|"+wi,gp:gp,text:text,blanks:[blankData(v,gp,i,g)],note:IT_NOTE[gp],multi:false};
+}
+function buildMulti(gp,mi,wi){
+  var mc=MULTICORES[mi],i=mc[0],g=mc[1],tmpl=mc[2],verbs=mc[3];
+  var blanks=verbs.map(function(inf){ return blankData(itvfind(inf),gp,i,g); });
+  var head=(gp==="cong"||gp==="congimp")?WRAP[gp][wi]+" che ":WRAP[gp][wi]+" ";
+  return {id:"m|"+gp+"|"+mi+"|"+wi,gp:gp,text:head+tmpl,blanks:blanks,note:IT_NOTE[gp],multi:true};
+}
+function genItem(gp){ if(Math.random()<0.2 && MULTICORES.length) return buildMulti(gp,rand(MULTICORES),rand(WRAP[gp])); return buildSingle(gp,rand(CORES),rand(WRAP[gp])); }
+function rebuildById(id){ var p=id.split("|"); return (p[0]==="m")?buildMulti(p[1],+p[2],+p[3]):buildSingle(p[1],+p[2],+p[3]); }
+
+function rappelBody(gp){
+  function grid(rows){ var h="<div class='rap-grid'>"; rows.forEach(function(r){ h+="<span class='p'>"+r[0]+"</span><span class='e'>"+r[1]+"</span>"; }); return h+"</div>"; }
+  if(gp==="pres") return "<div class='rap-title'>Presente — desinenze (-are)</div>"+grid([["io","-o"],["tu","-i"],["lui / lei","-a"],["noi","-iamo"],["voi","-ate"],["loro","-ano"]])+"<div class='rap-line'><b>-ere :</b> -o,-i,-e,-iamo,-ete,-ono · <b>-ire :</b> -o,-i,-e,-iamo,-ite,-ono (capire → capisco).</div><div class='rap-line'><b>Irregolari :</b> essere (sono), avere (ho), fare (faccio), andare (vado), venire (vengo).</div>";
+  if(gp==="imperf") return "<div class='rap-title'>Imperfetto — desinenze (-are)</div>"+grid([["io","-avo"],["tu","-avi"],["lui / lei","-ava"],["noi","-avamo"],["voi","-avate"],["loro","-avano"]])+"<div class='rap-line'><b>-ere →</b> -evo · <b>-ire →</b> -ivo (bere → bevevo, dire → dicevo, fare → facevo).</div><div class='rap-line'>Solo <b>essere</b> è irregolare : ero, eri, era, eravamo, eravate, erano.</div>";
+  if(gp==="fut") return "<div class='rap-title'>Futuro — desinenze</div>"+grid([["io","-ò"],["tu","-ai"],["lui / lei","-à"],["noi","-emo"],["voi","-ete"],["loro","-anno"]])+"<div class='rap-line'>Radicale : -are/-ere → <b>-er-</b>, -ire → <b>-ir-</b>.</div><div class='rap-line'><b>Irregolari :</b> essere→sar-, avere→avr-, andare→andr-, venire→verr-, fare→far-, bere→berr-, rimanere→rimarr-.</div>";
+  if(gp==="remoto") return "<div class='rap-title'>Passato remoto — desinenze (-are)</div>"+grid([["io","-ai"],["tu","-asti"],["lui / lei","-ò"],["noi","-ammo"],["voi","-aste"],["loro","-arono"]])+"<div class='rap-line'><b>-ere :</b> -ei/-etti,-esti,-é/-ette,-emmo,-este,-erono · <b>-ire :</b> -ii,-isti,-ì,-immo,-iste,-irono.</div><div class='rap-line'><b>Molti irregolari :</b> essere→fui, avere→ebbi, fare→feci, dire→dissi, vedere→vidi, prendere→presi.</div>";
+  if(gp==="cong") return "<div class='rap-title'>Congiuntivo presente — desinenze (-are)</div>"+grid([["che io","-i"],["che tu","-i"],["che lui","-i"],["che noi","-iamo"],["che voi","-iate"],["che loro","-ino"]])+"<div class='rap-line'><b>-ere/-ire →</b> -a,-a,-a,-iamo,-iate,-ano (capire → capisca).</div><div class='rap-line'><b>Irregolari :</b> essere→sia, avere→abbia, fare→faccia, andare→vada, venire→venga.</div>";
+  if(gp==="congimp") return "<div class='rap-title'>Congiuntivo imperfetto — desinenze (-are)</div>"+grid([["che io","-assi"],["che tu","-assi"],["che lui","-asse"],["che noi","-assimo"],["che voi","-aste"],["che loro","-assero"]])+"<div class='rap-line'><b>-ere →</b> -essi · <b>-ire →</b> -issi (credere → credessi, finire → finissi).</div><div class='rap-line'><b>Irregolari :</b> essere→fossi, dare→dessi, stare→stessi, fare→facessi.</div>";
+  if(gp==="prossimo") return "<div class='rap-title'>Passato prossimo</div><div class='rap-line'><b>Formation :</b> ausiliare <b>avere</b> o <b>essere</b> (presente) + participio.</div><div class='rap-line'><b>Essere</b> con i verbi di movimento/stato (andare, venire, partire, arrivare, uscire, entrare, tornare, restare…).</div><div class='rap-line'><b>Accordo :</b> con essere, il participio concorda col soggetto (lei è andat<b>a</b>, loro sono andat<b>i</b>).</div>";
+  return "";
+}
+function deaccent(s){ return s.normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+function clean(s){ s=(s||"").trim().toLowerCase(); s=s.replace(/^(ch'|che\s+)/,""); s=s.replace(/^(io\s+|tu\s+|lui\s+|lei\s+|egli\s+|ella\s+|noi\s+|voi\s+|loro\s+)/,""); return s.replace(/\s+/g," ").trim(); }
+function tenseActive(gp){ if(revision) return true; return selMode==="all" || !!selSet[gp]; }
+function judgeDetail(raw, bl){
+  var na=clean(raw), i, base=bl.accepts, xr=(bl.cross && tenseActive(bl.crossGp))?bl.cross:[];
+  for(i=0;i<base.length;i++) if(na===clean(base[i])) return {res:"ok",cross:false};
+  for(i=0;i<xr.length;i++) if(na===clean(xr[i])) return {res:"ok",cross:true};
+  for(i=0;i<base.length;i++) if(deaccent(na)===deaccent(clean(base[i]))) return {res:"near",cross:false};
+  for(i=0;i<xr.length;i++) if(deaccent(na)===deaccent(clean(xr[i]))) return {res:"near",cross:true};
+  return {res:"ko",cross:false};
+}
+function judgeBlank(raw, bl){ return judgeDetail(raw, bl).res; }
+
+var selMode="all",selSet={},revision=false,cur=null,answered=false,emptyRev=false;
+var good=0,total=0,streak=0,lastId=""; var recent=[]; var missed=loadMissed();
+function loadMissed(){ return new Set((window.exProgress&&window.exProgress.missed)||[]); }
+function saveMissed(){ if(window.exSaveMissed) window.exSaveMissed(Array.from(missed)); }
+function selArray(){ var a=[]; for(var k in selSet) if(selSet[k]) a.push(k); return a; }
+function pushRecent(id){ recent.push(id); if(recent.length>60) recent.shift(); }
+function makeItem(){ var gps=(selMode==="all")?IT_ORDER:selArray(); if(gps.length===0) gps=IT_ORDER; return genItem(gps[rand(gps)]); }
+function newQuestion(){
+  if(revision){ var ids=Array.from(missed).filter(function(id){ return !!rebuildById(id); });
+    if(ids.length===0){ renderEmptyRevision(); return; }
+    var it=null,guard=0; do{ it=rebuildById(ids[Math.floor(Math.random()*ids.length)]); guard++; }while(it&&ids.length>1&&it.id===lastId&&guard<20);
+    emptyRev=false; cur=it; answered=false; lastId=it.id; render(); return; }
+  var q,guard=0; do{ q=makeItem(); guard++; }while(recent.indexOf(q.id)!==-1&&guard<60);
+  emptyRev=false; cur=q; answered=false; lastId=q.id; pushRecent(q.id); render();
+}
+function render(){
+  var html=cur.text.replace(/\{(\d+)\}/g, function(_,k){ var bl=cur.blanks[+k];
+    return "<input class='blank-input' data-k='"+k+"' type='text' autocomplete='off' autocapitalize='none' autocorrect='off' spellcheck='false' /><span class='inf'> ("+bl.inf+")</span>"; });
+  document.getElementById("sentence").innerHTML=html;
+  var fb=document.getElementById("feedback"); fb.innerHTML=""; fb.className="feedback";
+  document.getElementById("card").classList.remove("good","bad","near");
+  var mb=document.getElementById("mainbtn"); mb.textContent="Vérifier"; mb.disabled=false;
+  var dk=document.getElementById("dontknow"); dk.style.display=""; dk.disabled=false;
+  document.getElementById("rappel-body").innerHTML=rappelBody(cur.gp); document.getElementById("rappel").open=false;
+  var inps=document.querySelectorAll("#sentence .blank-input");
+  Array.prototype.forEach.call(inps,function(inp){ inp.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); onMain(); } }); });
+  if(inps[0]) setTimeout(function(){ inps[0].focus(); },30);
+  updateScore();
+}
+function renderEmptyRevision(){ emptyRev=true; cur=null;
+  document.getElementById("sentence").innerHTML="<div style='font-size:16px;color:#55616f;line-height:1.5'>Aucun verbe raté pour l'instant.<br>Fais quelques exercices : ceux que tu manques arriveront ici.</div>";
+  var fb=document.getElementById("feedback"); fb.innerHTML=""; fb.className="feedback"; document.getElementById("card").classList.remove("good","bad","near");
+  var mb=document.getElementById("mainbtn"); mb.textContent="Revenir aux exercices"; mb.disabled=false; document.getElementById("dontknow").style.display="none"; }
+function finish(details){
+  answered=true; total++;
+  var results=details.map(function(d){ return d.res; });
+  var worst = results.indexOf("ko")>=0 ? "ko" : (results.indexOf("near")>=0 ? "near" : "ok");
+  var card=document.getElementById("card");
+  var inps=document.querySelectorAll("#sentence .blank-input");
+  var crossForms=[], usedGp=null;
+  Array.prototype.forEach.call(inps,function(inp){ var k=+inp.getAttribute("data-k"), d=details[k], bl=cur.blanks[k];
+    inp.classList.add(d.res==="ko"?"res-ko":(d.res==="near"?"res-near":"res-ok"));
+    if(d.res==="ok"){ inp.value=inp.value.trim(); if(d.cross && bl.answer){ crossForms.push(bl.answer); usedGp=bl.crossGp; } }
+    else { inp.value=bl.answer; }
+    inp.disabled=true; });
+  var crossNote="";
+  if(worst==="ok" && crossForms.length){
+    crossNote="<span class='xnote'>Tu as répondu au <b>"+IT_LABEL[usedGp]+"</b>, c'est juste. Le <b>"+IT_LABEL[cur.gp]+"</b> marchait aussi : "+crossForms.join(", ")+".</span>";
+  }
+  tally(worst); if(worst==="ok"||worst==="near"){ good++; streak++; card.classList.add(worst==="near"?"near":"good"); if(revision){ missed.delete(cur.id); saveMissed(); updateRevChip(); } }
+  else { streak=0; card.classList.add("bad"); missed.add(cur.id); saveMissed(); updateRevChip(); }
+  document.getElementById("dontknow").style.display="none";
+  var fb=document.getElementById("feedback"); fb.className="feedback "+(worst==="ko"?"bad":"good");
+  if(worst==="ok") fb.innerHTML="<b style='color:var(--success)'>Bravo !</b>"+crossNote+"<span class='note'>"+cur.note+"</span>";
+  else if(worst==="near") fb.innerHTML="<b style='color:#c77f14'>Presque !</b> Attention à l'accent.<span class='note'>"+cur.note+"</span>";
+  else { var ans=cur.blanks.map(function(b){ return "<span class='sol'>"+b.answer+"</span>"; }).join(", ");
+         fb.innerHTML=(cur.blanks.length>1?"Réponses : ":"Réponse : ")+ans+"<span class='note'>"+cur.note+"</span>"; }
+  var mb=document.getElementById("mainbtn"); mb.textContent="Suivant →"; mb.disabled=false; updateScore();
+}
+function onMain(){
+  if(emptyRev){ setRevision(false); return; }
+  if(answered){ newQuestion(); return; }
+  var inps=document.querySelectorAll("#sentence .blank-input");
+  var firstEmpty=-1; Array.prototype.forEach.call(inps,function(inp,idx){ if(firstEmpty<0 && !clean(inp.value)) firstEmpty=idx; });
+  if(firstEmpty>=0){ inps[firstEmpty].focus(); return; }
+  var details=[]; Array.prototype.forEach.call(inps,function(inp){ var k=+inp.getAttribute("data-k"); details[k]=judgeDetail(inp.value, cur.blanks[k]); });
+  finish(details);
+}
+function onDontKnow(){ if(!answered&&!emptyRev){ var r=cur.blanks.map(function(){ return {res:"ko",cross:false}; }); finish(r); } }
+function updateScore(){ document.getElementById("sc-good").textContent=good; document.getElementById("sc-total").textContent=total; document.getElementById("sc-streak").textContent="série : "+streak+(streak>=3?" 🔥":""); }
+function updateRevChip(){ document.getElementById("revbtn").textContent="Révision des ratés ("+missed.size+")"; }
+function buildTabs(){
+  var defs=[["all","Tous"]]; IT_ORDER.forEach(function(c){ defs.push([c,IT_LABEL[c]]); });
+  var html=""; defs.forEach(function(d){ html+="<button class='ex-tab' data-gp='"+d[0]+"'>"+d[1]+"</button>"; });
+  document.getElementById("tabs").innerHTML=html;
+  Array.prototype.forEach.call(document.querySelectorAll(".ex-tab"),function(t){ t.addEventListener("click",function(){
+    var code=t.getAttribute("data-gp"); revision=false;
+    if(code==="all"){ selMode="all"; selSet={}; } else { if(selMode==="all"){ selMode="custom"; selSet={}; selSet[code]=true; } else { selSet[code]=!selSet[code]; if(selArray().length===0) selMode="all"; } }
+    refreshControls(); newQuestion(); exPersistSel(); }); });
+  refreshControls();
+}
+function refreshControls(){ Array.prototype.forEach.call(document.querySelectorAll(".ex-tab"),function(t){ var code=t.getAttribute("data-gp"); var on=!revision&&((code==="all"&&selMode==="all")||(code!=="all"&&selMode==="custom"&&!!selSet[code])); t.classList.toggle("ex-on",on); t.classList.toggle("dim",revision); }); document.getElementById("revbtn").classList.toggle("ex-on",revision); }
+function setRevision(on){ revision=on; refreshControls(); newQuestion(); exPersistSel(); }
+function exPersistSel(){ if(window.exSetSel) window.exSetSel(selMode,selSet); }
+function tally(worst){ if(window.exTally) window.exTally(worst); }
+var EX_HTML = "<div id=\"exroot\"><button id=\"ex-home\" class=\"homebtn\">← Accueil</button><div class=\"ex-head\"><div class=\"ex-title\">Exercices · Italien</div><div class=\"ex-sub\">Conjugaison · hors ligne, sans IA</div></div><div class=\"ex-tabs\" id=\"tabs\"></div><div class=\"ex-hint\">Astuce : clique sur plusieurs temps pour les mélanger.</div><div class=\"revrow\"><button class=\"revbtn\" id=\"revbtn\">Révision des ratés (0)</button></div><div class=\"ex-card\" id=\"card\"><div class=\"scoreline\"><span>Score : <b id=\"sc-good\">0</b> / <b id=\"sc-total\">0</b></span><span id=\"sc-streak\">série : 0</span></div><div class=\"sentence\" id=\"sentence\"></div><div class=\"feedback\" id=\"feedback\"></div><button class=\"btn btn-primary\" id=\"mainbtn\">Vérifier</button><button class=\"btn-secondary\" id=\"dontknow\">Je ne sais pas</button></div><p class=\"consigne\">Écris la forme conjuguée dans le trou, puis Entrée ou « Vérifier ».</p><details class=\"rappel\" id=\"rappel\"><summary class=\"ex-sum\"><span>Rappel : la conjugaison</span><span class=\"chev\">▸</span></summary><div class=\"ex-rbody\" id=\"rappel-body\"></div></details></div>";
+function exOpen(){
+  document.body.className="";
+  var root=document.getElementById("root");
+  root.innerHTML = EX_HTML;
+  if(window.exProgress){ selMode=(window.exProgress.selMode==="custom")?"custom":"all"; selSet=window.exProgress.selSet||{}; }
+  missed = loadMissed();
+  var hb=document.getElementById("ex-home"); if(hb) hb.addEventListener("click",function(){ if(window.goHome) window.goHome(); });
+  document.getElementById("mainbtn").addEventListener("click",onMain);
+  document.getElementById("dontknow").addEventListener("click",onDontKnow);
+  document.getElementById("revbtn").addEventListener("click",function(){ setRevision(!revision); });
+  buildTabs(); updateRevChip(); newQuestion();
+  if(typeof setFooter==="function") setFooter();
+}
+window.EX = { open: exOpen };
+
+
+})();
 
 // Expose les fonctions au scope global (pour les onclick inline)
 window.setView = setView;

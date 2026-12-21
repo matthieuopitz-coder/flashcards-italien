@@ -1,42 +1,49 @@
-const CACHE = "flashcards-v30";
-const FILES = [
-  "/flashcards-italien/",
-  "/flashcards-italien/index.html",
-  "/flashcards-italien/manifest.json",
-  "/flashcards-italien/icon-192.png",
-  "/flashcards-italien/icon-512.png"
-];
+// Service worker de l'appli Flashcards.
+// Réseau d'abord : chaque mise à jour publiée sur GitHub arrive au lancement suivant (compter jusqu'à 10 minutes).
+// Le cache ne sert qu'en secours : hors ligne, ou si GitHub répond par une erreur.
+const PREFIX = "flashcards-v";
+const CACHE = PREFIX + "8.22";
+const LIBS = "flashcards-lib-firebase-11.0.2";     // bibliothèque Firebase : version figée, gardée pour démarrer hors ligne
+const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./layer_fr.png", "./layer_it.png", "./layer_ar.png"];
 
-self.addEventListener("install", e => {
+self.addEventListener("install", (e) => {
+  // Un fichier manquant ne doit pas bloquer la mise à jour.
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(ASSETS.map((a) => c.add(a).catch(() => {})))));
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
 });
 
-self.addEventListener("activate", e => {
-  e.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
-});
+// Ne supprime que ses propres anciens caches : la vraie appli et la version test sont sur le même domaine.
+function clean() {
+  return caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE).map((k) => caches.delete(k))));
+}
+self.addEventListener("activate", (e) => { e.waitUntil(clean().then(() => self.clients.claim())); });
 
-self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET") return;
-  const url = new URL(e.request.url);
-  // Ne jamais mettre en cache les appels Firebase (authentification, base de données)
-  if (url.hostname.indexOf("firebase") !== -1 ||
-      url.hostname.indexOf("googleapis") !== -1 ||
-      url.hostname.indexOf("gstatic") !== -1 ||
-      url.hostname.indexOf("firebaseio") !== -1) {
-    return; // laisse le réseau gérer directement
+// Cherche uniquement dans le cache de cette version, jamais dans un reste d'une version précédente.
+function fromCache(req) {
+  return caches.open(CACHE).then((c) => c.match(req, { ignoreSearch: req.mode === "navigate" })
+    .then((r) => r || (req.mode === "navigate" ? c.match("./index.html") : undefined)));
+}
+
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+
+  if (url.hostname === "www.gstatic.com" && url.pathname.startsWith("/firebasejs/11.0.2/")) {
+    e.respondWith(caches.open(LIBS).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => {
+      if (res.ok) c.put(req, res.clone());
+      return res;
+    }))));
+    return;
   }
+  if (url.origin !== self.location.origin) return;  // connexion et base de données : jamais interceptées
+
+  if (req.mode === "navigate") e.waitUntil(clean());   // l'ancienne version peut recréer son cache juste après la mise à jour
   e.respondWith(
-    fetch(e.request)
-      .then(resp => {
-        const copy = resp.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
-        return resp;
-      })
-      .catch(() => caches.match(e.request))
+    fetch(req).then((res) => {
+      if (!res.ok) return fromCache(req).then((hit) => hit || res);
+      if (!url.search) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}); }
+      return res;
+    }).catch(() => fromCache(req).then((hit) => hit || Response.error()))
   );
 });

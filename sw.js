@@ -2,7 +2,7 @@
 // Réseau d'abord : chaque mise à jour publiée sur GitHub arrive au lancement suivant (compter jusqu'à 10 minutes).
 // Le cache sert en secours : hors ligne, si GitHub répond par une erreur, ou s'il met plus de 2,5 s à répondre.
 const PREFIX = "flashcards-v";
-const CACHE = PREFIX + "8.25";
+const CACHE = PREFIX + "8.26";
 const LIBS = "flashcards-lib-firebase-11.0.2";     // bibliothèque Firebase : version figée, gardée pour démarrer hors ligne
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./layer_fr.png", "./layer_it.png", "./layer_ar.png"];
 

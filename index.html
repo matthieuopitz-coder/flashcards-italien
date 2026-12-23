@@ -237,7 +237,7 @@
   .hc-art img, .hc-art svg { position:absolute; inset:0; width:100%; height:100%; }
   .hc-art img { transform:scale(1.16) translate(-1%,2%); }
   .hc-name { font-size:20px; font-weight:700; line-height:1.2; }
-  .hc-count { margin-top:4px; font-size:13px; color:rgba(255,255,255,.88); }
+  .hc-count { margin-top:4px; font-size:13px; color:#fff; }
   .hub-contact { display:flex; align-items:center; gap:8px; align-self:center; margin-bottom:8px; padding:10px 18px; border-radius:22px; border:1.5px solid rgba(255,255,255,.55); background:rgba(255,255,255,.12); color:#fff; font:600 14px/1 system-ui,sans-serif; cursor:pointer; }
   .hub-contact svg { width:18px; height:18px; }
   @media (prefers-reduced-motion: reduce) { .hub-card { transition:none; } }
@@ -271,6 +271,14 @@
   #exroot .topic-btn #topic-label { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   #exroot .topic-btn .chev { transition:transform .18s; color:#6b7786; }
   #exroot .topic-btn[aria-expanded=true] .chev { transform:rotate(180deg); }
+  #exroot .lv-btn { flex:0 0 auto; }
+  #exroot .lv-btn.on { background:#d9f2e3; color:#04562f; }
+  #exroot .lv-btn:disabled { opacity:.6; cursor:default; }
+  #exroot .lv-menu { position:absolute; z-index:21; top:calc(100% + 6px); right:0; min-width:190px; padding:6px; border-radius:14px; background:#fff; box-shadow:0 16px 40px rgba(0,0,0,.3); }
+  #exroot .lv-menu button { display:block; width:100%; padding:12px 14px; border:none; border-radius:10px; background:none; color:var(--ink); font-size:16px; text-align:left; cursor:pointer; }
+  #exroot .lv-menu button[aria-pressed=true] { background:#e6f5ec; color:#04562f; font-weight:700; }
+  #mast-lv { float:right; }
+  @media (max-width:370px) { #exroot .topic-btn { font-size:13.5px; padding:10px 11px; gap:5px; } }
   #exroot .topic-veil { position:fixed; inset:0; z-index:20; background:rgba(0,0,0,.28); }
   #exroot .topic-menu { position:absolute; z-index:21; top:calc(100% + 6px); left:0; right:0; max-height:calc(100vh - 130px); overflow-y:auto; padding:8px 16px 16px; border-radius:16px; background:#fff; box-shadow:0 16px 40px rgba(0,0,0,.3); }
   #exroot .topic { display:flex; align-items:center; gap:12px; padding:9px 0; font-size:16px; color:var(--ink); cursor:pointer; }
@@ -283,11 +291,11 @@
   #exroot .mbar i { display:block; height:100%; border-radius:4px; }
   #exroot .mpct { width:38px; text-align:right; font-size:12.5px; font-weight:600; color:#5c6875; font-variant-numeric:tabular-nums; }
   #exroot .mast.few .mbar i { opacity:.45; }
-  #exroot .mast.few .mpct { font-weight:500; color:#8a95a1; }
+  #exroot .mast.few .mpct { font-weight:500; color:#66717d; }
   @media (max-width:370px) { #exroot .topic { gap:10px; } #exroot .mast { gap:5px; } #exroot .mbar { width:34px; } #exroot .mpct { width:37px; font-size:12px; } }
   #exroot .topic-group { margin:10px 0 2px; font-size:13px; color:#6b7786; }
   #exroot .topic.rev { margin-top:8px; padding-top:13px; border-top:1px solid #e3e8ec; font-weight:600; }
-  #exroot .topic.rev.off { color:#7c8794; font-weight:500; cursor:default; }
+  #exroot .topic.rev.off { color:#66717d; font-weight:500; cursor:default; }
   #exroot #topic-ok { position:sticky; bottom:0; margin-top:8px; width:100%; }
   #exroot #topic-ok:disabled { opacity:.45; }
 
@@ -301,10 +309,11 @@
   #exroot .scoreline { display:flex; justify-content:space-between; align-items:center; font-size:12.5px; color:#6b7786; margin-bottom:8px; }
   #exroot .scoreline b { color:var(--ink); font-weight:700; }
   #exroot .sentence { display:flow-root; min-height:108px; margin:0 0 12px; font-size:19px; line-height:36px; text-align:left; color:var(--ink); }
-  #exroot .sentence .inf { color:#7c8794; font-style:italic; font-size:15px; }
+  #exroot .sentence .inf { color:#5c6875; font-style:italic; font-size:15px; }
   #exroot .sentence .nw { white-space:nowrap; }
   #exroot .sentence u { text-decoration-thickness:2px; text-underline-offset:4px; text-decoration-color:#7c8794; }
   #exroot .ex-cons:empty { display:none; }
+  #exroot .ex-tense { display:inline-block; padding:3px 10px; border-radius:20px; background:#e3f3ea; color:#04562f; font-size:13px; font-weight:600; }
   #exroot .ex-cons { margin:-2px 0 4px; font-size:12.5px; color:#5c6875; }
   #exroot .sentence .subj { color:#55616f; }
   #exroot .sentence .empty { padding-top:18px; font-size:16px; line-height:1.5; color:#55616f; }
@@ -347,12 +356,40 @@
   #exroot .rap-table .on { background:var(--soft); border-color:var(--primary); font-weight:700; color:var(--ink); }
   #exroot .rap-table thead .on { border-top-width:2px; border-radius:10px 10px 0 0; }
   #exroot .rap-table .last td.on { border-bottom-width:2px; border-radius:0 0 10px 10px; }
+  #exroot .rap-warn .forms { display:block; margin-top:4px; font-weight:600; }
   #exroot .rap-table.pron { font-size:13.5px; }
   #exroot .rap-table.pron th[scope=row] { width:52px; font-size:12.5px; }
   #exroot .rap-table.pron .row-on th[scope=row], #exroot .rap-table.pron .row-on td { color:var(--ink); font-weight:700; background:#f2f5f8; }
   #exroot .rap-table.pron td.hit { background:var(--primary); color:#fff; border-radius:6px; }
   #exroot .ex-rbody .rap-key { padding:8px 11px; border-radius:10px; background:var(--soft); }
   #exroot .rap-table.aux { margin-top:12px; border-top:1px solid #eef1f4; }
+
+  /* ===== Flashcards : texte toujours dans le cadre ===== */
+  .card-emoji { font-size:calc(56px*var(--k,1)); }
+  .card-word { font-size:calc(30px*var(--k,1)); }
+  .card-sub { font-size:calc(20px*var(--k,1)); }
+  .card-example { font-size:calc(16px*var(--k,1)); }
+  .card-face.long { justify-content:flex-start; overflow-y:auto; }
+  .btn-delete { background:var(--danger) !important; color:#fff !important; }
+
+  /* ===== Textes assez foncés pour être lus ===== */
+  .card-hint { color:#666; }
+  .card-sub { color:#4a4a4a; }
+  .card-example { color:#5a5a5a; }
+  .btn-hint, .footer, .footer .version, .sync-status, .session-bar, .logout-link { color:#fff; }
+  .btn-import { color:#555; border-color:#777; }
+  .collapse-btn { color:#5a5a5a; }
+  .btn-review-mastered, .modal-option.archive { color:#76550f; }
+  .modal-close, .modal-desc { color:#5f5f5f; }
+  .btn-cancel { color:#555; border-color:#bbb; }
+  .form-input::placeholder, .search-box::placeholder, .login-input::placeholder, .ct-text::placeholder { color:#666; opacity:1; }
+
+  /* Révision des cartes archivées : fond beige, donc textes foncés */
+  body.review-mode h2, body.review-mode .tab:not(.active), body.review-mode .session-bar, body.review-mode .session-bar span, body.review-mode .btn-hint, body.review-mode .footer, body.review-mode .footer .version { color:#5b4312 !important; }
+  body.review-mode .homebtn { color:#5b4312 !important; border-color:#b89a55 !important; background:rgba(255,255,255,.6) !important; }
+  body.review-mode .review-banner, body.review-mode .review-banner button { color:#5b4312; }
+  body.brand .login-sep { color:#fff; }
+  body.review-mode .mute-btn { color:#5b4312; background:rgba(120,90,20,.14); }
 
   </style>
 </head>
@@ -398,7 +435,7 @@ const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
 
 const APP_URL = window.location.origin + window.location.pathname;
-const VERSION = "V8.22";
+const VERSION = "V8.25";
 
 // Mode aperçu (test) : ?preview=itfr (italien), ?preview=frit (français), ?preview=pick (écran de choix)
 // En aperçu, AUCUNE sauvegarde n'est faite : les données du compte ne sont jamais modifiées.
@@ -534,6 +571,8 @@ var UI = {
     shrink_confirm:function(n,m){ return "Attention : ton compte contient " + n + " cartes, mais cet appareil n'en a plus que " + m + ".\n\nEnregistrer quand même ? (Annuler = reprendre les cartes de ton compte)"; },
     backup_none:"Aucune copie de secours sur cet appareil.", backup_found:function(n,d){ return "Télécharger la copie de secours du " + d + " (" + n + " cartes) ? Tu pourras ensuite l'importer depuis l'onglet Cartes."; },
     mute:"Couper le son",
+    import_skipped:function(k){ return k + (k > 1 ? " lignes sans mot ou sans traduction ont été ignorées." : " ligne sans mot ou sans traduction a été ignorée."); },
+    delete_title:"Supprimer cette carte ?", delete_text:function(a,b){ return "<b>" + a + " → " + b + "</b><br>La carte et ses résultats seront effacés définitivement."; }, delete_yes:"Supprimer",
     net_note:"Pas de connexion à ton compte : tes réponses sont gardées sur cet appareil.",
     footer_by:"Application développée par Matthieu Opitz",
     pick_sub:"Choisis la langue · Scegli la lingua"
@@ -603,6 +642,8 @@ var UI = {
     shrink_confirm:function(n,m){ return "Attenzione: il tuo account contiene " + n + " carte, ma questo dispositivo ne ha solo " + m + ".\n\nSalvare lo stesso? (Annulla = riprendere le carte del tuo account)"; },
     backup_none:"Nessuna copia di sicurezza su questo dispositivo.", backup_found:function(n,d){ return "Scaricare la copia di sicurezza del " + d + " (" + n + " carte)? Potrai poi importarla dalla scheda Carte."; },
     mute:"Disattiva l'audio",
+    import_skipped:function(k){ return k + (k > 1 ? " righe senza parola o senza traduzione sono state ignorate." : " riga senza parola o senza traduzione è stata ignorata."); },
+    delete_title:"Eliminare questa carta?", delete_text:function(a,b){ return "<b>" + a + " → " + b + "</b><br>La carta e i suoi risultati saranno cancellati definitivamente."; }, delete_yes:"Eliminare",
     net_note:"Nessuna connessione al tuo account: le tue risposte restano su questo dispositivo.",
     footer_by:"App sviluppata da Matthieu Opitz",
     pick_sub:"Scegli la lingua · Choisis la langue"
@@ -622,7 +663,7 @@ function t(k){
 
 // ===== Utilitaires =====
 function cleanEmoji(val) {
-  if (!val || val === "null" || val === "undefined") return null;
+  if (typeof val !== "string" || !val || val === "null" || val === "undefined" || val.length > 16 || /[<>&"']/.test(val)) return null;
   return val;
 }
 function esc(s) {
@@ -703,19 +744,24 @@ function localScoresKey() { return currentUser ? "fc_scores_" + currentUser.uid 
 
 // ===== Sauvegarde : règles de sécurité =====
 // 1. On n'écrit JAMAIS dans le compte tant qu'on n'a pas réussi à le lire sur le serveur (cloudReady).
-// 2. On n'envoie que ce qui a changé : faire des exercices ne réécrit pas les cartes.
+// 2. On n'envoie que ce qui a changé : répondre à une carte n'envoie que le score de cette carte (scores.<numéro>),
+//    faire des exercices n'envoie que les exercices. Les cartes ne partent que si elles ont été modifiées.
 // 3. On relit le compte avant d'écrire s'il n'a pas été lu depuis plus d'une minute : un appareil resté ouvert avec un vieux paquet
 //    n'écrase plus les cartes ajoutées ailleurs.
 // 4. Si le paquet a fondu de moitié, on demande confirmation avant d'enregistrer.
 // fc_meta_<uid> garde, à côté des cartes : le sens d'apprentissage, les exercices, la version du compte dont part
-// la copie locale (base), nos envois en attente (pending) et ce qu'il reste à envoyer (dirty = cartes, dirtyEx = exercices).
+// la copie locale (base), nos envois en attente (pending) et ce qu'il reste à envoyer :
+// cardsDirty = cartes, scoreIds = scores de ces cartes, dirtyEx = exercices. (dirty = cartes ou scores, lu par les versions avant la V8.25.)
 var cloudReady = false, baseUpdated = null, pending = [], dirty = false, dirtyEx = false, saveSeq = 0;
+var dirtyIds = {}, cardSeq = 0, exSeq = 0;      // numéro de la dernière modification : une réponse donnée pendant un envoi repart au suivant
 var lastSync = 0, cloudCount = 0, allowShrink = false;
 function metaKey() { return "fc_meta_" + (currentUser ? currentUser.uid : ""); }
 function readJson(key) { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; } }
+function anyCards() { return dirty || Object.keys(dirtyIds).length > 0; }
+function setDirtyIds(ids) { dirtyIds = {}; (ids || []).forEach(function(id){ dirtyIds[id] = saveSeq; }); }
 function writeMeta() {
   if (PREVIEW || !currentUser) return;
-  localStorage.setItem(metaKey(), JSON.stringify({ mode: MODE, exercises: exProgress, base: baseUpdated, pending: pending, dirty: dirty, dirtyEx: dirtyEx }));
+  localStorage.setItem(metaKey(), JSON.stringify({ mode: MODE, exercises: exProgress, base: baseUpdated, pending: pending, dirty: anyCards(), cardsDirty: dirty, scoreIds: Object.keys(dirtyIds), dirtyEx: dirtyEx }));
 }
 
 function saveLocal() {
@@ -726,14 +772,19 @@ function saveLocal() {
 }
 
 var saveTimeout = null;
-function save() {            // cartes et scores
+function save() {            // cartes ajoutées, modifiées, archivées, supprimées, importées
   if (PREVIEW) return;
-  saveSeq++; dirty = true;
+  cardSeq = ++saveSeq; dirty = true;
+  saveLocal(); queueCloud();
+}
+function saveScore(id) {     // score d'une seule carte
+  if (PREVIEW) return;
+  dirtyIds[id] = ++saveSeq;
   saveLocal(); queueCloud();
 }
 function saveEx() {          // exercices seulement
   if (PREVIEW) return;
-  saveSeq++; dirtyEx = true;
+  exSeq = ++saveSeq; dirtyEx = true;
   writeMeta(); queueCloud();
 }
 function queueCloud() {
@@ -753,22 +804,29 @@ function shrinkOk() {
 }
 
 async function saveToCloud() {
-  if (!currentUser || PREVIEW || !cloudReady || !(dirty || dirtyEx)) return;
+  if (!currentUser || PREVIEW || !cloudReady || !(anyCards() || dirtyEx)) return;
   // Dernière lecture du compte trop ancienne (appli restée ouverte à l'écran) : on relit avant d'écrire.
   // La relecture fusionne avec ce qui a changé ailleurs, puis relance l'envoi.
   if (Date.now() - lastSync > 60000) { cloudReady = false; resync(); return; }
   if (dirty && !shrinkOk()) return;
-  var seq = saveSeq, stamp = Date.now(), count = cards.length, data = { updated: stamp };
-  if (dirty) { data.cards = cards; data.scores = scores; data.mode = MODE; }
-  if (dirtyEx) data.exercises = exProgress;
+  var stamp = Date.now(), count = cards.length, data = { updated: stamp }, fields = ["updated"];
+  var sentCards = cardSeq, sentEx = exSeq, sentIds = Object.assign({}, dirtyIds);
+  if (dirty) { data.cards = cards; data.scores = scores; data.mode = MODE; fields.push("cards", "scores", "mode"); }
+  else Object.keys(sentIds).forEach(function(id){
+    if (!scores[id]) return;
+    data.scores = data.scores || {}; data.scores[id] = scores[id]; fields.push("scores." + id);
+  });
+  if (dirtyEx) { data.exercises = exProgress; fields.push("exercises"); }
   pending = pending.concat([stamp]).slice(-20);
   writeMeta();
   try {
-    await setDoc(doc(db, "users", currentUser.uid), data, { mergeFields: Object.keys(data) });
+    await setDoc(doc(db, "users", currentUser.uid), data, { mergeFields: fields });
     baseUpdated = stamp; lastSync = Date.now();
     if (data.cards) { cloudCount = count; allowShrink = false; }
     pending = pending.filter(function(p){ return p > stamp; });
-    if (seq === saveSeq) { dirty = false; dirtyEx = false; }
+    if (sentCards === cardSeq) dirty = false;
+    if (sentEx === exSeq) dirtyEx = false;
+    Object.keys(sentIds).forEach(function(id){ if (dirtyIds[id] === sentIds[id]) delete dirtyIds[id]; });
     writeMeta();
     syncState = t("sync_saved");
     updateSyncStatus();
@@ -785,9 +843,9 @@ function isTyping() {
 }
 
 // Relit le compte : après un échec (retour du réseau, toutes les 20 s) ou au retour dans l'appli.
-var resyncing = false;
+var resyncing = false, earlyUser = false;   // earlyUser : ouvert sur la copie locale, connexion pas encore confirmée
 async function resync() {
-  if (resyncing || cloudReady || !currentUser || PREVIEW || !appReady) return;
+  if (resyncing || cloudReady || !currentUser || earlyUser || PREVIEW || !appReady) return;
   if (navigator.onLine === false) { updateNetNote(); return; }
   resyncing = true;
   var before = JSON.stringify([cards, MODE]);
@@ -848,13 +906,27 @@ function offerBackup() {
 function nextFreeId() { return cards.length ? Math.max.apply(null, cards.map(function(c){ return c.id; })) + 1 : 1; }
 function setEx(e) { exProgress = normalizeEx(e); window.exProgress = exProgress; }
 
-async function readCloud(hasCopy) {
+async function readCloud(hasCopy, retry) {
   var ref = doc(db, "users", currentUser.uid);
   // Toujours depuis le serveur : une copie gardée en mémoire par Firebase ne compte pas comme une lecture du compte.
   if (!hasCopy) return getDocFromServer(ref);
   // Une copie locale existe : inutile d'attendre longtemps un réseau absent.
   if (navigator.onLine === false) throw new Error("offline");
-  return Promise.race([getDocFromServer(ref), new Promise(function(_, no){ setTimeout(function(){ no(new Error("timeout")); }, 8000); })]);
+  return Promise.race([getDocFromServer(ref), new Promise(function(_, no){ setTimeout(function(){ no(new Error("timeout")); }, retry ? 8000 : 3000); })]);
+}
+
+// Cartes en attente d'envoi. Avant la V8.25, « dirty » voulait dire cartes et scores ensemble.
+function cardsWaiting(meta) { return meta && (meta.cardsDirty === undefined ? meta.dirty : meta.cardsDirty); }
+
+// Ouvre la copie gardée sur l'appareil. cloudReady reste faux : rien ne part vers le compte avant de l'avoir relu.
+function useLocalCopy() {
+  var meta = readJson(metaKey());
+  cloudReady = false;
+  cards = toDeck(readJson(localKey())); scores = readJson(localScoresKey()) || {};
+  MODE = (meta && meta.mode && meta.mode.known && meta.mode.learn) ? meta.mode : { known: "fr", learn: "it" };
+  setEx(meta && meta.exercises);
+  baseUpdated = meta ? meta.base : null; pending = (meta && meta.pending) || []; dirty = !!cardsWaiting(meta); setDirtyIds(meta && meta.scoreIds); dirtyEx = !!(meta && meta.dirtyEx);
+  nextId = nextFreeId();
 }
 
 async function loadFromCloud(retry) {
@@ -864,28 +936,24 @@ async function loadFromCloud(retry) {
   var hasCopy = Array.isArray(localCards);
   var snap;
   try {
-    snap = await readCloud(hasCopy);
+    snap = await readCloud(hasCopy, retry);
   } catch (err) {
     if (retry) return { needsPicker:false };         // on garde ce qui est à l'écran
     cloudReady = false;
     if (PREVIEW) { cards = INITIAL_CARDS.map(normalizeCard); scores = {}; nextId = nextFreeId(); setEx(null); return { needsPicker:false }; }
     if (!hasCopy) return { loadError:true };
-    cards = localCards.map(normalizeCard); scores = localScores;
-    MODE = (meta && meta.mode && meta.mode.known && meta.mode.learn) ? meta.mode : { known: "fr", learn: "it" };
-    setEx(meta && meta.exercises);
-    baseUpdated = meta ? meta.base : null; pending = (meta && meta.pending) || []; dirty = !!(meta && meta.dirty); dirtyEx = !!(meta && meta.dirtyEx);
-    nextId = nextFreeId();
+    useLocalCopy();
     return { needsPicker:false };
   }
   if (!snap.exists()) { cloudReady = true; lastSync = Date.now(); return { needsPicker:true }; }   // nouveau compte
 
   // Relire la copie locale : des réponses ont pu être ajoutées pendant la lecture du compte.
   meta = readJson(metaKey()); localCards = readJson(localKey()); localScores = readJson(localScoresKey()) || {};
-  var data = snap.data(), cloudStamp = data.updated || null, pushCards = false, pushEx = false;
+  var data = snap.data(), cloudStamp = data.updated || null, pushCards = false, pushIds = [], pushEx = false;
   var inCloud = Array.isArray(data.cards) ? data.cards.length : 0;
   if (!PREVIEW && inCloud && data.exercises === undefined && !localStorage.getItem("fc_backup_v7_" + currentUser.uid))
     backup("v7", data.cards, data.scores || {}, data.mode || null);
-  if (data.cards && Array.isArray(data.cards)) { cards = data.cards.map(normalizeCard); scores = data.scores || {}; }
+  if (data.cards && Array.isArray(data.cards)) { cards = toDeck(data.cards); scores = data.scores || {}; }
   else { cards = INITIAL_CARDS.map(normalizeCard); scores = {}; }
   MODE = (data.mode && data.mode.known && data.mode.learn)
     ? { known: data.mode.known, learn: data.mode.learn }
@@ -900,16 +968,22 @@ async function loadFromCloud(retry) {
     if (meta.dirty && Array.isArray(localCards)) {
       if (untouched) {
         // Le compte n'a pas bougé ailleurs entre-temps : la copie locale est la plus récente.
-        cards = localCards.map(normalizeCard); scores = localScores; pushCards = true;
+        if (cardsWaiting(meta)) { cards = toDeck(localCards); scores = localScores; pushCards = true; }
+        else (meta.scoreIds || []).forEach(function(id){ if (localScores[id]) { scores[id] = localScores[id]; pushIds.push(id); } });
       } else {
         // Le compte a changé sur un autre appareil : il fait foi. On y ajoute les cartes créées ici,
-        // et pour les cartes communes on garde le score qui compte le plus de réponses.
+        // et pour les cartes communes on garde le score qui compte le plus de réponses (à égalité, celui qu'on vient de changer ici).
+        var here = {}; (meta.scoreIds || []).forEach(function(id){ here[id] = true; });
         var key = function(c){ return c.fr + "\u0000" + c.it; }, total = function(x){ return x ? (x.right || 0) + (x.wrong || 0) : 0; };
         var known = {}; cards.forEach(function(c){ known[key(c)] = c; });
-        localCards.map(normalizeCard).forEach(function(c){
+        toDeck(localCards).forEach(function(c){
           var same = known[key(c)], mine = localScores[c.id];
-          if (same) { if (total(mine) > total(scores[same.id])) { scores[same.id] = mine; pushCards = true; } return; }
-          if (!meta.base || !c.createdAt || c.createdAt <= meta.base) return;
+          if (same) {
+            var gap = total(mine) - total(scores[same.id]);
+            if (mine && (gap > 0 || (gap === 0 && here[c.id]))) { scores[same.id] = mine; pushIds.push(same.id); }
+            return;
+          }
+          if (!cardsWaiting(meta) || !meta.base || !c.createdAt || c.createdAt <= meta.base) return;
           nextId = nextFreeId(); c.id = nextId; cards.push(c);
           if (mine) scores[c.id] = mine;
           pushCards = true;
@@ -931,9 +1005,9 @@ async function loadFromCloud(retry) {
     nextId = nextFreeId();
   }
   cloudReady = true; baseUpdated = cloudStamp; pending = []; lastSync = Date.now(); cloudCount = inCloud;
-  dirty = pushCards; dirtyEx = pushEx;
+  saveSeq++; dirty = pushCards; setDirtyIds(pushIds); dirtyEx = pushEx;
   saveLocal();
-  if (pushCards || pushEx) { saveSeq++; queueCloud(); }
+  if (pushCards || pushIds.length || pushEx) queueCloud();
   return { needsPicker:false };
 }
 
@@ -1023,6 +1097,19 @@ function buildDeck() {
     var tmp = d[i2]; d[i2] = d[j2]; d[j2] = tmp;
   }
   deck = d; idx = 0; flipped = false;
+  freshNext = !reviewMode && Math.random() < 0.2 && putFreshFirst(pool);
+}
+// Les cartes jamais vues se perdaient dans les gros paquets (parfois plusieurs semaines d'attente). Une fois sur cinq,
+// on en montre donc une, prise au hasard parmi les 5 qui attendent depuis le plus longtemps. Le reste du tirage ne change pas.
+var freshNext = false;
+function neverSeen(c) { var s = scores[c.id]; return !s || !((s.right || 0) + (s.wrong || 0)); }
+function putFreshFirst(pool) {
+  var wait = pool.filter(function(c){ return c.id !== lastCardId && neverSeen(c); }).slice(0, 5);
+  if (!wait.length) return false;
+  var id = wait[Math.floor(Math.random() * wait.length)].id, k = 0;
+  while (deck[k].id !== id) k++;
+  var x = deck[0]; deck[0] = deck[k]; deck[k] = x;
+  return true;
 }
 
 // ===== Bouton « retour » du téléphone =====
@@ -1156,11 +1243,11 @@ function render() {
       html += "<p id='btn-hint' class='btn-hint' style='display:" + (flipped?"block":"none") + "'>" + t("long_press_hint") + "</p>";
     } else {
       if (reviewMode) {
-        html += "<p style='text-align:center;padding:3rem 0;color:#888'>" + t("empty_review") + "<br><button onclick='exitReview()' style='margin-top:12px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--primary);background:transparent;color:var(--primary);font-size:15px;cursor:pointer'>" + t("back_to_normal") + "</button></p>";
+        html += "<p style='text-align:center;padding:3rem 0;color:#fff'>" + t("empty_review") + "<br><button onclick='exitReview()' style='margin-top:12px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--primary);background:transparent;color:var(--primary);font-size:15px;cursor:pointer'>" + t("back_to_normal") + "</button></p>";
       } else if (studyFilter !== "all") {
-        html += "<p style='text-align:center;padding:3rem 0;color:#888'>" + t("empty_filter", filterLabel(studyFilter)) + "<br><button onclick=\"setFilter('all')\" style='margin-top:12px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--primary);background:transparent;color:var(--primary);font-size:15px;cursor:pointer'>" + t("see_all") + "</button></p>";
+        html += "<p style='text-align:center;padding:3rem 0;color:#fff'>" + t("empty_filter", filterLabel(studyFilter)) + "<br><button onclick=\"setFilter('all')\" style='margin-top:12px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--primary);background:transparent;color:var(--primary);font-size:15px;cursor:pointer'>" + t("see_all") + "</button></p>";
       } else {
-        html += "<p style='text-align:center;padding:3rem 0;color:#888'>" + t("empty_none") + "</p>";
+        html += "<p style='text-align:center;padding:3rem 0;color:#fff'>" + t("empty_none") + "</p>";
       }
     }
   }
@@ -1171,9 +1258,9 @@ function render() {
     html += "<input class='form-input' id='inp-known' placeholder='" + esc("ex : " + LANGS[MODE.known].sampleWord) + "' />";
     html += "<label class='form-label'>" + t("translation_in", learnName()) + "</label>";
     html += "<input class='form-input' id='inp-learn' placeholder='" + esc("ex : " + LANGS[MODE.learn].sampleWord) + "' />";
-    html += "<label class='form-label'>" + t("ex1_label") + " <span style='color:#bbb;font-weight:400'>" + t("optional") + "</span></label>";
+    html += "<label class='form-label'>" + t("ex1_label") + " <span style='color:#666;font-weight:400'>" + t("optional") + "</span></label>";
     html += "<input class='form-input' id='inp-ex' placeholder='" + esc("ex : " + LANGS[MODE.learn].sampleS1) + "' />";
-    html += "<label class='form-label'>" + t("ex2_label") + " <span style='color:#bbb;font-weight:400'>" + t("optional") + "</span></label>";
+    html += "<label class='form-label'>" + t("ex2_label") + " <span style='color:#666;font-weight:400'>" + t("optional") + "</span></label>";
     html += "<input class='form-input' id='inp-ex2' placeholder='" + esc("ex : " + LANGS[MODE.learn].sampleS2) + "' onkeydown=\"if(event.key==='Enter')addCard()\" />";
     html += "<button class='btn-add' onclick='addCard()'>" + t("add_btn") + "</button>";
     html += "<div id='add-msg' class='add-msg'></div>";
@@ -1202,7 +1289,7 @@ function render() {
 
     html += "<div class='list-block mastered-block'>";
     html += "<div class='list-header'>";
-    html += "<span class='list-title'>" + t("cards_archived") + " <span class='count' style='color:#9a7524'>(" + masteredCards.length + ")</span></span>";
+    html += "<span class='list-title'>" + t("cards_archived") + " <span class='count' style='color:#76550f'>(" + masteredCards.length + ")</span></span>";
     html += "<button class='collapse-btn' onclick='toggleMastered()'>" + (masteredOpen ? t("hide") : t("show")) + "</button>";
     html += "</div>";
     if (masteredOpen) {
@@ -1215,12 +1302,13 @@ function render() {
 
     if (currentUser) {
       var who = currentUser.email || "";
-      html += "<p style='text-align:center;font-size:12px;color:#aaa;margin-top:8px'>" + t("connected") + esc(who) + " · <button class='logout-link' onclick='doLogout()'>" + t("logout") + "</button></p>";
+      html += "<p style='text-align:center;font-size:13px;color:#fff;margin-top:8px'>" + t("connected") + esc(who) + " · <button class='logout-link' onclick='doLogout()'>" + t("logout") + "</button></p>";
     }
   }
 
   root.innerHTML = html;
   setFooter();
+  if (view === "study" && card) fitCards();
 
   var doRestore = function() {
     var a2 = document.getElementById("active-list");
@@ -1264,7 +1352,7 @@ function buildListHtml(archived) {
     html += "<button class='row-plus' onclick='openRowMenu(" + c.id + "," + (archived ? "true" : "false") + ")'>+</button>";
     html += "</div>";
   });
-  if (list.length === 0) html += "<p style='text-align:center;color:#aaa;font-size:14px;padding:1rem 0'>" + (archived ? t("none_archived") : t("none_cards")) + "</p>";
+  if (list.length === 0) html += "<p style='text-align:center;color:#666;font-size:14px;padding:1rem 0'>" + (archived ? t("none_archived") : t("none_cards")) + "</p>";
   return html;
 }
 
@@ -1275,6 +1363,36 @@ function updateSearch(val) {
   var m = document.getElementById("mastered-list");
   if (m) m.innerHTML = buildListHtml(true);
 }
+
+// ===== Carte : le texte rétrécit pour tenir dans le cadre ; s'il est vraiment trop long, on le fait défiler =====
+function fitCards() {
+  Array.prototype.forEach.call(document.querySelectorAll(".card-face"), function(f) {
+    var first = f.firstElementChild, last = f.lastElementChild, k = 1; if (!first) return;
+    f.style.removeProperty("--k"); f.classList.remove("long");
+    var room = f.clientHeight - 32, tall = function(){ return last.offsetTop + last.offsetHeight - first.offsetTop > room; };
+    while (k > 0.64 && tall()) { k -= 0.06; f.style.setProperty("--k", k.toFixed(2)); }
+    if (tall()) f.classList.add("long");
+  });
+}
+window.addEventListener("resize", fitCards);
+
+// ===== Suppression d'une carte : toujours confirmée =====
+function askDelete(id) {
+  var c = cards.find(function(x){ return x.id === id; });
+  if (!c) return;
+  document.getElementById("modal-container").innerHTML =
+    "<div class='modal-overlay' onclick='if(event.target===this)closeModal()'><div class='modal' role='alertdialog' aria-labelledby='del-title'>" +
+    "<h3 id='del-title'>" + t("delete_title") + "</h3>" +
+    "<p style='font-size:15px;color:#333;line-height:1.5;margin:10px 0 18px;overflow-wrap:anywhere'>" + t("delete_text", esc(c[MODE.known]), esc(stripAccent(c[MODE.learn]))) + "</p>" +
+    "<div class='modal-btns'><button class='btn-cancel' data-back onclick='closeModal()'>" + t("cancel") + "</button>" +
+    "<button class='btn-save btn-delete' id='del-yes' onclick='deleteCard(" + id + ")'>" + t("delete_yes") + "</button></div></div></div>";
+}
+function deleteCard(id) {
+  cards = cards.filter(function(c){ return c.id !== id; });
+  delete scores[id];
+  save(); buildDeck(); closeModal(); render();
+}
+window.askDelete = askDelete; window.deleteCard = deleteCard;
 
 function toggleMastered() { masteredOpen = !masteredOpen; render(); }
 function setView(v) {
@@ -1359,7 +1477,9 @@ function updateMute() {
   b.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z' fill='currentColor'/>" +
     (off ? "<path d='M16 9.5l5 5M21 9.5l-5 5'/>" : "<path d='M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11'/>") + "</svg>";
 }
+var answering = false;   // un double appui ne doit pas noter aussi la carte suivante
 function flashBtn(id, correct) {
+  if (answering) return;
   if (btnPressTimer === "long") { btnPressTimer = null; return; }
   clearTimeout(btnPressTimer);
   btnPressTimer = null;
@@ -1379,7 +1499,8 @@ function flashBtn(id, correct) {
       faces[i].style.backgroundImage = "linear-gradient(rgba(" + rgb + ",.08),rgba(" + rgb + ",.08))";
     }
   }
-  setTimeout(function() { answer(correct); }, 350);
+  answering = true;
+  setTimeout(function() { answering = false; answer(correct); }, 350);
 }
 
 function answer(correct) {
@@ -1399,7 +1520,7 @@ function answer(correct) {
     if (correct) dailyStats.studyRight++; else dailyStats.studyWrong++;
   }
   saveDaily();
-  save();
+  saveScore(card.id);
   buildDeck();
   var pool = Math.min(deck.length, 5);
   var candidates = [];
@@ -1407,7 +1528,7 @@ function answer(correct) {
   if (candidates.length === 0) {
     for (var cj = 0; cj < deck.length; cj++) if (deck[cj].id !== lastCardId) candidates.push(cj);
   }
-  idx = candidates.length > 0 ? candidates[Math.floor(Math.random() * candidates.length)] : 0;
+  idx = (!freshNext && candidates.length > 0) ? candidates[Math.floor(Math.random() * candidates.length)] : 0;
   flipped = false;
   render();
 }
@@ -1444,17 +1565,11 @@ function openRowMenu(id, archived) {
   } else {
     opts += "<button class='modal-option archive' id='rm-arch' onclick=\"flashOption('rm-arch','flash-gold', function(){ archiveCard(" + id + "); })\">" + t("archive_card") + "</button>";
   }
-  opts += "<button class='modal-option danger' id='rm-del' onclick=\"flashOption('rm-del','flash-red', function(){ deleteFromMenu(" + id + "); })\">" + t("delete_card") + "</button>";
+  opts += "<button class='modal-option danger' id='rm-del' onclick=\"askDelete(" + id + ")\">" + t("delete_card") + "</button>";
   document.getElementById("modal-container").innerHTML =
     "<div class='modal-overlay' onclick='if(event.target===this)closeModal()'><div class='modal'>" +
     "<button class='modal-close' onclick='closeModal()'>×</button>" +
     "<h3>" + t("options_title") + "</h3><div style='margin-top:8px'>" + opts + "</div></div></div>";
-}
-
-function deleteFromMenu(id) {
-  cards = cards.filter(function(c){ return c.id !== id; });
-  delete scores[id];
-  save(); buildDeck(); closeModal(); render();
 }
 
 function openEditModal(id) {
@@ -1506,7 +1621,7 @@ function showAnswerOptions() {
       "<h3>" + t("opts_card_title") + "</h3>" +
       "<p class='modal-desc'>" + t("reactivate_desc") + "</p>" +
       "<button class='modal-option reactivate' id='opt-react' onclick=\"flashOption('opt-react','flash-green', function(){ reactivateCard(" + cardId + "); })\">" + t("reactivate_card") + "</button>" +
-      "<button class='modal-option danger' id='opt-del' onclick=\"flashOption('opt-del','flash-red', function(){ deleteCardAndNext(" + cardId + "); })\">" + t("delete_card") + "</button>" +
+      "<button class='modal-option danger' id='opt-del' onclick=\"askDelete(" + cardId + ")\">" + t("delete_card") + "</button>" +
       "</div></div>";
   } else {
     modal.innerHTML =
@@ -1517,7 +1632,7 @@ function showAnswerOptions() {
       "<button class='modal-option sideline' id='opt-sideline' onclick=\"flashOption('opt-sideline','flash-blue', function(){ sidelineCard(" + cardId + "); })\">" + t("sideline_btn") + "</button>" +
       "<button class='modal-option priority' id='opt-priority' onclick=\"flashOption('opt-priority','flash-orange', function(){ prioritizeCard(" + cardId + "); })\">" + t("priority_btn") + "</button>" +
       "<button class='modal-option archive' id='opt-archive' onclick=\"flashOption('opt-archive','flash-gold', function(){ archiveCard(" + cardId + "); })\">" + t("archive_card") + "</button>" +
-      "<button class='modal-option danger' id='opt-delete' onclick=\"flashOption('opt-delete','flash-red', function(){ deleteCardAndNext(" + cardId + "); })\">" + t("delete_card_deck") + "</button>" +
+      "<button class='modal-option danger' id='opt-delete' onclick=\"askDelete(" + cardId + ")\">" + t("delete_card_deck") + "</button>" +
       "</div></div>";
   }
 }
@@ -1531,12 +1646,12 @@ function flashOption(id, flashClass, callback) {
 function sidelineCard(id) {
   var prev = scores[id] || { right: 0, wrong: 0, history: [] };
   scores[id] = Object.assign({}, prev, { sidelined: Date.now() + 30*24*60*60*1000 });
-  save(); buildDeck(); closeModal(); render();
+  saveScore(id); buildDeck(); closeModal(); render();
 }
 function prioritizeCard(id) {
   var prev = scores[id] || { right: 0, wrong: 0, history: [] };
   scores[id] = Object.assign({}, prev, { priority: Date.now() + 7*24*60*60*1000 });
-  save(); buildDeck(); closeModal(); render();
+  saveScore(id); buildDeck(); closeModal(); render();
 }
 function archiveCard(id) {
   var i = cards.findIndex(function(c){ return c.id === id; });
@@ -1548,12 +1663,6 @@ function reactivateCard(id) {
   if (i !== -1) cards[i].archived = false;
   save(); buildDeck(); closeModal(); render();
 }
-function deleteCardAndNext(id) {
-  cards = cards.filter(function(c){ return c.id !== id; });
-  delete scores[id];
-  save(); buildDeck(); closeModal(); render();
-}
-
 function showReturningPopup(cardId) {
   document.getElementById("modal-container").innerHTML =
     "<div class='modal-overlay'><div class='modal'>" +
@@ -1564,7 +1673,7 @@ function showReturningPopup(cardId) {
 }
 function dismissReturning(cardId) {
   var s = scores[cardId];
-  if (s && s.sidelined) { delete s.sidelined; save(); }
+  if (s && s.sidelined) { delete s.sidelined; saveScore(cardId); }
   closeModal();
 }
 
@@ -1585,26 +1694,55 @@ function exportCards() {
   URL.revokeObjectURL(url);
 }
 
+/* Numéros de cartes : toujours des entiers uniques. Une carte sans numéro (fichier mal formé) en reçoit un nouveau. */
+function toDeck(list) {
+  var used = {}, max = 0, out = list.filter(function(c){ return c && typeof c === "object"; }).map(normalizeCard);
+  out.forEach(function(c) {
+    var id = (typeof c.id === "number" || /^\d+$/.test(c.id)) ? Number(c.id) : 0;
+    if (Number.isSafeInteger(id) && id > 0 && !used[id]) { used[id] = true; c.id = id; if (id > max) max = id; }
+    else c.id = 0;
+  });
+  out.forEach(function(c){ if (!c.id) c.id = ++max; });
+  return out;
+}
+function hasText(v) { return (typeof v === "string" || typeof v === "number") && String(v).trim() !== ""; }
+/* Ne garde d'un fichier que ce qui est attendu : des textes, des nombres, des oui/non. */
+function readDeckFile(data) {
+  if (!data || !Array.isArray(data.cards)) return null;
+  var raw = data.cards.filter(function(c){ return c && typeof c === "object" && hasText(c.fr) && hasText(c.it); });
+  if (!raw.length) return null;
+  var txt = function(v){ return hasText(v) ? String(v) : null; }, num = function(v){ return (typeof v === "number" && isFinite(v) && v > 0) ? Math.floor(v) : 0; };
+  var deckCards = toDeck(raw.map(function(c){
+    return { id: c.id, fr: String(c.fr).trim(), it: String(c.it).trim(), emoji: c.emoji, example: txt(c.example), example2: txt(c.example2), archived: c.archived === true, createdAt: c.createdAt };
+  }));
+  var from = (data.scores && typeof data.scores === "object") ? data.scores : {}, deckScores = {};
+  deckCards.forEach(function(c, i) {
+    var s = (Number(raw[i].id) === c.id && Object.prototype.hasOwnProperty.call(from, c.id)) ? from[c.id] : null;   // une carte renumérotée repart de zéro
+    if (!s || typeof s !== "object") return;
+    var o = { right: num(s.right), wrong: num(s.wrong), history: Array.isArray(s.history) ? s.history.slice(-10).map(function(h){ return h === true; }) : [] };
+    if (num(s.sidelined)) o.sidelined = num(s.sidelined);
+    if (num(s.priority)) o.priority = num(s.priority);
+    deckScores[c.id] = o;
+  });
+  return { cards: deckCards, scores: deckScores, skipped: data.cards.length - raw.length };
+}
 function importCardsFile(e) {
   var file = e.target.files[0];
   if (!file) return;
   var reader = new FileReader();
   reader.onload = function(ev) {
-    try {
-      var data = JSON.parse(ev.target.result);
-      if (data.cards && Array.isArray(data.cards)) {
-        if (cards.length > 5) {
-          if (!confirm(t("import_confirm", cards.length, data.cards.length))) return;
-          if (currentUser) backup("import", cards, scores, MODE);
-        }
-        cards = data.cards.map(normalizeCard);
-        scores = data.scores || {};
-        nextId = cards.length ? Math.max.apply(null, cards.map(function(c){ return c.id; })) + 1 : 1;
-        allowShrink = true;
-        save(); buildDeck(); render();
-        alert(t("import_success", cards.length));
-      } else { alert(t("import_invalid")); }
-    } catch (err) { alert(t("import_error")); }
+    var data;
+    try { data = JSON.parse(ev.target.result); } catch (err) { alert(t("import_error")); return; }
+    var d = readDeckFile(data);
+    if (!d) { alert(t("import_invalid")); return; }
+    if (cards.length > 5) {
+      if (!confirm(t("import_confirm", cards.length, d.cards.length))) return;
+      if (currentUser) backup("import", cards, scores, MODE);
+    }
+    cards = d.cards; scores = d.scores; nextId = nextFreeId();
+    allowShrink = true;
+    save(); buildDeck(); render();
+    alert(t("import_success", cards.length) + (d.skipped ? "\n" + t("import_skipped", d.skipped) : ""));
   };
   reader.readAsText(file);
   e.target.value = "";
@@ -1856,7 +1994,42 @@ async function completeGoogleRedirect() {
   } catch (err) {}
 }
 
+// ===== Démarrage =====
+// Réseau faible : Firebase peut attendre jusqu'à une minute avant de dire qui est connecté. Au bout de 2,5 s, on ouvre
+// donc la copie gardée sur l'appareil pour le dernier utilisateur connecté. Rien n'est envoyé au compte tant que
+// Firebase n'a pas confirmé la connexion et que le compte n'a pas été relu (voir resync).
+var LAST_USER = "fc_last_user", authSeen = false;
+function rememberUser(u) {
+  try { if (u) localStorage.setItem(LAST_USER, JSON.stringify({ uid: u.uid, email: u.email || "" })); else localStorage.removeItem(LAST_USER); } catch (e) {}
+}
+function openApp() {
+  uiLang = MODE.known;
+  applyTheme();
+  activity = (MODE.learn === "it") ? "home" : "cards";
+  buildDeck();
+  appReady = true;
+  render();
+  updateNetNote(); offerBackup();
+  if (!PREVIEW) maybeShowWhatsNew();
+}
+setTimeout(function() {
+  var u = readJson(LAST_USER);
+  if (authSeen || PREVIEW || !u || !u.uid || isSignInWithEmailLink(auth, window.location.href)) return;
+  currentUser = u;
+  if (!Array.isArray(readJson(localKey()))) { currentUser = null; return; }
+  earlyUser = true;
+  useLocalCopy();
+  openApp();
+}, 2500);
+
 onAuthStateChanged(auth, async function(user) {
+  authSeen = true;
+  if (earlyUser) {
+    // L'appli est déjà ouverte sur la copie de l'appareil.
+    if (user && user.uid === currentUser.uid) { earlyUser = false; currentUser = user; rememberUser(user); resync(); return; }
+    rememberUser(null); location.reload(); return;      // déconnecté entre-temps, ou autre compte
+  }
+  rememberUser(user);
   if (user) {
     currentUser = user;
     renderLoadingState();
@@ -1871,14 +2044,8 @@ onAuthStateChanged(auth, async function(user) {
     // Aperçu : on force le sens demandé, sans rien sauvegarder
     if (PREVIEW === "itfr") MODE = { known: "it", learn: "fr" };
     else if (PREVIEW === "frit") MODE = { known: "fr", learn: "it" };
-    uiLang = MODE.known;
-    applyTheme();
-    activity = (MODE.learn === "it") ? "home" : "cards";
-    buildDeck();
-    appReady = true;
-    render();
-    updateNetNote(); offerBackup();
-    if (!PREVIEW) maybeShowWhatsNew();
+    openApp();
+    if (!cloudReady) resync();      // ouvert sur la copie locale : on continue d'essayer de lire le compte
   } else {
     currentUser = null;
     uiLang = loginLang;
@@ -1895,7 +2062,7 @@ function renderLoadingState() {
 }
 
 // ===== Exercices · intégration =====
-function defaultEx(){ return { missed:[], selMode:"all", selSet:{}, selRev:false, mastery:{}, daily:{ date:todayKey(), right:0, wrong:0 } }; }
+function defaultEx(){ return { missed:[], selMode:"all", selSet:{}, selRev:false, level:0, mastery:{}, daily:{ date:todayKey(), right:0, wrong:0 } }; }
 // Maîtrise par sujet : h = 20 dernières réponses ("2" juste, "1" accent oublié, "0" faux), n = nombre total de réponses.
 function normMastery(m){
   var out={}; if(!m||typeof m!=="object") return out;
@@ -1903,6 +2070,7 @@ function normMastery(m){
     if(/^[a-z]{2,12}$/.test(gp)&&x&&typeof x.h==="string"&&/^[012]{1,20}$/.test(x.h)) out[gp]={ h:x.h, n:Math.max(x.h.length, Math.floor(+x.n)||0) }; });
   return out;
 }
+// gp : sujet (pres) ou sujet + niveau (presfac, presmed, presdif)
 function masteryAdd(gp,worst){
   var m=exProgress.mastery[gp]||{h:"",n:0};
   exProgress.mastery[gp]={ h:(m.h+(worst==="ok"?"2":(worst==="near"?"1":"0"))).slice(-20), n:m.n+1 };
@@ -1910,14 +2078,14 @@ function masteryAdd(gp,worst){
 function normalizeEx(e){
   if(!e||typeof e!=="object") return defaultEx();
   var dy=(e.daily&&e.daily.date===todayKey())?{date:todayKey(),right:+e.daily.right||0,wrong:+e.daily.wrong||0}:{date:todayKey(),right:0,wrong:0};
-  return { missed:Array.isArray(e.missed)?e.missed.slice():[], selMode:(e.selMode==="custom")?"custom":"all", selSet:(e.selSet&&typeof e.selSet==="object")?e.selSet:{}, selRev:e.selRev===true, mastery:normMastery(e.mastery), daily:dy };
+  return { missed:Array.isArray(e.missed)?e.missed.slice():[], selMode:(e.selMode==="custom")?"custom":"all", selSet:(e.selSet&&typeof e.selSet==="object")?e.selSet:{}, selRev:e.selRev===true, level:[1,2,3].indexOf(e.level)>=0?e.level:0, mastery:normMastery(e.mastery), daily:dy };
 }
 var exProgress = defaultEx();
 window.exProgress = exProgress;
 function exCloudSave(){ saveEx(); }
 window.exSaveMissed = function(arr){ exProgress.missed = arr; exCloudSave(); };
-window.exSetSel = function(m,s,rev){ exProgress.selMode = m; exProgress.selSet = Object.assign({},s); exProgress.selRev = rev; exCloudSave(); };
-window.exTally = function(worst,gp){ if(gp) masteryAdd(gp,worst); if(!exProgress.daily||exProgress.daily.date!==todayKey()) exProgress.daily={date:todayKey(),right:0,wrong:0}; if(worst==="ko") exProgress.daily.wrong++; else exProgress.daily.right++; exCloudSave(); };
+window.exSetSel = function(m,s,rev,lv){ exProgress.selMode = m; exProgress.selSet = Object.assign({},s); exProgress.selRev = rev; exProgress.level = lv; exCloudSave(); };
+window.exTally = function(worst,gp,lv){ if(gp){ masteryAdd(gp,worst); if(lv) masteryAdd(gp+lv,worst); } if(!exProgress.daily||exProgress.daily.date!==todayKey()) exProgress.daily={date:todayKey(),right:0,wrong:0}; if(worst==="ko") exProgress.daily.wrong++; else exProgress.daily.right++; exCloudSave(); };
 
 var EXO_ART = "<svg viewBox='0 0 120 120' aria-hidden='true'>"
   + "<g transform='rotate(-5 56 64)'><rect x='19' y='14' width='72' height='94' rx='10' fill='#fff' stroke='#2b2b2b' stroke-width='2.6'/>"
@@ -2502,7 +2670,92 @@ var PRON = [
 ["Ci presti [il tuo appartamento] per il fine settimana? Sì, {0} presto volentieri.","ve lo","","ve lo","base"],
 ["Ci avete già mandato [l'invito]? Sì, {0} lunedì.","ve l'abbiamo mandato|ve lo abbiamo mandato","mandare","ve lo","pp"],
 ["Mi hai portato [dei biscotti]? Sì, {0} ho portati alcuni.","te ne","","te ne","ne"],
-["Chi vi ha insegnato [l'italiano]? {0} una signora di Roma.","Ce l'ha insegnato|Ce lo ha insegnato","insegnare","ce lo","pp"]
+["Chi vi ha insegnato [l'italiano]? {0} una signora di Roma.","Ce l'ha insegnato|Ce lo ha insegnato","insegnare","ce lo","pp"],
+// --- V8.23 : complément pour les trois niveaux
+["Mi racconti [il film]? Sì, {0} racconto durante la cena.","te lo","","te lo","base"],
+["Mi presenti [i tuoi amici]? Certo, {0} presento alla festa.","te li","","te li","base"],
+["Mi mostri [la tua camera]? Sì, {0} mostro subito.","te la","","te la","base"],
+["Mi restituisci [le chiavi]? Sì, {0} restituisco domani.","te le","","te le","base"],
+["Mi leggi [le istruzioni]? Va bene, {0} leggo ad alta voce.","te le","","te le","base"],
+["Mi prepari [i panini] per il viaggio? Sì, {0} preparo stasera.","te li","","te li","base"],
+["Mi insegni [questo gioco]? Certo, {0} insegno volentieri.","te lo","","te lo","base"],
+["Ti piace [questo vestito]? Allora {0} regalo per Natale!","te lo","","te lo","base"],
+["Ci spieghi [la regola]? Sì, {0} spiego alla lavagna.","ve la","","ve la","base"],
+["Ci presti [i tuoi sci]? Sì, {0} presto per il fine settimana.","ve li","","ve li","base"],
+["Ci leggi [la tua poesia]? Sì, {0} leggo volentieri.","ve la","","ve la","base"],
+["Ci mandi [le foto della gita]? Sì, {0} mando stasera.","ve le","","ve le","base"],
+["Ci porta [il conto], per favore? Certo, {0} porto subito.","ve lo","","ve lo","base"],
+["Ci fai vedere [le tue scarpe nuove]? Sì, {0} faccio vedere subito.","ve le","","ve le","base"],
+["Chi vi prepara [la colazione]? {0} prepara papà.","Ce la","","ce la","base"],
+["Chi vi porta [i giornali]? {0} porta il vicino.","Ce li","","ce li","base"],
+["Il professore vi dà [gli esercizi]? Sì, {0} dà ogni lunedì.","ce li","","ce li","base"],
+["La nonna vi racconta [le favole]? Sì, {0} racconta prima di dormire.","ce le","","ce le","base"],
+["Il cameriere vi porta [il menù]? Sì, {0} porta subito.","ce lo","","ce lo","base"],
+["Tua madre ti prepara [il pranzo]? Sì, {0} prepara ogni giorno.","me lo","","me lo","base"],
+["Luca ti restituisce [i soldi]? Sì, {0} restituisce domani.","me li","","me li","base"],
+["Chi ti stira [le camicie]? {0} stira mio marito.","Me le","","me le","base"],
+["Il medico ti scrive [la ricetta]? Sì, {0} scrive subito.","me la","","me la","base"],
+["Porti [il caffè] [alla nonna]? Sì, {0} porto subito.","glielo","","glie lo","base"],
+["Compri [le scarpe] [a tuo figlio]? Sì, {0} compro sabato.","gliele","","glie le","base"],
+["Dici [la verità] [ai tuoi genitori]? Sì, {0} dico sempre.","gliela","","glie la","base"],
+["Mostri [i disegni] [alla maestra]? Sì, {0} mostro domani.","glieli","","glie li","base"],
+["Offri [il gelato] [a Giulia]? Certo, {0} offro io.","glielo","","glie lo","base"],
+["Signora, Le porto [la borsa]? Sì grazie, {0} porti in camera.","me la","","me la","base"],
+["Signor Rossi, vuole [le chiavi della camera]? {0} do subito.","Gliele","","glie le","base"],
+["Scrivi [la cartolina] [ai nonni]? Sì, {0} scrivo oggi.","gliela","","glie la","base"],
+["Ti togli [la giacca]? Sì, {0} tolgo, fa caldo.","me la","","me la","rif"],
+["Vi mettete [i guanti] quando nevica? Sì, {0} mettiamo sempre.","ce li","","ce li","rif"],
+["Anna si asciuga [i capelli]? Sì, {0} asciuga sempre.","se li","","se li","rif"],
+["Ti provi [questi pantaloni]? Sì, {0} provo subito.","me li","","me li","rif"],
+["Paolo si taglia [la barba]? Sì, {0} taglia ogni mattina.","se la","","se la","rif"],
+["I ragazzi si mettono [le scarpe da ginnastica]? Sì, {0} mettono per correre.","se le","","se le","rif"],
+["Vi ricordate [il mio indirizzo]? Sì, {0} ricordiamo bene.","ce lo","","ce lo","rif"],
+["Ti compri [quella bicicletta]? Sì, {0} compro il mese prossimo.","me la","","me la","rif"],
+["Marta si prepara [il pranzo] da sola? Sì, {0} prepara ogni mattina.","se lo","","se lo","rif"],
+["Vi lavate [la faccia] con l'acqua fredda? Sì, {0} laviamo così ogni mattina.","ce la","","ce la","rif"],
+["Ci parli [del tuo lavoro]? Sì, {0} parlo volentieri.","ve ne","","ve ne","ne"],
+["Mi presti [dei soldi]? Va bene, {0} presto un po'.","te ne","","te ne","ne"],
+["Quanti [libri] regali [a Sofia]? {0} regalo tre.","Gliene","","glie ne","ne"],
+["Mi compri [delle mele]? Sì, {0} compro un chilo.","te ne","","te ne","ne"],
+["Parli [della festa] [a Marco]? Sì, {0} parlo stasera.","gliene","","glie ne","ne"],
+["Ti accorgi [dei tuoi errori]? Sì, {0} accorgo sempre.","me ne","","me ne","ne"],
+["Luca si occupa [del giardino]? Sì, {0} occupa ogni domenica.","se ne","","se ne","ne"],
+["Quante [pizze] vi portano? {0} portano quattro.","Ce ne","","ce ne","ne"],
+["Quante [mail] ti manda il capo ogni giorno? {0} manda almeno dieci.","Me ne","","me ne","ne"],
+["I tuoi amici si intendono [di vino]? Sì, {0} intendono molto.","se ne","","se ne","ne"],
+["Vi ricordate [della riunione]? Sì, {0} ricordiamo.","ce ne","","ce ne","ne"],
+["Quanti [posti] ci sono in questa macchina? {0} sono cinque.","Ce ne","","ce ne","ne"],
+["Porti [il cane] [al parco]? Sì, {0} porto due volte al giorno.","ce lo","","ce lo","ci"],
+["Metti [le uova] [in frigo]? Sì, {0} metto subito.","ce le","","ce le","ci"],
+["Accompagni [i nonni] [alla stazione]? Sì, {0} accompagno io.","ce li","","ce li","ci"],
+["Chi porta [Sofia] [a scuola]? {0} porta suo padre.","Ce la","","ce la","ci"],
+["Metti [le carote] [nella minestra]? Sì, {0} metto sempre.","ce le","","ce le","ci"],
+["Quando portate [la macchina] [dal meccanico]? {0} portiamo domani.","Ce la","","ce la","ci"],
+["Mettiamo [la valigia] [nel bagagliaio]? Sì, {0} mettiamo subito.","ce la","","ce la","ci"],
+["Hai comprato [i biglietti] [ai ragazzi]? Sì, {0} ieri.","glieli ho comprati","comprare","glie li","pp"],
+["Hai portato [la medicina] [al nonno]? Sì, {0} stamattina.","gliel'ho portata|gliela ho portata","portare","glie la","pp"],
+["Chi ti ha prestato [questi sci]? {0} mio fratello.","Me li ha prestati","prestare","me li","pp"],
+["Chi vi ha consigliato [questo ristorante]? {0} un amico.","Ce l'ha consigliato|Ce lo ha consigliato","consigliare","ce lo","pp"],
+["Mi hai preso [le medicine]? Sì, {0} in farmacia.","te le ho prese","prendere","te le","pp"],
+["Ci avete lasciato [le chiavi]? Sì, {0} sul tavolo.","ve le abbiamo lasciate","lasciare","ve le","pp"],
+["Il medico ti ha dato [la ricetta]? Sì, {0} ieri.","me l'ha data|me la ha data","dare","me la","pp"],
+["Luca si è messo [il cappello]? Sì, {0}.","se l'è messo|se lo è messo","mettersi","se lo","pp"],
+["Ti sei lavato [i denti]? Sì, {0} dopo cena.","me li sono lavati","lavarsi","me li","pp"],
+["Giulia si è comprata [la bicicletta]? Sì, {0} sabato.","se l'è comprata|se la è comprata","comprarsi","se la","pp"],
+["Avete spiegato [le regole] [ai nuovi studenti]? Sì, {0} stamattina.","gliele abbiamo spiegate","spiegare","glie le","pp"],
+["Puoi portarmi [il giornale]? Certo, posso {0} subito.","portartelo","portare","te lo","att"],
+["Puoi darci [le chiavi]? Sì, posso {0} stasera.","darvele","dare","ve le","att"],
+["Vuoi regalare [questi fiori] [alla mamma]? Sì, voglio {0} domani.","regalarglieli","regalare","glie li","att"],
+["Potete prestarci [la tenda]? Sì, possiamo {0} per una settimana.","prestarvela","prestare","ve la","att"],
+["Devi spedire [il pacco] [a Luca]? Sì, devo {0} oggi.","spedirglielo","spedire","glie lo","att"],
+["Hai [il sale]? {0}, per favore!","Passamelo","passare a me, tu","me lo","att"],
+["Voglio vedere [i tuoi disegni]: {0}!","mostrameli","mostrare a me, tu","me li","att"],
+["Sofia non conosce [questa storia]: {0} tu!","raccontagliela","raccontare a lei, tu","glie la","att"],
+["Ci servono [le chiavi]: {0}, per favore!","datecele","dare a noi, voi","ce le","att"],
+["Noi non abbiamo [il programma]: {0}, per favore!","mandatecelo","mandare a noi, voi","ce lo","att"],
+["Se i nonni vogliono [le foto], {0} pure!","mandagliele","mandare a loro, tu","glie le","att"],
+["Vuoi toglierti [le scarpe]? Sì, vorrei {0}.","togliermele","togliersi","me le","att"],
+["Se hai freddo, prendi [la coperta] e {0} sulle gambe!","mettitela","mettersi, tu","te la","att"]
 ];
 
 /* ===== Condizionale et imperativo : [sujet, personne 0-5, genre, phrase]
@@ -2639,7 +2892,47 @@ var COND = [
 ["i miei amici",5,"m","@ mi avevano detto che {venire+} alla festa, ma non li ho visti."],
 ["la nonna",2,"f","@ ci aveva promesso che {cucinare+} le lasagne per tutti."],
 ["",2,"f","Lo sapevo che questa storia {=sarebbe finita|finire|pass} male!"],
-["il ladro",2,"m","Secondo la polizia, @ {entrare+~} dalla finestra del bagno."]
+["il ladro",2,"m","Secondo la polizia, @ {entrare+~} dalla finestra del bagno."],
+// --- V8.23 : complément pour les trois niveaux
+["io",0,"m","Buonasera, @ {volere~} sapere a che ora parte il treno."],
+["voi",4,"m","@ {volere~} qualcosa da bere?"],
+["tu",1,"m","Hai la febbre: @ {dovere~} restare a letto."],
+["noi",3,"m","Siamo in ritardo: @ {dovere~} prendere un taxi."],
+["io",0,"m","@ {potere~} usare il tuo telefono? Il mio è scarico."],
+["noi",3,"m","Scusi, @ {potere~} vedere il menù?"],
+["i miei figli",5,"m","@ {volere~} un cane, ma il nostro appartamento è troppo piccolo."],
+["io",0,"m","Al posto tuo @ {aspettare} ancora qualche giorno."],
+["io",0,"m","Al tuo posto @ {prendere} il treno, non la macchina."],
+["io",0,"m","Al posto tuo @ {comprare} quella rossa: è molto più bella."],
+["tu",1,"m","@ {avere~} una penna da prestarmi?"],
+["io",0,"m","@ {essere~} felice di conoscere i tuoi genitori."],
+["",2,"m","Signora, {avere~} un tavolo libero per due?"],
+["noi",3,"m","@ {partire} volentieri con voi, ma non abbiamo più ferie."],
+["io",0,"m","@ {leggere} tutto il giorno, ma ho troppo lavoro."],
+["mia sorella",2,"f","@ {volere~} imparare il giapponese, ma dice che è troppo difficile."],
+["tu",1,"m","Per il mal di testa @ {dovere~} bere più acqua."],
+["",5,"m","Ti {=piacerebbero|piacere|pres} due biglietti per il concerto?"],
+["i ragazzi",5,"m","@ {dovere~} andare a letto prima: la mattina sono sempre stanchi."],
+["voi",4,"m","Al posto nostro, @ {vendere} la casa?"],
+["tu",1,"m","@ mi {ascoltare~} un momento, per favore?"],
+["noi",3,"m","Se avessimo una macchina, @ {andare} al mare ogni domenica."],
+["tu",1,"m","Se parlassi meglio l'inglese, @ {trovare} lavoro più facilmente."],
+["io",0,"m","Se avessi una cucina più grande, @ {cucinare} molto di più."],
+["loro",5,"m","Se non fosse così caro, @ {comprare} quell'appartamento."],
+["voi",4,"m","Se poteste rinascere, che lavoro @ {fare}?"],
+["tu",1,"m","@ {venire~} a cena da noi sabato sera?"],
+["voi",4,"m","@ mi {fare~} un piccolo favore?"],
+["Paolo",2,"m","Se non lavorasse di notte, @ {dormire} molto meglio."],
+["io",0,"m","Se abitassi vicino al mare, @ {nuotare} ogni mattina."],
+["noi",3,"m","Se non avessimo il cane, @ {viaggiare} di più."],
+["io",0,"m","@ non {sapere} cosa fare senza di te."],
+["loro",5,"m","Se vincessero la partita, @ {essere} campioni."],
+["io",0,"m","@ {prendere+} il treno, ma c'era sciopero."],
+["noi",3,"m","@ {venire+} volentieri, ma nessuno ci ha invitati."],
+["tu",1,"m","@ {potere+} almeno telefonare!"],
+["mio fratello",2,"m","Se avesse ascoltato i tuoi consigli, @ non {vendere+} la macchina."],
+["loro",5,"m","Se ci fosse stato meno traffico, @ {arrivare+} in tempo."],
+["io",0,"m","Se avessi studiato medicina, adesso @ {lavorare} in ospedale."]
 ];
 
 var IMPER = [
@@ -2800,7 +3093,32 @@ var IMPER = [
 ["",4,"m","{aiutare} la nonna a portare la spesa!"],
 ["",4,"m","{chiedere} pure, se non capite qualcosa."],
 ["",4,"m","{salire} sul treno, sta per partire!"],
-["",4,"m","{entrare}, ragazzi, la cena è pronta!"]
+["",4,"m","{entrare}, ragazzi, la cena è pronta!"],
+// --- V8.23 : complément pour le niveau difficile
+["",2,"m","Signora, {venire} con me, Le mostro la camera."],
+["",2,"m","{dire} pure, La ascolto."],
+["",2,"m","{fare} attenzione al gradino, signora!"],
+["",2,"m","{andare} in farmacia con questa ricetta."],
+["",2,"m","Non {avere} paura, signora: il cane non morde."],
+["",2,"m","Signora, non {dire} niente a mio marito: è una sorpresa!"],
+["",2,"m","{bere} molta acqua e {restare} a letto per due giorni."],
+["",2,"m","{rimanere} seduto, per favore, signor Neri."],
+["",2,"m","{uscire} di qui e {prendere} la prima strada a sinistra."],
+["",2,"m","Prego, si {=metta|mettersi, Lei|lei} comodo, signor Conti."],
+["",2,"m","Mi {=dia|dare, Lei|lei} un chilo di mele, per favore."],
+["",2,"m","Mi {=faccia|fare, Lei|lei} vedere un documento, per favore."],
+["",1,"m","{avere} fiducia in me: so quello che faccio."],
+["",1,"m","{essere} prudente, la strada è pericolosa."],
+["",1,"m","{sapere} che puoi sempre contare su di me."],
+["",1,"m","{=fammi|fare a me, tu|pron} un favore: chiudi la porta!"],
+["",1,"m","Non capisco: {=dammi|dare a me, tu|pron} un altro esempio."],
+["",1,"m","{=vattene|andarsene, tu|pron}, voglio stare da solo!"],
+["",1,"m","Non {=muoverti/ti muovere|muoversi, tu|negp}, ti faccio una foto!"],
+["",1,"m","Non {=alzarti/ti alzare|alzarsi, tu|negp}, faccio io!"],
+["",4,"m","{essere} gentili con i nuovi compagni!"],
+["",4,"m","{avere} il coraggio di dire la verità!"],
+["",4,"m","{aprire} il libro e {leggere} la prima pagina."],
+["",4,"m","Non {=arrabbiatevi/vi arrabbiate|arrabbiarsi, voi|negp}, è solo un gioco!"]
 ];
 
 var IT_ORDER=["pres","prossimo","imperf","remoto","fut","cong","congimp"];
@@ -2980,7 +3298,77 @@ function rebuildById(id){
   return it;
 }
 
-/* ---------- Formes régulières : sert au rappel (quelle colonne encadrer) ---------- */
+/* ---------- Niveau d'une phrase (1 facile, 2 intermédiaire, 3 difficile), relatif à son sujet ----------
+   LV_IRR : verbes irréguliers faciles (très courants) | intermédiaires ; les autres irréguliers sont difficiles. */
+var LEVELS=["Tous niveaux","Facile","Intermédiaire","Difficile"], LV_KEY=["","fac","med","dif"], level=0;
+function words(s){ var o={}; s.split(" ").forEach(function(w){ if(w) o[w]=1; }); return o; }
+var LV_IRR={
+  pres:["essere avere fare andare stare volere potere dovere","venire uscire dire dare sapere bere insegnare"],
+  prossimo:["","fare dire vedere prendere scrivere leggere mettere chiedere aprire bere perdere rispondere venire"],
+  imperf:["essere","fare dire bere"],
+  remoto:["","essere avere fare dire vedere prendere venire scrivere leggere mettere chiedere rispondere perdere volere"],
+  fut:["essere avere","andare fare potere dovere volere sapere vedere venire stare dare"],
+  cond:["volere potere dovere essere avere","andare fare sapere vedere venire stare dare vivere"],
+  cong:["essere avere","fare andare venire potere dovere volere sapere stare dare dire"],
+  congimp:["essere","fare dire stare dare bere"],
+  imper:["essere","andare fare dare stare dire venire uscire bere salire tenere rimanere"]
+};
+Object.keys(LV_IRR).forEach(function(gp){ LV_IRR[gp]=LV_IRR[gp].map(words); });
+function blankLevel(bl,gp){
+  var a=bl.answer.toLowerCase(), i=bl.person, irr=LV_IRR[gp], bylist=function(){ return irr[0][bl.inf]?1:(irr[1][bl.inf]?2:3); };
+  if(gp==="prossimo"){
+    var ess=/^(sono|sei|è|siamo|siete) /.test(a);
+    if(isRegular(bl,gp)) return ess?2:1;
+    return ess&&bl.inf!=="venire"?3:bylist();
+  }
+  if(gp==="cond"&&bl.kind==="pass") return 3;
+  if(gp==="imper"){
+    if(bl.kind==="neg") return 2;
+    if(bl.kind==="negp"||bl.kind==="lei") return 3;
+    if(bl.kind==="pron") return /^(dimmi|fammi|dammi|stammi|vacci|andiamocene|vattene)$/.test(a)?3:2;
+    if(bl.lit) return i===2?2:1;
+    if(a===regularForm(bl.inf,gp,i)) return i===2||(ISC[bl.inf]&&i===1)?2:1;
+    if(i===2||/^(sii|abbi|sappi|siate|abbiate|sappiate)$/.test(a)) return 3;
+    return bylist();
+  }
+  if(bl.lit) return 1;
+  if(!isRegular({inf:bl.inf,person:i,answer:a},gp)) return bylist();
+  // réguliers à piège : cerchi, cercherò, mangi, mangerò, studi ; capisco, finisca
+  if(ISC[bl.inf]&&(gp==="pres"||gp==="cong")&&i!==3&&i!==4) return 2;
+  if(/[cg]are$|iare$/.test(bl.inf)&&a.indexOf(bl.inf.slice(0,-3)+ENDS[gp].are[i])!==0) return 2;
+  return 1;
+}
+function itemLevel(it){
+  if(it.gp==="pron") return {base:1,rif:2,ne:2,ci:2,pp:3,att:3}[it.rule];
+  if(it.blanks.length>1) return 3;
+  var l=blankLevel(it.blanks[0],it.gp), t=" "+it.tpl.toLowerCase();
+  if(it.gp==="cond"&&l<3&&/ se /.test(t)){
+    if(/ (avess|foss)\S* (\S+ )?\S+(at|ut|it|ert|ett|es)[oaie]\b/.test(t)) return 3;             // se avessi ascoltato, adesso non saresti…
+    if(/ \S+(ssi|sse|ssimo|ssero|[aei]ste)\b/.test(t)) l=Math.max(l,2);                          // se avessi tempo, leggerei…
+  }
+  // imperfetto face à un passato prossimo (dormivo quando ha suonato) ; congiuntivo après une conjonction (benché, se, affinché…)
+  if(it.gp==="imperf"&&/ (ho|hai|ha|abbiamo|avete|hanno|sono|sei|è|siamo|siete) (\S+ )?\S+([aiu]t|st|tt|rs|rt|es)[oaie]\b/.test(t)) l=Math.max(l,2);
+  if(isCong(it.gp)&&/ (se|affinché|benché|nonostante|sebbene|purché|prima|senza|magari|chiunque|qualunque|qualsiasi|ovunque|dovunque|finché|qualora|malgrado) /.test(t.replace(/[,.:;!?«»]/g," "))) l=Math.max(l,2);
+  if(l===1&&it.tpl.split(/\s+/).length>13) l=2;
+  return l;
+}
+/* Tirage limité au niveau choisi. Sujets écrits à la main : on tire dans la liste du niveau. */
+var LV_POOL={};
+function levelPool(gp,lv){
+  if(!LV_POOL[gp]){
+    LV_POOL[gp]=[null,[],[],[]];
+    (gp==="pron"?PRON:(gp==="cond"?COND:IMPER)).forEach(function(_,k){ LV_POOL[gp][itemLevel(gp==="pron"?buildPron(k):buildMood(gp,k))].push(k); });
+  }
+  return LV_POOL[gp][lv];
+}
+function drawItem(gp){
+  if(!level) return genItem(gp);
+  if(gp==="pron"||gp==="cond"||gp==="imper"){ var l=levelPool(gp,level), k=l[rand(l)]; return gp==="pron"?buildPron(k):buildMood(gp,k); }
+  var q, n=0; do{ q=genItem(gp); n++; }while(itemLevel(q)!==level&&n<500);
+  return q;
+}
+
+/* ---------- Formes régulières : sert à l'aide (quelle colonne encadrer) ---------- */
 var ISC={capire:1,finire:1,pulire:1}, ETTI=["etti","","ette","","","ettero"];
 var ENDS={
   pres:{are:["o","i","a","iamo","ate","ano"],ere:["o","i","e","iamo","ete","ono"],ire:["o","i","e","iamo","ite","ono"]},
@@ -3026,14 +3414,14 @@ var PRON_ROWS=[["mi","me"],["ti","te"],["gli, le","glie"],["ci","ce"],["vi","ve"
 var PRON_RULES={
   base:"<b>mi, ti, ci, vi, si</b> diventano <b>me, te, ce, ve, se</b> davanti a lo, la, li, le, ne.",
   glie:"<b>gli</b> e <b>le</b> (anche <b>Lei</b> e « a loro ») diventano <b>glie-</b>, attaccato: glielo, gliela, gliene.",
-  pp:"<b>Passato prossimo:</b> lo e la si elidono davanti ad avere (gliel'ho dato) e il participio concorda con lo, la, li, le (gliele ho date).",
-  att:"<b>Infinito, imperativo (tu, noi, voi), gerundio:</b> i pronomi si attaccano al verbo (darglielo, dammelo, da' + glielo = daglielo). Con dovere, potere, volere possono anche andare prima: te lo posso spiegare.",
-  ne:"<b>ne</b> sostituisce una quantità o « di + qualcosa »: te ne do una fetta, gliene ho parlato, ce n'è ancora.",
-  ci:"<b>ci</b> di luogo diventa <b>ce</b>: ce lo metto (nel caffè), ce li porto (al parco).",
-  rif:"<b>Verbi riflessivi:</b> il pronome riflessivo viene prima (me lo metto, se le lava, ce ne andiamo)."
+  pp:"<b>Passato prossimo:</b> lo e la si elidono davanti ad avere (me l'ha scritto) e il participio concorda con lo, la, li, le (me le ha scritte).",
+  att:"<b>Infinito, imperativo (tu, noi, voi), gerundio:</b> i pronomi si attaccano al verbo (scriverglielo, scrivimelo, scrivendomelo). Con da', fa', di' la consonante raddoppia, tranne con gli (fa' + me lo = fammelo, fa' + glielo = faglielo). Con dovere, potere, volere possono anche andare prima: te lo devo scrivere.",
+  ne:"<b>ne</b> sostituisce una quantità o « di + qualcosa »: me ne bastano due, gliene chiedo uno, ce ne vuole un litro.",
+  ci:"<b>ci</b> di luogo diventa <b>ce</b>: ce lo lascio (sul tavolo), ce li trovo (al bar).",
+  rif:"<b>Verbi riflessivi:</b> il pronome riflessivo viene prima (me lo chiedo, te la ricordi, ce ne andiamo)."
 };
-function rappelPron(item){
-  var row=item.cell[0], col=item.cell[1];
+function rappelPron(item,before){
+  var row=before?"":item.cell[0], col=before?"":item.cell[1];      // avant la réponse : aucune case mise en avant
   var h="<table class='rap-table pron'><thead><tr><td></td>"+PRON_COLS.map(function(c){ return "<th scope='col'"+(c===col?" class='on'":"")+">"+c+"</th>"; }).join("")+"</tr></thead><tbody>";
   PRON_ROWS.forEach(function(r,k){
     var mine=r[1]===row;
@@ -3042,14 +3430,14 @@ function rappelPron(item){
       return "<td"+(c===col?" class='on"+(mine?" hit":"")+"'":"")+">"+f+"</td>"; }).join("")+"</tr>";
   });
   h+="</tbody></table>";
-  var rules=[item.rule==="base"?"base":item.rule]; if(row==="glie") rules.push("glie"); else if(rules[0]!=="base"&&rules[0]!=="rif") rules.push("base");
+  var rules=[item.rule]; if(before){ ["base","glie"].forEach(function(k){ if(rules.indexOf(k)<0) rules.push(k); }); } else if(row==="glie") rules.push("glie"); else if(rules[0]!=="base"&&rules[0]!=="rif") rules.push("base");
   return h+rules.map(function(k,i){ return "<p"+(i===0?" class='rap-key'":"")+">"+PRON_RULES[k]+"</p>"; }).join("");
 }
 function verbCols(item,gp,keep){
   var use={are:[],ere:[],ire:[]}, irr=[];
   item.blanks.forEach(function(bl){
-    if(!keep(bl)) return;
-    if(!bl.lit&&bl.answer===regularForm(bl.inf,gp,bl.person)){ var l=use[conjOf(bl.inf)]; if(l.indexOf(bl.inf)<0) l.push(bl.inf); }
+    if(!keep(bl)||bl.kind==="neg") return;        // non parlare : c'est l'infinitif, rien à conjuguer
+    if(!bl.lit&&bl.answer.toLowerCase()===regularForm(bl.inf,gp,bl.person)){ var l=use[conjOf(bl.inf)]; if(l.indexOf(bl.inf)<0) l.push(bl.inf); }
     else if(!bl.lit&&irr.indexOf(bl.inf)<0) irr.push(bl.inf);
   });
   return { use:use, irr:irr };
@@ -3057,12 +3445,22 @@ function verbCols(item,gp,keep){
 function colHead(use){
   return "<thead><tr><td></td>"+["are","ere","ire"].map(function(c){ return "<th scope='col'"+(use[c].length?" class='on'":"")+">-"+c+(use[c].length?"<span>"+use[c].join(", ")+"</span>":"")+"</th>"; }).join("")+"</tr></thead>";
 }
-function irrNote(irr){ return irr.length?"<p class='rap-warn'><b>"+irr.join(", ")+"</b>: "+(irr.length>1?"forme irregolari qui, non seguono":"forma irregolare qui, non segue")+" la tabella.</p>":""; }
+/* Formes d'un verbe irrégulier, de io à loro (tu, Lei, noi, voi à l'imperativo). Avant la réponse, helpBody masque celle qu'on cherche. */
+function irrForms(inf,gp){
+  var v=VERB_BY_INF[inf]; if(!v||gp==="prossimo") return "";
+  var f=gp==="imper"?[1,2,3,4].map(function(i){ return imperForms(v,i)[0]; }):[0,1,2,3,4,5].map(function(i){ return gp==="cond"?moodBlank("cond",inf,"",i,"m").answer:v[gp][i].split("/")[0]; });
+  return f.join(", ");
+}
+function irrNote(irr,gp){
+  if(!irr.length) return "";
+  return "<p class='rap-warn'><b>"+irr.join(", ")+"</b>: "+(irr.length>1?"forme irregolari qui, non seguono":"forma irregolare qui, non segue")+" la tabella."
+    +irr.map(function(inf){ var f=irrForms(inf,gp); return f?"<span class='forms'>"+f+"</span>":""; }).join("")+"</p>";
+}
 var IMP_RULES={
   neg:"<b>Negativo con tu:</b> non + infinito (non parlare, non andare). Con Lei, noi, voi: non + imperativo (non vada, non andiamo, non andate).",
-  pron:"<b>Pronomi con tu, noi, voi:</b> si attaccano al verbo (dimmi, alzati, sediamoci, scrivetemi). Con va', fa', da', sta', di' la consonante raddoppia: dimmi, fammi, dammi.",
-  lei:"<b>Pronomi con Lei:</b> vanno prima del verbo (si accomodi, mi dica, si sieda).",
-  negp:"<b>Negativo con pronome:</b> non preoccuparti oppure non ti preoccupare (tu); non preoccupatevi (voi); non si preoccupi (Lei)."
+  pron:"<b>Pronomi con tu, noi, voi:</b> si attaccano al verbo (svegliati, fermiamoci, telefonatemi). Con va', fa', da', sta', di' la consonante raddoppia: dimmi, fammi, dammi.",
+  lei:"<b>Pronomi con Lei:</b> vanno prima del verbo (si fermi, mi ascolti, si alzi).",
+  negp:"<b>Negativo con pronome:</b> non fermarti oppure non ti fermare (tu); non fermatevi (voi); non si fermi (Lei)."
 };
 function rappelImper(item){
   var cv=verbCols(item,"imper",function(){ return true; }), use=cv.use, rows=[1,2,3,4], mine={};
@@ -3078,7 +3476,7 @@ function rappelImper(item){
   var rules=[];
   item.blanks.forEach(function(bl){ var k=bl.kind==="neg"?"neg":(bl.kind==="aff"?"":bl.kind); if(k&&rules.indexOf(k)<0) rules.push(k); });
   h+=rules.map(function(k,n){ return "<p"+(n===0?" class='rap-key'":"")+">"+IMP_RULES[k]+"</p>"; }).join("");
-  h+=irrNote(cv.irr);
+  h+=irrNote(cv.irr,"imper");
   if(rules.indexOf("neg")<0) h+="<p><b>Negativo:</b> non + infinito con tu (non parlare).</p>";
   return h+"<p><b>Lei</b> = congiuntivo (parli, prenda). <b>Irregolari:</b> andare (va'/vai), fare (fa'/fai), dare (da'/dai), stare (sta'/stai), dire (di'), essere (sii, sia, siate), avere (abbi, abbia, abbiate), sapere (sappi)…</p>";
 }
@@ -3088,7 +3486,7 @@ function rappelCond(item){
     var cv=verbCols(item,"cond",function(bl){ return bl.kind!=="pass"; }), use=cv.use;
     h+="<table class='rap-table'>"+colHead(use)+"<tbody>";
     PERS.forEach(function(p,k){ h+="<tr"+(k===5?" class='last'":"")+"><th scope='row'>"+p+"</th>"+["are","ere","ire"].map(function(c){ return "<td"+(use[c].length?" class='on'":"")+">-"+ENDS.cond[c][k]+"</td>"; }).join("")+"</tr>"; });
-    h+="</tbody></table>"+irrNote(cv.irr);
+    h+="</tbody></table>"+irrNote(cv.irr,"cond");
     h+="<p><b>Stessa radice del futuro:</b> andrò → andrei, sarò → sarei, vorrò → vorrei, verrò → verrei, berrò → berrei, farò → farei…</p>";
   }
   if(pass){
@@ -3099,6 +3497,15 @@ function rappelCond(item){
     h+="<p><b>Avrei voluto, avrei dovuto, avrei potuto + infinito:</b> qualcosa che non è successo (rimpianto, rimprovero). Anche il futuro visto dal passato: ha detto che sarebbe venuto.</p>";
   }
   return h;
+}
+/* Aide ouverte avant la réponse : même contenu, sans case surlignée, et la réponse est masquée dans les exemples. */
+function helpBody(item){
+  if(item.gp==="pron") return rappelPron(item,true);
+  var forms=[]; item.blanks.forEach(function(bl){ forms=forms.concat(bl.accepts); });
+  forms.sort(function(a,b){ return b.length-a.length; });
+  var L="A-Za-zàèéìòùÀÈÉÌÒÙ", re=new RegExp("(^|[^"+L+"'])(?:"+forms.map(function(f){ return f.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }).join("|")+")(?!["+L+"])","gi");
+  return rappelBody(item).replace(/ hit(?=['"])/g,"").replace(/<p[\s\S]*?<\/p>/g,function(p){
+    return p.replace(/>([^<]+)/g,function(_,t){ return ">"+t.replace(re,"$1…"); }); });
 }
 function rappelBody(item){
   if(item.gp==="pron") return rappelPron(item);
@@ -3138,7 +3545,7 @@ function rappelBody(item){
     });
     h+="</tbody></table>";
   }
-  if(irr.length) h+="<p class='rap-warn'><b>"+irr.join(", ")+"</b>: "+(irr.length>1?"forme irregolari":"forma irregolare")+" qui, non segue la tabella.</p>".replace("segue",irr.length>1?"seguono":"segue");
+  h+=irrNote(irr,gp);
   if(isc.length) h+="<p><b>"+isc.join(", ")+"</b>: si coniuga con -isc-.</p>";
   else if(gp==="pres"||gp==="cong") h+="<p><b>-isc-:</b> capire, finire, pulire, preferire…</p>";
   return h+"<p><b>Irregolari:</b> "+IRREG[gp]+"…</p>";
@@ -3172,7 +3579,9 @@ function topicOf(q){ return q.id.split("|").filter(function(_,k){ return k===0||
 /* tries : après beaucoup d'essais (petites sélections), on n'exige plus que l'essentiel */
 function tooClose(q,tries){
   if(q.id===lastId) return true;
-  if(tries<60&&((q.id.charAt(0)==="f"?recent.slice(-40):recent).indexOf(q.id)!==-1||recentTopic.slice(-18).indexOf(topicOf(q))!==-1)) return true;
+  var far=(q.id.charAt(0)==="f"||tries>=20)?(tries<40?40:25):60;      // un sujet et un niveau seuls : une cinquantaine de phrases
+  if(tries<70&&(recent.slice(-far).indexOf(q.id)!==-1||(tries<60&&recentTopic.slice(-18).indexOf(topicOf(q))!==-1))) return true;
+  if(recent.slice(-10).indexOf(q.id)!==-1) return true;
   return tries<40&&recentStart.slice(-8).indexOf(q.start)!==-1;
 }
 function pushRecent(q){ recent.push(q.id); if(recent.length>60) recent.shift(); recentStart.push(q.start); if(recentStart.length>8) recentStart.shift(); recentTopic.push(topicOf(q)); if(recentTopic.length>18) recentTopic.shift(); }
@@ -3201,7 +3610,7 @@ function newQuestion(keep){
     var it=null,guard=0; do{ it=rebuildById(ids[rand(ids)]); guard++; }while(ids.length>1&&it.id===lastId&&guard<20);
     cur=it;
   } else {
-    var gps=activeTenses(), q, g2=0; do{ q=genItem(gps[rand(gps)]); g2++; }while(tooClose(q,g2)&&g2<80);
+    var gps=activeTenses(), q, g2=0; do{ q=drawItem(gps[rand(gps)]); g2++; }while(tooClose(q,g2)&&g2<120);
     cur=q; pushRecent(q);
   }
   emptyRev=false; answered=false; lastId=cur.id; render(keep);
@@ -3218,6 +3627,12 @@ function sentenceHtml(blankHtml){
       var bl=cur.blanks[+k], hint=bl.hint!=null?bl.hint:bl.inf, inf=hint?" <span class='inf'>("+escx(hint)+")</span>":"";
       return answered?blankHtml(+k)+inf:"<span class='nw'>"+blankHtml(+k)+inf+"</span>"; });
 }
+/* Temps demandé, affiché au-dessus de la phrase : sans lui, plusieurs temps conviennent souvent (di solito dormo / dormivo). */
+var TENSE_NAME={cong:"Congiuntivo presente",congimp:"Congiuntivo imperfetto"};
+function tenseName(it){
+  if(it.gp==="cond") return it.blanks[0].kind==="pass"?"Condizionale passato":"Condizionale presente";
+  return TENSE_NAME[it.gp]||IT_LABEL[it.gp];
+}
 function setCard(cls){ var c=$("card"); c.classList.remove("good","bad","near"); if(cls) c.classList.add(cls); }
 function setFeedback(html){ $("feedback").innerHTML=html||""; }
 function render(keep){
@@ -3225,22 +3640,22 @@ function render(keep){
     return "<input class='blank-input' data-k='"+k+"' type='text' aria-label='"+(cur.blanks[k].inf||"pronomi")+"' enterkeyhint='go' autocomplete='off' autocapitalize='none' autocorrect='off' spellcheck='false' />"; });
   setFeedback(""); setCard("");
   $("mainbtn").textContent="Vérifier"; $("dontknow").style.display="";
-  $("ex-cons").textContent=cur.gp!=="pron"?"":(cur.blanks[0].inf?"Remplace les mots soulignés par des pronoms et conjugue le verbe.":"Remplace les mots soulignés par des pronoms.");
-  hideRappel();
+  $("ex-cons").innerHTML=cur.gp!=="pron"?"<span class='ex-tense'>"+tenseName(cur)+"</span>":(cur.blanks[0].inf?"Remplace les mots soulignés par des pronoms et conjugue le verbe.":"Remplace les mots soulignés par des pronoms.");
+  hideRappel(); showRappel();
   var inps=document.querySelectorAll("#sentence .blank-input");
   Array.prototype.forEach.call(inps,function(inp){ inp.addEventListener("keydown",onEnter); });
   if(keep) focusOn(inps[0]);
   updateScore();
 }
 function renderEmptyRevision(){
-  emptyRev=true; cur=null; answered=false;
+  emptyRev=true; cur=null; answered=false; $("ex-cons").textContent="";
   $("sentence").innerHTML="<div class='empty'>"+(missed.size?"Plus aucune phrase ratée dans les sujets choisis.<br>Il t'en reste "+missed.size+" dans les autres.":"Plus aucune phrase ratée.<br>Celles que tu manques arriveront ici.")+"</div>";
   setFeedback(""); setCard("");
   $("mainbtn").textContent="Revenir aux exercices"; $("dontknow").style.display="none";
   hideRappel();
 }
 function hideRappel(){ var r=$("rappel"); r.hidden=true; r.open=false; }
-function showRappel(){ $("rappel-body").innerHTML=rappelBody(cur); $("rappel").hidden=false; }
+function showRappel(){ $("rappel-body").innerHTML=answered?rappelBody(cur):helpBody(cur); $("rappel").hidden=false; }
 function finish(values,keep){
   answered=true; total++;
   var details=cur.blanks.map(function(bl,k){ return judgeDetail(values[k],bl); });
@@ -3259,12 +3674,12 @@ function finish(values,keep){
   details.forEach(function(d,k){ if(d.res==="ok"&&d.cross){ crossForms.push(cur.blanks[k].answer); usedGp=cur.blanks[k].crossGp; } });
   var note="<span class='note'>"+cur.note+"</span>";
   if(worst==="ok"){
-    var x=crossForms.length?"<span class='xnote'>Tu as répondu au <b>"+IT_LABEL[usedGp]+"</b>, c'est juste. Le <b>"+IT_LABEL[cur.gp]+"</b> marchait aussi : "+crossForms.join(", ")+".</span>":"";
+    var x=crossForms.length?"<span class='xnote'>Tu as répondu au <b>"+IT_LABEL[usedGp]+"</b>, c'est juste aussi. Avec le temps demandé (<b>"+tenseName(cur)+"</b>) : "+crossForms.join(", ")+".</span>":"";
     setFeedback("<b class='f-ok'>Bravo !</b>"+x+note);
   } else if(worst==="near") setFeedback("<b class='f-near'>Presque !</b> Attention à l'accent."+note);
   else setFeedback(note);
   setCard(worst==="ok"?"good":(worst==="near"?"near":"bad"));
-  if(window.exTally) window.exTally(worst,cur.gp);
+  if(window.exTally) window.exTally(worst,cur.gp,LV_KEY[itemLevel(cur)]);
   if(window.buzz) window.buzz(worst!=="ko");
   if(worst==="ok"&&window.playGood) window.playGood();
   if(worst==="ko"){ streak=0; missed.add(cur.id); saveMissed(); }
@@ -3307,7 +3722,22 @@ function topicLabel(){
   if(revision) return "Ratés ("+missedIn(activeTenses()).length+") : "+what;
   return (selMode==="all")?"Sujets : tous":what;
 }
-function updateLabel(){ var l=$("topic-label"); if(l) l.textContent=topicLabel(); }
+function updateLabel(){
+  var l=$("topic-label"); if(!l) return; l.textContent=topicLabel();
+  // Les ratés se révisent tous, quel que soit leur niveau.
+  var b=$("lv-btn"); $("lv-label").textContent=LEVELS[revision?0:level]; b.disabled=revision; b.classList.toggle("on",level>0&&!revision);
+}
+var lvOpen=false;
+function showLevels(on){
+  lvOpen=on; $("lv-menu").hidden=!on; $("topic-veil").hidden=!on; $("lv-btn").setAttribute("aria-expanded",on);
+  if(on) Array.prototype.forEach.call($("lv-menu").children,function(b){ b.setAttribute("aria-pressed",+b.getAttribute("data-lv")===level); });
+  if(window.navSync) window.navSync();
+}
+function pickLevel(lv){
+  showLevels(false); if(lv===level) return;
+  level=lv; updateLabel(); saveChoice();
+  if(answered||emptyRev||!cur||(level&&itemLevel(cur)!==level)) newQuestion();
+}
 function menuBoxes(){ return Array.prototype.slice.call(document.querySelectorAll("#topic-menu input[data-gp]")); }
 function checkedTenses(){ return menuBoxes().filter(function(b){ return b.checked; }).map(function(b){ return b.getAttribute("data-gp"); }); }
 var wantRev=false;   // ce que l'utilisateur a coché, même si les sujets du moment n'ont aucun raté
@@ -3328,13 +3758,17 @@ function buildMenu(){
   $("topic-rev").addEventListener("change",function(){ wantRev=this.checked; });
   $("topic-btn").addEventListener("click",function(){ if(menuOpen) closeMenu(); else openMenu(); });
   $("topic-ok").addEventListener("click",closeMenu);
-  $("topic-veil").addEventListener("click",closeMenu);
+  $("topic-veil").addEventListener("click",closeAny);
+  $("lv-menu").innerHTML=LEVELS.map(function(t,k){ return "<button type='button' data-lv='"+k+"'>"+t+"</button>"; }).join("");
+  Array.prototype.forEach.call($("lv-menu").children,function(b){ b.addEventListener("click",function(){ pickLevel(+b.getAttribute("data-lv")); }); });
+  $("lv-btn").addEventListener("click",function(){ showLevels(!lvOpen); });
 }
 function showMenu(on){
   menuOpen=on; $("topic-menu").hidden=!on; $("topic-veil").hidden=!on; $("topic-btn").setAttribute("aria-expanded",on);
   if(window.navSync) window.navSync();
 }
 // Barre de maîtrise : les 20 dernières réponses du sujet (juste = 1, accent oublié = ½, faux = 0).
+// Quand un niveau est choisi, la barre ne compte que les réponses de ce niveau.
 function mastery(gp){
   var m=((window.exProgress||{}).mastery||{})[gp], h=(m&&m.h)||"", s=0;
   for(var i=0;i<h.length;i++) s+=+h[i];
@@ -3342,13 +3776,14 @@ function mastery(gp){
 }
 function showMastery(){
   document.querySelectorAll("#exroot .mast").forEach(function(el){
-    var m=mastery(el.getAttribute("data-m")), col=m.pct>=80?"#1f9d55":(m.pct>=50?"#e08a1e":"#d64550");
+    var m=mastery(el.getAttribute("data-m")+LV_KEY[level]), col=m.pct>=80?"#1f9d55":(m.pct>=50?"#e08a1e":"#d64550");
     el.className="mast"+(m.n<5?" few":"");
-    el.title=m.n?"Maîtrise : "+m.pct+" % sur tes "+m.n+" dernières réponses":"Pas encore de réponse dans ce sujet";
+    el.title=m.n?"Maîtrise : "+m.pct+" % sur tes "+m.n+" dernières réponses":"Pas encore de réponse dans ce sujet"+(level?" à ce niveau":"");
     el.innerHTML="<span class='mbar' aria-hidden='true'><i style='width:"+m.pct+"%;background:"+col+"'></i></span><span class='mpct'>"+(m.n?m.pct+"&nbsp;%":"–")+"</span>";
   });
 }
-function openMenu(){ showMastery(); wantRev=revision; menuBoxes().forEach(function(b){ var c=b.getAttribute("data-gp"); b.checked=(selMode==="all")||!!selSet[c]; }); syncMenu(); showMenu(true); }
+function openMenu(){ $("mast-lv").textContent=level?"Maîtrise : "+LEVELS[level].toLowerCase():""; showMastery(); wantRev=revision; menuBoxes().forEach(function(b){ var c=b.getAttribute("data-gp"); b.checked=(selMode==="all")||!!selSet[c]; }); syncMenu(); showMenu(true); }
+function closeAny(){ if(lvOpen) showLevels(false); else closeMenu(); }
 function selKey(){ return (revision?"R:":"")+(selMode==="all"?"all":selArray().join()); }
 function closeMenu(){
   if(!menuOpen) return;
@@ -3366,24 +3801,26 @@ function closeMenu(){
 var EX_HTML = "<div id='exroot'>"
  +"<h2 class='ex-title'>Exercices</h2><button id='ex-home' class='homebtn'>← Accueil</button>"
  +"<div class='ex-bar'><button class='topic-btn' id='topic-btn' aria-haspopup='true' aria-expanded='false'><span id='topic-label'></span><span class='chev'>▾</span></button>"
+ +"<button class='topic-btn lv-btn' id='lv-btn' aria-haspopup='true' aria-expanded='false'><span id='lv-label'></span><span class='chev'>▾</span></button>"
+ +"<div class='lv-menu' id='lv-menu' hidden></div>"
  +"<div class='topic-veil' id='topic-veil' hidden></div>"
- +"<div class='topic-menu' id='topic-menu' hidden><label class='topic all'><input type='checkbox' id='topic-all' />Tous</label><div class='topic-group'>Temps</div><div id='topic-list'></div><div class='topic-group'>Grammaire</div><div id='topic-gram'></div><label class='topic rev'><input type='checkbox' id='topic-rev' /><span id='topic-rev-n'></span></label><button class='btn btn-primary' id='topic-ok'>Valider</button></div></div>"
+ +"<div class='topic-menu' id='topic-menu' hidden><label class='topic all'><input type='checkbox' id='topic-all' />Tous</label><div class='topic-group'>Temps<span id='mast-lv'></span></div><div id='topic-list'></div><div class='topic-group'>Grammaire</div><div id='topic-gram'></div><label class='topic rev'><input type='checkbox' id='topic-rev' /><span id='topic-rev-n'></span></label><button class='btn btn-primary' id='topic-ok'>Valider</button></div></div>"
  +"<div class='ex-card' id='card'><div class='scoreline'><span>Score : <b id='sc-good'>0</b> / <b id='sc-total'>0</b></span><span id='sc-streak'>série : 0</span></div><div class='ex-cons' id='ex-cons'></div>"
  +"<div class='sentence' id='sentence'></div>"
  +"<input id='kbkeep' type='text' tabindex='-1' aria-hidden='true' enterkeyhint='go' autocomplete='off' autocapitalize='none' autocorrect='off' spellcheck='false' />"
  +"<div class='ex-btns'><button class='btn btn-secondary' id='dontknow'>Je ne sais pas</button><button class='btn btn-primary' id='mainbtn'>Vérifier</button></div>"
  +"<div class='feedback' id='feedback' aria-live='polite'></div></div>"
- +"<details class='rappel' id='rappel' hidden><summary class='ex-sum' id='rappel-sum'><span>Rappel</span><span class='chev'>▸</span></summary><div class='ex-rbody' id='rappel-body'></div></details></div>";
+ +"<details class='rappel' id='rappel' hidden><summary class='ex-sum' id='rappel-sum'><span>Aide</span><span class='chev'>▸</span></summary><div class='ex-rbody' id='rappel-body'></div></details></div>";
 /* Reprend le dernier choix de la liste ; « Tous » la première fois. */
 function restoreChoice(){
-  var e=window.exProgress||{}, saved=e.selSet||{}; selMode="all"; selSet={};
+  var e=window.exProgress||{}, saved=e.selSet||{}; selMode="all"; selSet={}; level=LEVELS[e.level]?+e.level:0;
   if(e.selMode==="custom"){ TOPICS.forEach(function(k){ if(saved[k]) selSet[k]=true; }); if(selArray().length) selMode="custom"; }
   revision=e.selRev===true&&missedIn(activeTenses()).length>0;
 }
-function saveChoice(){ if(window.exSetSel) window.exSetSel(selMode,selSet,revision); }
+function saveChoice(){ if(window.exSetSel) window.exSetSel(selMode,selSet,revision,level); }
 function exOpen(){
   document.body.className="";
-  $("root").innerHTML=EX_HTML; menuOpen=false;
+  $("root").innerHTML=EX_HTML; menuOpen=false; lvOpen=false;
   kbResume=false; revision=false;
   missed=loadMissed(); restoreChoice();
   $("ex-home").addEventListener("click",function(){ hush(); if(window.goHome) window.goHome(); });
@@ -3393,14 +3830,14 @@ function exOpen(){
   $("dontknow").addEventListener("click",onDontKnow);
   $("kbkeep").addEventListener("keydown",onEnter);
   $("kbkeep").addEventListener("input",function(){ this.value=""; });
-  // Ouvrir le rappel ferme le clavier pour laisser la place de lire ; « Suivant » le rouvre.
-  $("rappel-sum").addEventListener("mousedown",function(){ if(TOUCH&&keepKeyboard(false)) kbResume=true; });
-  $("rappel-sum").addEventListener("click",function(){ if(TOUCH) $("kbkeep").blur(); });
+  // Ouvrir l'aide ferme le clavier pour laisser la place de lire ; après la réponse, « Suivant » le rouvre.
+  $("rappel-sum").addEventListener("mousedown",function(){ if(TOUCH&&answered&&keepKeyboard(false)) kbResume=true; });
+  $("rappel-sum").addEventListener("click",function(){ var a=document.activeElement; if(TOUCH&&a&&a.tagName==="INPUT") a.blur(); });
   kbMax=0; kbWatch();
   buildMenu(); updateLabel(); newQuestion(!TOUCH);
   if(typeof setFooter==="function") setFooter();
 }
-window.EX = { open:exOpen, menuOpen:function(){ return menuOpen; }, closeMenu:closeMenu, reloadMissed:function(){ missed=loadMissed(); updateLabel(); } };
+window.EX = { open:exOpen, menuOpen:function(){ return menuOpen||lvOpen; }, closeMenu:closeAny, reloadMissed:function(){ missed=loadMissed(); updateLabel(); } };
 
 })();
 
@@ -3414,7 +3851,6 @@ window.addCard = addCard;
 window.startPress = startPress;
 window.cancelPress = cancelPress;
 window.openRowMenu = openRowMenu;
-window.deleteFromMenu = deleteFromMenu;
 window.openEditModal = openEditModal;
 window.closeModal = closeModal;
 window.saveEdit = saveEdit;
@@ -3424,7 +3860,6 @@ window.sidelineCard = sidelineCard;
 window.prioritizeCard = prioritizeCard;
 window.archiveCard = archiveCard;
 window.reactivateCard = reactivateCard;
-window.deleteCardAndNext = deleteCardAndNext;
 window.showReturningPopup = showReturningPopup;
 window.dismissReturning = dismissReturning;
 window.startReviewDelayed = startReviewDelayed;

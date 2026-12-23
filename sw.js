@@ -1,8 +1,8 @@
 // Service worker de l'appli Flashcards.
 // Réseau d'abord : chaque mise à jour publiée sur GitHub arrive au lancement suivant (compter jusqu'à 10 minutes).
-// Le cache ne sert qu'en secours : hors ligne, ou si GitHub répond par une erreur.
+// Le cache sert en secours : hors ligne, si GitHub répond par une erreur, ou s'il met plus de 2,5 s à répondre.
 const PREFIX = "flashcards-v";
-const CACHE = PREFIX + "8.22";
+const CACHE = PREFIX + "8.25";
 const LIBS = "flashcards-lib-firebase-11.0.2";     // bibliothèque Firebase : version figée, gardée pour démarrer hors ligne
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./layer_fr.png", "./layer_it.png", "./layer_ar.png"];
 
@@ -39,11 +39,16 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== self.location.origin) return;  // connexion et base de données : jamais interceptées
 
   if (req.mode === "navigate") e.waitUntil(clean());   // l'ancienne version peut recréer son cache juste après la mise à jour
-  e.respondWith(
-    fetch(req).then((res) => {
-      if (!res.ok) return fromCache(req).then((hit) => hit || res);
-      if (!url.search) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}); }
-      return res;
-    }).catch(() => fromCache(req).then((hit) => hit || Response.error()))
-  );
+  // Réseau trop lent : au bout de 2,5 s on ouvre la version gardée sur l'appareil. Le téléchargement continue
+  // en arrière-plan et la nouvelle version servira au lancement suivant.
+  const net = fetch(req).then((res) => {
+    if (!res.ok || req.mode !== "navigate") return res;
+    return res.arrayBuffer().then((b) => new Response(b, { headers: { "Content-Type": res.headers.get("Content-Type") || "text/html; charset=utf-8" } }));
+  });
+  e.waitUntil(net.then((res) => {
+    if (res.ok && !url.search) { const copy = res.clone(); return caches.open(CACHE).then((c) => c.put(req, copy)); }
+  }).catch(() => {}));
+  const best = net.then((res) => res.ok ? res : fromCache(req).then((hit) => hit || res), () => fromCache(req).then((hit) => hit || Response.error()));
+  const late = new Promise((go) => setTimeout(go, 2500)).then(() => fromCache(req)).then((hit) => hit || best);
+  e.respondWith(Promise.race([best, late]));
 });

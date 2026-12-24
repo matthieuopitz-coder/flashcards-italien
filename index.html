@@ -277,12 +277,13 @@
   #exroot .lv-menu { position:absolute; z-index:21; top:calc(100% + 6px); right:0; min-width:190px; padding:6px; border-radius:14px; background:#fff; box-shadow:0 16px 40px rgba(0,0,0,.3); }
   #exroot .lv-menu button { display:block; width:100%; padding:12px 14px; border:none; border-radius:10px; background:none; color:var(--ink); font-size:16px; text-align:left; cursor:pointer; }
   #exroot .lv-menu button[aria-pressed=true] { background:#e6f5ec; color:#04562f; font-weight:700; }
-  #mast-lv { float:right; }
+  #mast-lv { flex-shrink:0; width:101px; text-align:center; line-height:1.25; }
+  @media (max-width:370px) { #mast-lv { width:76px; font-size:12px; } }
   @media (max-width:370px) { #exroot .topic-btn { font-size:13.5px; padding:10px 11px; gap:5px; } }
   #exroot .topic-veil { position:fixed; inset:0; z-index:20; background:rgba(0,0,0,.28); }
   #exroot .topic-menu { position:absolute; z-index:21; top:calc(100% + 6px); left:0; right:0; max-height:calc(100vh - 130px); overflow-y:auto; padding:8px 16px 16px; border-radius:16px; background:#fff; box-shadow:0 16px 40px rgba(0,0,0,.3); }
-  #exroot .topic { display:flex; align-items:center; gap:12px; padding:9px 0; font-size:16px; color:var(--ink); cursor:pointer; }
-  @media (max-height:660px) { #exroot .topic { padding:6px 0; } }
+  #exroot .topic { display:flex; align-items:center; gap:12px; padding:7px 0; font-size:16px; color:var(--ink); cursor:pointer; }
+  @media (max-height:760px) { #exroot .topic { padding:5px 0; } }
   #exroot .topic.all { font-weight:700; border-bottom:1px solid #e3e8ec; }
   #exroot .topic input { width:21px; height:21px; flex-shrink:0; accent-color:var(--primary); }
   #exroot .topic .tname { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -293,11 +294,12 @@
   #exroot .mast.few .mbar i { opacity:.45; }
   #exroot .mast.few .mpct { font-weight:500; color:#66717d; }
   @media (max-width:370px) { #exroot .topic { gap:10px; } #exroot .mast { gap:5px; } #exroot .mbar { width:34px; } #exroot .mpct { width:37px; font-size:12px; } }
-  #exroot .topic-group { margin:10px 0 2px; font-size:13px; color:#6b7786; }
+  #exroot .topic-group { display:flex; justify-content:space-between; align-items:flex-end; margin:10px 0 2px; font-size:13px; color:#5c6875; }
   #exroot .topic.rev { margin-top:8px; padding-top:13px; border-top:1px solid #e3e8ec; font-weight:600; }
   #exroot .topic.rev.off { color:#66717d; font-weight:500; cursor:default; }
   #exroot #topic-ok { position:sticky; bottom:0; margin-top:8px; width:100%; }
-  #exroot #topic-ok:disabled { opacity:.45; }
+  #exroot #topic-ok { position:sticky; bottom:0; z-index:1; box-shadow:0 0 0 8px #fff, 0 16px 0 8px #fff; }
+  #exroot #topic-ok:disabled { opacity:1; background:#b4bfc9; }
 
   #exroot .ex-card { position:relative; background:#fff; border:2.5px solid #d9dfe6; border-radius:16px; padding:13px 16px 14px; box-shadow:0 12px 34px rgba(0,0,0,.16); transition:border-color .2s, box-shadow .2s, background-color .2s; }
   #exroot .ex-card.good { border-color:var(--success); background:#eef9f2; box-shadow:inset 0 0 24px 5px rgba(0,122,58,.62); }
@@ -320,6 +322,13 @@
   #exroot.ex-fr .rap-table:not(.order) thead td { width:84px; }
   #exroot.ex-fr .rap-table td { white-space:nowrap; }
   @media (max-width:359px) { #exroot.ex-fr .rap-table th, #exroot.ex-fr .rap-table td { padding-left:1px; padding-right:1px; font-size:13px; } #exroot.ex-fr .rap-table th[scope=row] { font-size:11.5px; } #exroot.ex-fr .rap-table:not(.order) thead td { width:74px; } #exroot.ex-fr .rap-table thead th span { font-size:10.5px; letter-spacing:-.4px; } }
+  #exroot .rap-table.tipi td, #exroot .rap-table.tipi th { font-size:12.5px; line-height:1.3; padding:7px 4px; }
+  #exroot .rap-table.tipi tr.on td, #exroot .rap-table.tipi tr.on th, #exroot .rap-table.stare tr.on td, #exroot .rap-table.stare tr.on th { background:var(--soft); color:var(--ink); font-weight:700; }
+  #exroot .rap-table.stare { table-layout:auto; }
+  #exroot .rap-table.stare td { font-size:13px; text-align:left; line-height:1.35; padding-left:8px; }
+  #exroot.ex-it .rap-table td { white-space:nowrap; }
+  #exroot.ex-it .rap-table.tipi td, #exroot.ex-it .rap-table.stare td { white-space:normal; }
+  @media (max-width:374px) { #exroot.ex-it .rap-table th, #exroot.ex-it .rap-table td { padding-left:1px; padding-right:1px; font-size:13px; letter-spacing:-.2px; } #exroot.ex-it .rap-table.tipi th, #exroot.ex-it .rap-table.tipi td { font-size:12px; } #exroot.ex-it .rap-table.stare td { font-size:12.5px; padding-left:7px; } #exroot.ex-it .rap-table.stare th[scope=row] { font-size:12px; } }
   #exroot .rap-table.order th { padding-bottom:2px; color:#6b7786; font-size:12.5px; }
   #exroot .rap-table.order td { vertical-align:top; padding:8px 2px; background:var(--soft); border-width:0 2px; border-color:#fff; border-radius:12px; color:var(--ink); font-weight:600; line-height:1.45; }
   #exroot .ex-tense { display:inline-block; padding:3px 10px; border-radius:20px; background:#e3f3ea; color:#04562f; font-size:13px; font-weight:600; }
@@ -444,7 +453,7 @@ const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
 
 const APP_URL = window.location.origin + window.location.pathname;
-const VERSION = "V8.26";
+const VERSION = "V8.27";
 
 // Mode aperçu (test) : ?preview=itfr (italien), ?preview=frit (français), ?preview=pick (écran de choix)
 // En aperçu, AUCUNE sauvegarde n'est faite : les données du compte ne sont jamais modifiées.
@@ -4604,10 +4613,491 @@ var FR_PACK={ lang:"fr", topics:FR_ORDER.concat(["fpron","fprep"]), tenses:FR_OR
   draw:frDraw, rebuild:frRebuild, lvl:function(it){ return it.lv; }, rule:frRule, help:frHelp, clean:frClean, judge:frJudge,
   tense:function(it){ return it.gp==="fcond"?(it.blanks[0].past?"Conditionnel passé":"Conditionnel présent"):(it.gp==="fsubj"?"Subjonctif présent":FR_LABEL[it.gp]); } };
 
+/* ===== Periodo ipotetico, congiuntivo passato, gerundio =====
+   "#n" = niveau des lignes qui suivent. Ajouter à la FIN (les ratés enregistrés utilisent le numéro de ligne).
+   Trou : {verbe:forme} ou {verbe:forme:personne} · {=réponse/autre|indication} = forme écrite à la main.
+   Formes : p présent · pf présent (ou futur) · fp futur (ou présent) · m impératif · c congiuntivo imperfetto · C congiuntivo trapassato ·
+   k condizionale · K condizionale passato · S congiuntivo passato (S+ : avere ou essere) · g gérondif · G gérondif passé ·
+   sp/si/sf/sc stare au présent, imparfait, futur, congiuntivo + gérondif.
+   ‹tu› : sujet sous-entendu, montré entre parenthèses devant son trou. lorom / lorof : pluriel masculin / féminin.
+   IPOT : « type|phrase » à deux verbes ; chaque ligne donne trois questions (1er verbe, 2e verbe, les deux). Type 2f = verbes faciles, m = mixte.
+   CONGPASS, GER : « sujets|phrase », @ = place du sujet, nom=personne. */
+var IPOT=[
+"1|Se ‹tu› {avere:p:tu} sete, ‹io› ti {portare:pf:io} un bicchiere d'acqua.",
+"1|Se domani {fare:pf:lui} bel tempo, ‹noi› {andare:fp:noi} al mare.",
+"1|Se ‹voi› {finire:pf:voi} presto, ‹noi› {uscire:pf:noi} a cena.",
+"1|Se {=piove/pioverà|piovere}, ‹noi› {restare:fp:noi} a casa.",
+"1|Se ‹io› {trovare:pf:io} un biglietto economico, ‹io› {partire:fp:io} venerdì.",
+"1|Se Marco non {studiare:pf:lui}, non {capire:fp:lui} la prossima lezione.",
+"1|Se ‹tu› {volere:pf:tu}, ‹io› ti {aiutare:pf:io} con i compiti.",
+"1|Se l'autobus non {arrivare:pf:lui}, ‹noi› {prendere:pf:noi} un taxi.",
+"1|Se ‹voi› {andare:pf:voi} a Roma, ‹voi› {vedere:fp:voi} il Colosseo.",
+"1|Se ‹tu› {mangiare:pf:tu} troppo, ‹tu› {stare:pf:tu} male.",
+"1|Se Anna {chiamare:pf:lei}, ‹io› le {dire:fp:io} tutto.",
+"1|Se ‹noi› {perdere:pf:noi} il treno, ‹noi› {arrivare:fp:noi} in ritardo.",
+"1|Se i bambini {dormire:pf:lorom}, ‹noi› {guardare:pf:noi} un film.",
+"1|Se ‹io› {avere:pf:io} tempo, stasera ‹io› {cucinare:fp:io} il pesce.",
+"1|Se ‹tu› non {capire:pf:tu}, {chiedere:m:tu} aiuto al professore.",
+"1|Se ‹voi› {essere:pf:voi} stanchi, {andare:m:voi} a dormire.",
+"1|Se ‹tu› {uscire:pf:tu}, {prendere:m:tu} l'ombrello.",
+"1|Se ‹voi› {avere:pf:voi} fame, {aprire:m:voi} il frigo.",
+"1|Se qualcuno {chiedere:pf:lui} di me, {rispondere:m:tu} che torno subito.",
+"1|Se i miei amici {venire:pf:lorom} a cena, ‹io› {fare:fp:io} le lasagne.",
+"1|Se ‹noi› {partire:pf:noi} alle sei, ‹noi› {essere:fp:noi} a Napoli per pranzo.",
+"1|Se ‹tu› non {mettere:pf:tu} la sveglia, domani ‹tu› non {arrivare:fp:tu} in tempo.",
+"1|Se Luca {tornare:pf:lui} tardi, ‹noi› {mangiare:fp:noi} senza di lui.",
+"1|Se ‹voi› {leggere:pf:voi} questo libro, ‹voi› {imparare:fp:voi} molte cose.",
+"1|Se il negozio {essere:pf:lui} chiuso, ‹io› {tornare:fp:io} domani.",
+"1|Se ‹tu› {dire:pf:tu} una bugia, nessuno ti {credere:fp:lui} più.",
+"1|Se ‹io› {ricevere:pf:io} una risposta, ‹io› vi {scrivere:fp:io} subito.",
+"1|Se tuo padre {dare:pf:lui} il permesso, ‹tu› {potere:fp:tu} venire con noi.",
+"1|Se ‹voi› {prendere:pf:voi} questa strada, ‹voi› {trovare:fp:voi} la stazione a destra.",
+"2f|Se ‹io› {essere:c:io} ricco, ‹io› {viaggiare:k:io} tutto l'anno.",
+"2f|Se ‹tu› {avere:c:tu} un cane, ‹tu› {dovere:k:tu} portarlo fuori ogni giorno.",
+"2f|Se ‹noi› {avere:c:noi} più soldi, ‹noi› {comprare:k:noi} una casa più grande.",
+"2f|Se ‹voi› {potere:c:voi}, ‹voi› {andare:k:voi} a vivere all'estero?",
+"2f|Se Marco {parlare:c:lui} inglese, {trovare:k:lui} un lavoro migliore.",
+"2f|Se ‹io› non {dovere:c:io} lavorare, ‹io› {dormire:k:io} fino a tardi.",
+"2f|Se i treni {essere:c:lorom} più puntuali, la gente li {prendere:k:lei} di più.",
+"2f|Se oggi {essere:c:lui} domenica, ‹noi› {restare:k:noi} a letto.",
+"2f|Se mia sorella {avere:c:lei} la patente, ‹lei› mi {portare:k:lei} al mare.",
+"2f|Se ‹tu› {mangiare:c:tu} meno dolci, ‹tu› {stare:k:tu} meglio.",
+"2f|Se ‹voi› {volere:c:voi} davvero imparare, ‹voi› {studiare:k:voi} di più.",
+"2f|Se ‹io› {potere:c:io} tornare indietro, ‹io› {fare:k:io} altre scelte.",
+"2|Se ‹voi› {dire:c:voi} la verità, ‹io› vi {credere:k:io}.",
+"2|Se ‹tu› {bere:c:tu} meno caffè, ‹tu› {dormire:k:tu} meglio.",
+"2|Se ‹io› {sapere:c:io} cucinare, ‹io› vi {fare:k:io} una cena italiana.",
+"2|Se i tuoi amici {venire:c:lorom} stasera, che cosa ‹tu› {cucinare:k:tu}?",
+"2|Se ‹noi› {vivere:c:noi} vicino al lago, ‹noi› {nuotare:k:noi} tutti i giorni.",
+"2|Se mio nonno {sentire:c:lui} meglio, {guardare:k:lui} la tv a volume più basso.",
+"2|Se ‹tu› mi {dare:c:tu} una mano, ‹noi› {finire:k:noi} prima.",
+"2|Se ‹io› {stare:c:io} meglio, ‹io› {uscire:k:io} con voi.",
+"2|Se il caffè {=costasse|costare} meno, ‹io› ne {bere:k:io} due al giorno.",
+"2|Se ‹voi› {uscire:c:voi} prima dal lavoro, ‹voi› non {trovare:k:voi} tutto questo traffico.",
+"2|Se Paolo mi {chiedere:c:lui} scusa, ‹io› lo {=perdonerei|perdonare}.",
+"2|Se nessuno ti {vedere:c:lui}, ‹tu› {mangiare:k:tu} tutta la torta!",
+"2|Se ‹noi› {sapere:c:noi} la risposta, ‹noi› te la {dire:k:noi}.",
+"2|Se {=nevicasse|nevicare}, i bambini {fare:k:lorom} un pupazzo di neve.",
+"2|Se ‹io› {trovare:c:io} un portafoglio per strada, ‹io› lo {portare:k:io} alla polizia.",
+"2|Se ‹tu› {perdere:c:tu} il telefono, ‹tu› {sapere:k:tu} il mio numero a memoria?",
+"2|Se le case {=costassero|costare} meno, i giovani {andare:k:lorom} a vivere da soli prima.",
+"2|Se ‹voi› {conoscere:c:voi} mia cugina, vi {=piacerebbe|piacere} subito.",
+"2|Se mia madre {leggere:c:lei} questo messaggio, non {essere:k:lei} contenta.",
+"2|Se ‹noi› {prendere:c:noi} l'aereo, ‹noi› {arrivare:k:noi} in due ore.",
+"2|Se gli studenti {fare:c:lorom} più esercizi, {capire:k:lorom} meglio la grammatica.",
+"2|Se ‹io› ti {dire:c:io} un segreto, ‹tu› lo {tenere:k:tu} per te?",
+"2|Se la palestra {aprire:c:lei} alle sei, ‹io› ci {andare:k:io} prima del lavoro.",
+"2|Se ‹voi› {rimanere:c:voi} un giorno in più, ‹voi› {potere:k:voi} visitare Siena.",
+"2|Se ‹tu› mi {ascoltare:c:tu}, ‹tu› non {fare:k:tu} sempre gli stessi errori.",
+"2|Se il professore {parlare:c:lui} più piano, ‹noi› {capire:k:noi} tutto.",
+"2|Se ‹io› {scrivere:c:io} un libro, il protagonista {essere:k:lui} un cuoco.",
+"2|Se non ci {essere:c:lui} Internet, come ‹noi› {vivere:k:noi}?",
+"2|Se i miei genitori {vendere:c:lorom} la casa, mi {=dispiacerebbe|dispiacere} molto.",
+"2|Se ‹tu› {venire:c:tu} in treno, ‹io› ti {aspettare:k:io} alla stazione.",
+"3|Se ‹io› {sapere:C:io} del tuo compleanno, ‹io› ti {comprare:K:io} un regalo.",
+"3|Se ‹tu› {venire:C:tu} alla festa, ‹tu› {conoscere:K:tu} mio fratello.",
+"3|Se ‹noi› {prendere:C:noi} l'autostrada, ‹noi› {arrivare:K:noi} prima.",
+"3|Se ‹voi› {studiare:C:voi} di più, ‹voi› {capire:K:voi} la domanda.",
+"3|Se Anna {uscire:C:lei} alle sette, non {perdere:K:lei} il treno.",
+"3|Se ieri {fare:C:lui} bel tempo, ‹noi› {andare:K:noi} in montagna.",
+"3|Se ‹io› non {mangiare:C:io} tanto, ‹io› non {stare:K:io} male.",
+"3|Se Colombo non {partire:C:lui}, la storia {essere:K:lei} diversa.",
+"3|Se ‹tu› mi {chiamare:C:tu}, ‹io› ti {aiutare:K:io}.",
+"3|Se i ragazzi {ascoltare:C:lorom} la guida, non {=si sarebbero persi|perdersi}.",
+"3|Se ‹noi› {avere:C:noi} più tempo, ‹noi› {restare:K:noi} ancora un giorno.",
+"3|Se Laura {leggere:C:lei} il messaggio, {rispondere:K:lei} subito.",
+"3|Se ‹voi› {dire:C:voi} qualcosa, ‹io› vi {aspettare:K:io}.",
+"3|Se il ristorante non {essere:C:lui} chiuso, ‹noi› {mangiare:K:noi} lì.",
+"3|Se ‹io› {mettere:C:io} il cappotto, ‹io› non {avere:K:io} freddo.",
+"3|Se mio padre {vendere:C:lui} la macchina, ‹noi› {prendere:K:noi} il treno.",
+"3|Se ieri sera ‹tu› {bere:C:tu} meno, ‹tu› non {dire:K:tu} quelle sciocchezze.",
+"3|Se le ragazze {arrivare:C:lorof} prima, {trovare:K:lorof} posto a sedere.",
+"3|Se ‹io› {vivere:C:io} nel Medioevo, ‹io› {fare:K:io} il cavaliere.",
+"3|Se nessuno {aprire:C:lui} la porta, il gatto non {uscire:K:lui}.",
+"3|Se ‹voi› {tornare:C:voi} prima, ‹voi› {vedere:K:voi} la fine del film.",
+"3|Se ‹noi› {chiedere:C:noi} indicazioni, ‹noi› {trovare:K:noi} subito l'albergo.",
+"3|Se Paolo {credere:C:lui} di più in sé stesso, {finire:K:lui} l'università.",
+"m|Se stanotte ‹io› {dormire:C:io} di più, adesso ‹io› non {avere:k:io} così sonno.",
+"m|Se ieri ‹tu› {prendere:C:tu} la medicina, ora ‹tu› {stare:k:tu} meglio.",
+"m|Se l'anno scorso ‹noi› {comprare:C:noi} quella casa, oggi ‹noi› {essere:k:noi} pieni di debiti.",
+"m|Se da giovane mia nonna non {imparare:C:lei} il francese, oggi non {potere:k:lei} parlare con i nipoti.",
+"m|Se di carattere ‹io› {essere:c:io} più coraggioso, ieri ‹io› gli {dire:K:io} tutto.",
+"m|Se ‹tu› {avere:c:tu} un po' di buon senso, ieri ‹tu› non {fare:K:tu} una cosa simile.",
+"m|Se Luca non {essere:c:lui} una persona così timida, ieri {parlare:K:lui} con lei.",
+"m|Se ‹voi› {ascoltare:C:voi} i miei consigli, adesso ‹voi› non {essere:k:voi} in questa situazione."
+];
+var CONGPASS=["#1",
+"tu/Marco=lui/Anna=lei|Credo che @ {mangiare:S} troppo ieri sera.",
+"voi/loro|Penso che @ {studiare:S} abbastanza.",
+"tu/lei|Sono contento che @ {trovare:S} lavoro.",
+"Luca=lui/i vicini=lorom|Mi sembra che @ {comprare:S} una macchina nuova.",
+"tu/voi|È strano che @ non {ricevere:S} il mio messaggio.",
+"voi/i bambini=lorom|Spero che @ {dormire:S} bene.",
+"Giulia=lei/gli studenti=lorom|Non credo che @ {capire:S} la domanda.",
+"voi/lo zio=lui|Mi dispiace che @ {vendere:S} la casa al mare.",
+"tu/Paolo=lui/loro|È possibile che @ {lavorare:S} anche domenica scorsa.",
+"voi/Sara=lei|Sono felice che @ {imparare:S} l'italiano.",
+"tu/lei/voi|Peccato che @ non {ascoltare:S} i miei consigli.",
+"la squadra=lei/i ragazzi=lorom|Pare che ieri @ {giocare:S} molto bene.",
+"tu/loro|È normale che @ {avere:S} paura quella notte.",
+"tu/voi/Marta=lei|Dubito che @ {cercare:S} bene.",
+"io/tu|Mio padre non crede che @ {pulire:S} la cucina.",
+"tu/i tuoi genitori=lorom|Penso che @ {finire:S} i soldi.",
+"Mario=lui/loro|Immagino che @ {pensare:S} a tutto.",
+"voi/lui|Mi fa piacere che @ {incontrare:S} mia sorella.",
+"tu/Elena=lei|È un peccato che @ non {guardare:S} la partita.",
+"voi/i turisti=lorom|È probabile che @ {camminare:S} tutto il giorno.",
+"Franco=lui/tu|Temo che @ {portare:S} il vino sbagliato.",
+"tu/voi/Anna=lei|Spero che @ {chiamare:S} il dottore.",
+"loro/tuo fratello=lui|Può darsi che @ {cantare:S} troppo forte.",
+"tu/Claudio=lui|Non penso che @ {cucinare:S} tutte queste cose in un'ora.",
+"la nonna=lei/voi|Credo che @ {aspettare:S} più di un'ora.",
+"#2",
+"tu/Marco=lui/voi|Credo che @ {fare:S} un errore.",
+"lei/loro|Penso che @ {dire:S} la verità.",
+"tu/voi|Spero che @ {vedere:S} il tramonto.",
+"Luca=lui/i miei amici=lorom|Sembra che @ {prendere:S} il treno delle otto.",
+"tu/Anna=lei|Mi dispiace che @ {perdere:S} il portafoglio.",
+"voi/lui|È strano che @ non {rispondere:S} alla mia email.",
+"tu/il professore=lui|Non credo che @ {leggere:S} tutto il libro.",
+"mia nonna=lei/i soldati=lorom|Sembra che @ {scrivere:S} centinaia di lettere.",
+"tu/voi/Sara=lei|Penso che @ {mettere:S} troppo sale nella pasta.",
+"loro/mio cugino=lui|Pare che @ {aprire:S} un nuovo ristorante.",
+"tu/voi|Ho l'impressione che @ {bere:S} troppo caffè oggi.",
+"io/lui|Il capo pensa che @ {chiedere:S} le ferie.",
+"Anna=lei/loro|Immagino che @ {decidere:S} di restare.",
+"Marco=lui/Giulia=lei/i ragazzi=lorom|Credo che @ {partire:S} stamattina.",
+"tu/lei/loro|Sono contento che @ {arrivare:S} in tempo.",
+"mio fratello=lui/le mie amiche=lorof|Penso che @ {andare:S} al mare.",
+"voi/Paola=lei|Mi dispiace che @ non {restare:S} a cena.",
+"tu/i signori Rossi=lorom|Spero che @ {tornare:S} a casa senza problemi.",
+"la gatta=lei/i ladri=lorom|Ho paura che @ {entrare:S} dalla finestra.",
+"Elena=lei/gli ospiti=lorom|Mi sembra che @ {uscire:S} dieci minuti fa.",
+"il concerto=lui/la festa=lei|Credo che @ {essere:S} un successo.",
+"voi/Carlo=lui|È impossibile che @ {tornare:S} a piedi con questa neve.",
+"tu/voi|Mi fa piacere che @ {conoscere:S} i miei genitori.",
+"Lucia=lei/loro|Non penso che @ {vivere:S} a Parigi.",
+"il treno=lui/le valigie=lorof|Può darsi che @ {arrivare:S} in ritardo.",
+"#3",
+"tu/Marco=lui/loro|Benché @ {studiare:S} molto, l'esame è andato male.",
+"Paolo=lui/Anna=lei|Nonostante @ {dormire:S} poco, è di ottimo umore.",
+"io|È il libro più bello che @ {leggere:S} in vita mia.",
+"io/noi|È il posto più bello che @ {vedere:S} finora.",
+"loro/tu|Sono contento che @ {venire:S} al mio matrimonio.",
+"Giulia=lei/i nonni=lorom|Credo che ieri @ {rimanere:S} a casa.",
+"tu/Luca=lui|Non credo che @ {potere:S} fare una cosa simile.",
+"loro/Marta=lei|Penso che ieri @ {dovere:S} lavorare fino a tardi.",
+"tu/voi|È strano che @ {volere:S} invitare anche lui.",
+"|Non c'è nessuno che {capire:S:lui} la sua spiegazione.",
+"|Non conosco nessuno che {finire:S:lui} quel videogioco.",
+"|Chiunque {dire:S:lui} questo, si sbaglia.",
+"|Credo che stamattina Anna {=si sia alzata|alzarsi} tardi.",
+"|Penso che i bambini {=si siano divertiti|divertirsi} al parco.",
+"|Mi dispiace che tu {=ti sia fatto male/ti sia fatta male|farsi male}.",
+"|Spero che voi {=vi siate riposati/vi siate riposate|riposarsi} durante le vacanze.",
+"|Pare che Marco e Lucia {=si siano sposati|sposarsi} in segreto.",
+"|Non credo che Luca {=si sia accorto|accorgersi} dell'errore.",
+"|Temo che le ragazze {=si siano perse|perdersi} nel bosco.",
+"|Può darsi che il telefono {=si sia rotto|rompersi} ieri.",
+"Luca=lui/Anna=lei|Credo che @ {uscire:S} presto e {prendere:S} un taxi.",
+"loro/i miei zii=lorom|Penso che @ {vendere:S} la casa e {andare:S} a vivere in Spagna.",
+"tu/voi|Sono contento che @ {venire:S} e {portare:S} un dolce.",
+"Marta=lei/loro|Sembra che @ {perdere:S} il treno e {arrivare:S} in ritardo.",
+"tu/Paolo=lui|Non penso che @ {leggere:S} il testo e {capire:S} tutto.",
+"voi/i ragazzi=lorom|Spero che @ {mangiare:S} bene e {bere:S} molta acqua.",
+"tu/voi/loro|A meno che @ non {decidere:S} diversamente, partiamo alle otto.",
+"voi/i bambini=lorom|Andiamo al parco, purché @ {finire:S} i compiti.",
+"la squadra=lei/i giocatori=lorom|È la migliore partita che @ {fare:S} quest'anno.",
+"tu/voi|Benché @ non {dire:S} niente, ho capito tutto.",
+"Elena=lei/gli invitati=lorom|Sebbene @ {arrivare:S} tardi, la cena era ancora calda.",
+"tu/loro|Qualunque cosa @ {fare:S}, ormai è tardi.",
+"io|È la persona più gentile che @ {conoscere:S} finora.",
+"tu/Luigi=lui|Mi dispiace che ieri @ non {potere:S+} venire alla festa.",
+"voi/loro|È assurdo che @ {dovere:S} pagare due volte."
+];
+var GER=["#1",
+"io/tu/Marco=lui|Adesso @ {mangiare:sp}.",
+"noi/voi/i bambini=lorom|@ {giocare:sp} in giardino.",
+"tu/voi|Che cosa @ {guardare:sp}?",
+"io/noi|Un momento, @ {parlare:sp} al telefono.",
+"Anna=lei/loro|@ {studiare:sp} per l'esame di domani.",
+"io/mia madre=lei|@ {cucinare:sp} la cena.",
+"tu/voi|Perché @ {partire:sp} senza salutare?",
+"i nonni=lorom/il gatto=lui|Silenzio, @ {dormire:sp}.",
+"io/noi|@ {cercare:sp} le chiavi di casa.",
+"tu/voi|Con chi @ {uscire:sp}?",
+"io/lei|@ {leggere:sp} un romanzo giallo.",
+"noi/loro|@ {aspettare:sp} l'autobus da venti minuti.",
+"tu/voi|@ {ascoltare:sp} quello che dico?",
+"io/Paolo=lui|@ {scrivere:sp} un messaggio a Giulia.",
+"il treno=lui/i tuoi amici=lorom|Corri, @ {arrivare:sp}!",
+"io|@ {finire:sp} i compiti, poi arrivo.",
+"tu/voi|Dove @ {andare:sp} così di corsa?",
+"noi/i vicini=lorom|@ {pulire:sp} la casa.",
+"|Il bambino ha fame: sta {=piangendo|piangere}.",
+"|Non posso rispondere, sto {=guidando|guidare}.",
+"|Guarda, sta {=nevicando|nevicare}!",
+"|Che cosa stai {cercare:g} nel cassetto?",
+"|I ragazzi stanno {nuotare:g} in piscina.",
+"|Stiamo {prendere:g} un caffè al bar.",
+"|State {capire:g} la lezione?",
+"|Mia sorella sta {imparare:g} a guidare.",
+"|Sto {aspettare:g} una telefonata importante.",
+"|Stanno {aprire:g} un nuovo supermercato in centro.",
+"|La temperatura sta {salire:g}.",
+"|Stai {perdere:g} tempo!",
+"|I prezzi stanno {=aumentando|aumentare}.",
+"|Stiamo {vendere:g} la vecchia macchina.",
+"|Il sole sta {=tramontando|tramontare}.",
+"|Sto {pensare:g} alle vacanze.",
+"#2",
+"io/Marta=lei/noi|Quando il telefono ha squillato, @ {dormire:si}.",
+"io/loro|@ {uscire:si} quando ha cominciato a piovere.",
+"tu/voi|Che cosa @ {fare:si} ieri alle otto?",
+"tu/voi|Che cosa @ {dire:sp}? Non sento niente.",
+"io/noi|@ {fare:sp} la spesa al mercato.",
+"tu/loro|Che cosa @ {bere:sp} di buono?",
+"io/il professore=lui|Zitti! @ {dire:sp} una cosa importante.",
+"noi/i ragazzi=lorom|@ {fare:si} colazione quando sei arrivato.",
+"io/Luca=lui|@ {bere:si} un caffè al bar quando è entrata Giulia.",
+"noi/voi|@ {tornare:si} a casa quando la macchina si è fermata.",
+"|{=Sbagliando|sbagliare} s'impara.",
+"|Ho imparato l'italiano {ascoltare:g} canzoni.",
+"|{leggere:g} molto, si impara a scrivere bene.",
+"|Marco è arrivato {=correndo|correre}.",
+"|Ho incontrato Anna {andare:g} al lavoro.",
+"|{studiare:g} ogni giorno, farai progressi.",
+"|I bambini sono usciti {cantare:g}.",
+"|Si è fatto male {giocare:g} a calcio.",
+"|{prendere:g} l'autostrada, si arriva prima.",
+"|{essere:g} stanco, Paolo è rimasto a casa.",
+"|{avere:g} poco tempo, abbiamo preso un taxi.",
+"|Passo le serate {guardare:g} la tv.",
+"|{fare:g} sport, ti sentirai meglio.",
+"|Mi ha salutato {=sorridendo|sorridere}.",
+"|{uscire:g} di casa, ho visto un arcobaleno.",
+"|Non risolvi niente {dire:g} bugie.",
+"|{bere:g} meno caffè, dormirai meglio.",
+"|{mettere:g} da parte un po' di soldi, compreremo una moto.",
+"|Ha perso dieci chili {mangiare:g} meno pane.",
+"|{camminare:g} per Roma, abbiamo scoperto una piazzetta bellissima.",
+"|{vivere:g} in Italia, ho capito molte cose.",
+"|{salire:g} le scale, sono caduto.",
+"|{sapere:g} la verità, non riesco a dormire.",
+"|{finire:g} presto, possiamo andare al cinema.",
+"|{potere:g} scegliere, preferisco il mare.",
+"|{vendere:g} la casa, hanno guadagnato molto.",
+"|{tenere:g} la finestra aperta, si sente il mare.",
+"|Piange {pensare:g} al passato.",
+"|{aspettare:g} il treno, ho letto metà del libro.",
+"|{conoscere:g} Luca, arriverà in ritardo.",
+"|{rimanere:g} calmi, troveremo una soluzione.",
+"#3",
+"|Ho visto Luca e, {=salutandolo|salutare + lo}, gli ho dato la notizia.",
+"|{=Alzandomi|alzarsi, io} presto, riesco a fare colazione con calma.",
+"|{=Guardandola|guardare + la} bene, ho riconosciuto Anna.",
+"|{=Parlandone|parlare + ne} con gli amici, ho capito il problema.",
+"|{=Dicendogli|dire + gli} la verità, lo hai ferito.",
+"|{=Telefonandole|telefonare + le} ogni sera, la fai felice.",
+"|{=Andandoci|andare + ci} in bici, risparmi la benzina.",
+"|{=Facendolo|fare + lo} insieme, finiremo prima.",
+"|{=Svegliandoti|svegliarsi, tu} alle sei, vedrai l'alba.",
+"|{=Allenandosi|allenarsi, lui} ogni giorno, Marco ha vinto la gara.",
+"|{=Vestendoci|vestirsi, noi} in fretta, abbiamo dimenticato le chiavi.",
+"|La torta è buonissima: {=mangiandola|mangiare + la} piano, si sente bene il limone.",
+"|{finire:G} i compiti, i bambini sono andati a giocare.",
+"|{mangiare:G} troppo, mi sono sentito male.",
+"|{perdere:G} il treno, siamo arrivati tardi.",
+"|{vedere:G} quel film due volte, lo conosco a memoria.",
+"|{studiare:G} molto, Anna ha superato l'esame.",
+"|{vivere:G} a Parigi per anni, Marco parla bene il francese.",
+"|{leggere:G} le istruzioni, ho montato il mobile in un'ora.",
+"|{bere:G} tre caffè, non riuscivo a dormire.",
+"|{dire:G} la verità, si sentiva meglio.",
+"|{fare:G} tardi, abbiamo preso un taxi.",
+"|{prendere:G} la medicina, sto molto meglio.",
+"|{arrivare:G:lei} in ritardo, Giulia non ha trovato posto.",
+"|{partire:G:lorom} presto, i ragazzi non hanno trovato traffico.",
+"|{tornare:G:lui} stanco dal lavoro, Luca è andato subito a letto.",
+"|{restare:G:lorof} senza soldi, le ragazze hanno chiamato casa.",
+"|{uscire:G:lei} senza ombrello, mia madre si è bagnata tutta.",
+"|{andare:G:lorom} a letto tardi, i bambini erano stanchi.",
+"|Pur {avere:g} la febbre, è andata a lavorare.",
+"|Pur {essere:g} ricco, vive in modo semplice.",
+"|Pur {sapere:g} la risposta, non ha detto niente.",
+"|Pur {studiare:G} tutto il giorno, non mi sentivo pronto.",
+"|Pur {conoscere:g} bene la città, ci siamo persi.",
+"|Pur {volere:g} aiutarti, non posso fare niente.",
+"|Pur non {capire:g} la lingua, si è divertito.",
+"Marco=lui/i bambini=lorom|Che silenzio! Probabilmente @ {dormire:sf}.",
+"Anna=lei/i ragazzi=lorom|Chissà che cosa @ {fare:sf} adesso.",
+"tu/Luca=lui/voi|Credo che @ {dire:sc} la verità.",
+"loro/il treno=lui|Penso che @ {arrivare:sc}.",
+"Giulia=lei/i vicini=lorom|Mi sembra che @ {uscire:sc}.",
+"|Sto {cucinare:g} e {ascoltare:g} la radio.",
+"|Stavano {parlare:g} e {bere:g} un bicchiere di vino.",
+"|{leggere:g} e {scrivere:g} ogni giorno, migliorerai.",
+"|{decidere:G} di risparmiare, non andiamo più al ristorante.",
+"|{dormire:G} poco, avevo mal di testa.",
+"|{essere:G:lei} malata, Carla non sa che cosa abbiamo fatto."
+];
+
+/* ===== Construction, niveaux et aide de : periodo ipotetico, congiuntivo passato, gerundio =====
+   Identifiant : y|sujet|ligne|variante (variante = numéro du sujet, ou 0/1/2 pour le periodo ipotetico : 1er verbe, 2e verbe, les deux) */
+var TEMI_P={io:[0,"m"],tu:[1,"m"],lui:[2,"m"],lei:[2,"f"],noi:[3,"m"],voi:[4,"m"],loro:[5,"m"],lorom:[5,"m"],lorof:[5,"f"]};
+var TEMI_AUX={
+  S:{avere:["abbia","abbia","abbia","abbiamo","abbiate","abbiano"],essere:["sia","sia","sia","siamo","siate","siano"]},
+  C:{avere:["avessi","avessi","avesse","avessimo","aveste","avessero"],essere:["fossi","fossi","fosse","fossimo","foste","fossero"]},
+  G:{avere:["avendo","avendo","avendo","avendo","avendo","avendo"],essere:["essendo","essendo","essendo","essendo","essendo","essendo"]}
+};
+var TEMI_STARE={sp:["sto","stai","sta","stiamo","state","stanno"],si:["stavo","stavi","stava","stavamo","stavate","stavano"],sf:["starò","starai","starà","staremo","starete","staranno"],sc:["stia","stia","stia","stiamo","stiate","stiano"]};
+var TEMI_GERUND={fare:"facendo",dire:"dicendo",bere:"bevendo"};
+var TEMI=(function(){
+  var o={ipot:[],congpass:[],ger:[]};
+  IPOT.forEach(function(l){ var k=l.indexOf("|"); o.ipot.push({type:l.slice(0,k),t:l.slice(k+1)}); });
+  [["congpass",CONGPASS],["ger",GER]].forEach(function(x){ var lv=0; x[1].forEach(function(l){
+    if(l.charAt(0)==="#"){ lv=+l.charAt(1); return; }
+    var k=l.indexOf("|"); o[x[0]].push({lv:lv,who:k?l.slice(0,k).split("/"):null,t:l.slice(k+1)}); }); });
+  return o;
+})();
+function isTemi(gp){ return gp==="ipot"||gp==="congpass"||gp==="ger"; }
+function gerund(inf){ return TEMI_GERUND[inf]||inf.slice(0,-3)+(conjOf(inf)==="are"?"ando":"endo"); }
+/* sono partito → sia partito, fossi partito, essendo partito */
+function temiComp(v,who,i,g,aux){
+  var pf=ppForms(v,who,i,g), sw=function(t){ var m=PP_AUX.exec(t); return aux[/^(ho|hai|ha|abbiamo|avete|hanno)$/.test(m[1])?"avere":"essere"][i]+t.slice(m[0].length-1); };
+  return { shown:sw(pf.shown), accepts:pf.accepts.map(sw).filter(function(x,k,a){ return a.indexOf(x)===k; }), part:pf.accepts.map(function(t){ return t.split(" ").pop(); }) };
+}
+function temiBlank(spec,dflt){
+  if(spec.charAt(0)==="="){ var q=spec.slice(1).split("|"), acc=q[0].split("/").map(function(x){ return x.charAt(0).toLowerCase()+x.slice(1); }); return { inf:q[1].split(/[,+]/)[0].trim(), hint:q[1], answer:acc[0], accepts:acc, cross:null, crossGp:null, lit:true, kind:"" }; }
+  var p=spec.split(":"), v=VERB_BY_INF[p[0]], f=p[1], who=p[2]||dflt||"lui", i=TEMI_P[who][0], g=TEMI_P[who][1], fam=who==="loro"?"loro":(PRONOUN.test(who)?who:"nome");
+  var bl={ inf:v.inf, person:i, cross:null, crossGp:null, kind:f }, cf, pr=v.pres[i].split("/"), fu=v.fut[i].split("/");
+  if(f==="p") bl.accepts=pr;
+  else if(f==="pf") bl.accepts=pr.concat(fu);
+  else if(f==="fp") bl.accepts=fu.concat(pr);
+  else if(f==="m"){ bl.accepts=imperForms(v,i); bl.hint=v.inf+", "+IMP_PERS[i]; }
+  else if(f==="c") bl.accepts=v.congimp[i].split("/");
+  else if(f==="k") bl.accepts=moodBlank("cond",v.inf,"",i,g).accepts;
+  else if(f==="K"){ cf=condPast(v,fam,i,g,false); bl.accepts=[cf.shown].concat(cf.accepts); bl.mask=ppForms(v,fam,i,g).accepts.map(function(t){ return t.split(" ").pop(); }); }
+  else if(f==="g") bl.accepts=[gerund(v.inf)];
+  else if(TEMI_STARE[f]){ bl.accepts=[TEMI_STARE[f][i]+" "+gerund(v.inf)]; bl.hint="stare + "+v.inf; bl.mask=[gerund(v.inf)]; }
+  else {
+    cf=temiComp(v,fam,i,g,TEMI_AUX[f.charAt(0)]); bl.accepts=[cf.shown].concat(cf.accepts); bl.mask=cf.part;
+    if(f==="S+") cf.part.forEach(function(x){ x=x.slice(0,-1); (fam==="nome"||fam==="lui"||fam==="lei"?[g==="f"?(i>2?"e":"a"):(i>2?"i":"o")]:(i>2?["i","e"]:["o","a"])).forEach(function(e){ bl.accepts.push(TEMI_AUX.S.essere[i]+" "+x+e); }); });   // sia potuto venire
+  }
+  bl.accepts=bl.accepts.filter(function(x,k,a){ return a.indexOf(x)===k; }); bl.answer=bl.accepts[0];
+  return bl;
+}
+function buildTemi(gp,idx,n){
+  var c=TEMI[gp]&&TEMI[gp][idx]; if(!c) return null;
+  var who="", code="", blanks=[], t=c.t, it;
+  if(c.who){ if(!c.who[n]) return null; var w=c.who[n].split("="); who=w[0]; code=w[1]||w[0]; }
+  else if(gp==="ipot"?!(n>=0&&n<3):n) return null;
+  var k=-1;
+  t=t.replace(/\{([^}]+)\}/g,function(_,spec){
+    var bl=temiBlank(spec,code); k++;
+    if(gp==="ipot"&&n<2&&k!==n) return "\u0004"+bl.answer;      // verbe déjà écrit : une seule des deux moitiés est à trouver
+    blanks.push(bl); return "{"+(blanks.length-1)+"}";
+  });
+  t=t.replace(/‹([^›]+)› ([^{\u0004‹]*)([{\u0004])/g,function(_,s,mid,x){ return (x==="{"?"\u0002"+s+"\u0003 ":"")+mid+x; }).replace(/\u0004/g,"");
+  it={ id:"y|"+gp+"|"+idx+"|"+n, gp:gp, tpl:t, who:who, drop:canDrop(who,gp==="congpass"||/:sc[}:]/.test(c.t)?"cong":"pres",code?TEMI_P[code][0]:0), blanks:blanks, tipo:c.type||"",
+    start:c.t.replace(/@|\{[^}]*\}|‹[^›]*›/g," ").trim().split(/[\s,.!]+/).slice(0,2).join(" ").toLowerCase() };
+  if(gp==="ipot") it.start="se "+idx%9;      // toutes les phrases commencent par « se »
+  it.lv=c.lv||({"1":[1,1,2],"2f":[1,1,2],"2":[2,2,3],"3":[3,3,3],"m":[3,3,3]}[c.type][n]);
+  blanks.forEach(function(bl,j){
+    var before=t.slice(0,t.indexOf("{"+j+"}")); if(it.drop) before=before.replace(/@\s*$/,"");
+    if(/(^|[.!?]\s+)$/.test(before)) bl.answer=capFirst(bl.answer);
+  });
+  it.note=temiNote(it);
+  return it;
+}
+var TEMI_POOL={};
+function temiPool(gp,lv){
+  if(!TEMI_POOL[gp]){
+    TEMI_POOL[gp]=[[],[],[],[]];
+    TEMI[gp].forEach(function(c,k){ var by={}; for(var n=0;n<(gp==="ipot"?3:(c.who?c.who.length:1));n++){ var it=buildTemi(gp,k,n); [0,it.lv].forEach(function(l){ (by[l]=by[l]||[]).push(n); }); }
+      Object.keys(by).forEach(function(l){ TEMI_POOL[gp][l].push([k,by[l]]); }); });
+  }
+  return TEMI_POOL[gp][lv];
+}
+function drawTemi(gp){ var l=temiPool(gp,level), x=l[rand(l)]; return buildTemi(gp,x[0],x[1][rand(x[1])]); }
+
+/* ---------- Titre au-dessus de la phrase, explication, aide ---------- */
+var IPOT_TIPO={"1":"1° tipo: realtà","2f":"2° tipo: possibilità","2":"2° tipo: possibilità","3":"3° tipo: irrealtà","m":"Tipo misto"};
+function temiTitle(it){
+  if(it.gp==="ipot") return IPOT_TIPO[it.tipo];
+  if(it.gp==="congpass") return "Congiuntivo passato";
+  var k=it.blanks[0].kind; return k==="G"?"Gerundio passato":(TEMI_STARE[k]?"Stare "+{sp:"al presente",si:"all'imperfetto",sf:"al futuro",sc:"al congiuntivo"}[k]+" + gerundio":"Gerundio");
+}
+var TEMI_NOTE={
+  "1":"Ipotesi reale o molto probabile: se + presente (o futuro), poi presente, futuro o imperativo.",
+  "2":"Ipotesi possibile o immaginaria: se + congiuntivo imperfetto, poi condizionale presente. Mai il condizionale subito dopo se!",
+  "3":"Ipotesi non realizzata nel passato: se + congiuntivo trapassato, poi condizionale passato.",
+  "m":"Tipo misto: l'ipotesi e la conseguenza non sono nello stesso tempo (se avessi studiato ieri, oggi saprei rispondere).",
+  congpass:"Congiuntivo passato: abbia o sia + participio. L'azione viene prima di quella della frase principale (credo che ieri sia piovuto).",
+  sp:"Stare + gerundio: azione in corso in questo momento.", si:"Stavo + gerundio: azione in corso nel passato, quando succede un'altra cosa.",
+  sf:"Starà + gerundio: un'ipotesi su quello che succede adesso.", sc:"Dopo credo che, penso che, mi sembra che: stia + gerundio.",
+  g:"Gerundio: dice come, quando o perché si fa qualcosa. Il soggetto è di solito lo stesso della frase principale.",
+  G:"Gerundio passato: avendo o essendo + participio, per un'azione che viene prima dell'altra.",
+  pur:"Pur + gerundio = anche se (pur lavorando molto, non è mai stanco).", pron:"I pronomi si attaccano alla fine del gerundio (leggendolo, lavandosi)."
+};
+function temiNote(it){
+  var b=it.blanks[0];
+  if(it.gp==="ipot") return TEMI_NOTE[it.tipo.charAt(0)];
+  if(it.gp==="congpass") return TEMI_NOTE.congpass;
+  if(/\bPur /.test(it.tpl)) return TEMI_NOTE.pur;
+  if(b.lit&&/[+,]/.test(b.hint)) return TEMI_NOTE.pron;
+  if(/\bsta(nno|i|te)? \{|\b(sto|stiamo) \{/i.test(it.tpl)) return TEMI_NOTE.sp;
+  if(/\bstavano \{/i.test(it.tpl)) return TEMI_NOTE.si;
+  return TEMI_NOTE[b.kind||"g"];
+}
+function temiEndTable(item,gp,kind){
+  var cv=verbCols(item,gp,function(bl){ return bl.kind===kind; }), use=cv.use, h="<table class='rap-table'>"+colHead(use)+"<tbody>";
+  PERS.forEach(function(p,k){ h+="<tr"+(k===5?" class='last'":"")+"><th scope='row'>"+p+"</th>"+["are","ere","ire"].map(function(c){ return "<td"+(use[c].length?" class='on'":"")+">-"+ENDS[gp][c][k]+"</td>"; }).join("")+"</tr>"; });
+  return h+"</tbody></table>"+irrNote(cv.irr,gp);
+}
+function temiAuxTable(aux,cap){
+  return "<table class='rap-table aux'><thead><tr><td></td><th scope='col'>avere</th><th scope='col'>essere</th></tr></thead><tbody>"
+    +PERS.map(function(p,k){ return "<tr><th scope='row'>"+p+"</th><td>"+aux.avere[k]+"</td><td>"+aux.essere[k]+"</td></tr>"; }).join("")+"</tbody></table>"+(cap?"<p>"+cap+"</p>":"");
+}
+var TEMI_PART="<p><b>Participi irregolari:</b> essere (stato), fare (fatto), dire (detto), vedere (visto), prendere (preso), mettere (messo), leggere (letto), scrivere (scritto), perdere (perso), bere (bevuto), venire (venuto), rimanere (rimasto)…</p>";
+var TEMI_ESS="<p><b>Essere</b> con i verbi di movimento o di stato (andare, partire, tornare, restare…) e con i verbi riflessivi. Il participio concorda col soggetto.</p>";
+function rappelTemi(item){
+  var gp=item.gp, h="", has=function(f){ return item.blanks.some(function(b){ return b.kind===f; }); };
+  if(gp==="ipot"){
+    var T=item.tipo.charAt(0), rows=[["1","1° realtà","presente o futuro","presente, futuro o imperativo"],["2","2° possibilità","congiuntivo imperfetto","condizionale presente"],["3","3° irrealtà","congiuntivo trapassato","condizionale passato"]];
+    h="<table class='rap-table tipi'><thead><tr><td></td><th scope='col'>se +</th><th scope='col'>conseguenza</th></tr></thead><tbody>"
+      +rows.map(function(r){ return "<tr"+(r[0]===T?" class='on'":"")+"><th scope='row'>"+r[1]+"</th><td>"+r[2]+"</td><td>"+r[3]+"</td></tr>"; }).join("")+"</tbody></table>";
+    if(T==="m") h+="<p class='rap-key'><b>Tipo misto, ipotesi nel passato e conseguenza oggi:</b> congiuntivo trapassato + condizionale presente (se avessi risparmiato, adesso viaggerei).</p><p class='rap-key'><b>Tipo misto, ipotesi sempre valida e conseguenza nel passato:</b> congiuntivo imperfetto + condizionale passato (se fossi più prudente, non sarei caduto).</p>";
+    h+="<p class='rap-key'><b>Attenzione:</b> mai il condizionale subito dopo se. In francese si dice «si j'avais», in italiano «se avessi».</p>";
+    if(has("c")||T==="2"&&item.blanks.some(function(b){ return b.lit&&/ss(e|ero)$/.test(b.answer); })) h+="<p><b>Congiuntivo imperfetto</b></p>"+temiEndTable(item,"congimp","c");
+    if(has("k")||T==="2"&&item.blanks.some(function(b){ return b.lit&&/(ei|ebbe)$/.test(b.answer); })) h+="<p><b>Condizionale presente</b></p>"+temiEndTable(item,"cond","k");
+    if(has("C")) h+="<p><b>Congiuntivo trapassato</b> = congiuntivo imperfetto di avere o essere + participio</p>"+temiAuxTable(TEMI_AUX.C);
+    if(has("K")||T==="3"&&item.blanks.some(function(b){ return b.lit; })) h+="<p><b>Condizionale passato</b> = condizionale di avere o essere + participio</p>"+temiAuxTable(COND_AUX);
+    if(T==="3"||has("C")||has("K")) h+=TEMI_ESS+TEMI_PART;
+    if(has("m")) h+="<p><b>Imperativo:</b> con tu, i verbi in -are finiscono in -a (parla), gli altri in -i (scrivi, senti). Con voi, è uguale al presente.</p>";
+    return h;
+  }
+  if(gp==="congpass"){
+    h="<p class='rap-key'><b>Congiuntivo passato</b> = abbia o sia + participio (-ato, -uto, -ito), per un'azione che viene prima: credo che ieri sia piovuto.</p>"+temiAuxTable(TEMI_AUX.S);
+    return h+TEMI_ESS+"<p><b>Quando?</b> Dopo un'opinione, un sentimento o un dubbio (credo che, spero che, sono contento che, è strano che…), dopo benché, sebbene, nonostante, purché, a meno che, e dopo un superlativo (il più bello che…).</p>"+TEMI_PART;
+  }
+  var use={are:[],ere:[],ire:[]}, irr=[];
+  item.blanks.forEach(function(b){ if(b.lit&&!/^\S+(are|ere|ire)$/.test(b.inf)||b.kind==="G") return; var a=gerund(b.inf); if(TEMI_GERUND[b.inf]){ if(irr.indexOf(b.inf)<0) irr.push(b.inf); } else use[conjOf(b.inf)].push(b.inf); });
+  h="<table class='rap-table'>"+colHead(use)+"<tbody><tr class='last'><th scope='row'>gerundio</th>"+["are","ere","ire"].map(function(c,k){ return "<td"+(use[c].length?" class='on'":"")+">"+["-ando","-endo","-endo"][k]+"</td>"; }).join("")+"</tr></tbody></table>";
+  if(irr.length) h+="<p class='rap-warn'><b>"+irr.join(", ")+"</b>: gerundio irregolare, dalla stessa radice dell'imperfetto.</p>";
+  h+="<p><b>Irregolari:</b> fare (facendo), dire (dicendo), bere (bevendo)</p>";
+  if(item.blanks.some(function(b){ return TEMI_STARE[b.kind]; })||/\bst(o|a|ai|iamo|ate|anno|avano) \{/i.test(item.tpl)){
+    h+="<table class='rap-table stare'><thead><tr><th scope='col' colspan='4'>stare</th></tr></thead><tbody>"+[["presente","sp"],["imperfetto","si"],["futuro","sf"],["congiuntivo","sc"]].map(function(r,k){ var f=TEMI_STARE[r[1]], on=has(r[1]); return "<tr"+(on?" class='on'":"")+"><th scope='row'>"+r[0]+"</th><td colspan='3'>"+f.join(", ")+"</td></tr>"; }).join("")+"</tbody></table>";
+    h+="<p><b>Stare + gerundio</b> = être en train de: sto lavando i piatti, stavo lavando i piatti.</p>";
+  }
+  if(has("G")) h+="<p class='rap-key'><b>Gerundio passato</b> = avendo o essendo + participio (avendo cenato, essendo caduta).</p>"+TEMI_ESS+TEMI_PART;
+  return h+"<p><b>Pronomi:</b> si attaccano alla fine (leggendolo, lavandosi, scrivendomi).</p><p><b>Pur + gerundio</b> = anche se. <b>Attenzione:</b> dopo una preposizione si usa l'infinito (prima di cenare, senza parlare).</p>";
+}
+
 var IT_ORDER=["pres","prossimo","imperf","remoto","fut","cong","congimp"];
-var MENU_TENSES=["pres","prossimo","imperf","remoto","fut","cond","cong","congimp","imper"];   // groupe « Temps » du menu
-var TOPICS=MENU_TENSES.concat(["pron"]);
-var IT_LABEL={cond:"Condizionale",imper:"Imperativo",pron:"Pronomi combinati",pres:"Presente",prossimo:"Passato prossimo",imperf:"Imperfetto",remoto:"Passato remoto",fut:"Futuro",cong:"Congiuntivo",congimp:"Cong. imperfetto"};
+var MENU_TENSES=["pres","prossimo","imperf","remoto","fut","cond","cong","congpass","congimp","imper","ger"];   // groupe « Temps » du menu
+var TOPICS=MENU_TENSES.concat(["ipot","pron"]);
+var IT_LABEL={cond:"Condizionale",imper:"Imperativo",pron:"Pronomi combinati",pres:"Presente",prossimo:"Passato prossimo",imperf:"Imperfetto",remoto:"Passato remoto",fut:"Futuro",cong:"Cong. presente",congimp:"Cong. imperfetto",congpass:"Cong. passato",ger:"Gerundio",ipot:"Periodo ipotetico"};
 var IT_NOTE={cond:"Condizionale: desiderio, richiesta gentile, consiglio (vorrei, potresti, dovresti…) o conseguenza di un'ipotesi (se potessi, verrei). Al passato: avrei / sarei + participio (avrei voluto…).",imper:"Imperativo: ordini, consigli, istruzioni. Con tu, la forma negativa è non + infinito (non parlare).",pron:"Pronomi combinati: indiretto + diretto (me lo, te la, glielo, ce ne…).",pres:"Presente: azione abituale o in corso.",prossimo:"Passato prossimo: ausiliare (avere/essere) + participio. Con essere, accordo col soggetto.",imperf:"Imperfetto: descrizione o abitudine nel passato.",remoto:"Passato remoto: azione passata e conclusa (racconto).",fut:"Futuro semplice: azione futura.",cong:"Congiuntivo presente: dopo un'opinione, un desiderio o un dubbio (credo che, voglio che, bisogna che…) e dopo benché, purché, prima che…",congimp:"Congiuntivo imperfetto: dopo un verbo al passato (volevo che, bisognava che…) o dopo se per un'ipotesi (se avessi tempo…)."};
 var VERB_BY_INF={}; IT_VERBS.forEach(function(v){ VERB_BY_INF[v.inf]=v; });
 function rand(a){ return Math.floor(Math.random()*a.length); }
@@ -4732,6 +5222,7 @@ function buildMood(gp,idx){
 }
 function buildItem(kind,gp,idx,code){
   if(kind==="p") return gp==="pron"?buildPron(idx):null;
+  if(kind==="y") return isTemi(gp)?buildTemi(gp,idx,+code||0):null;
   if(kind==="x") return (gp==="cond"||gp==="imper")?buildMood(gp,idx):null;
   if(IT_ORDER.indexOf(gp)<0) return null;
   var c;
@@ -4762,6 +5253,7 @@ IT_ORDER.forEach(function(gp){
 /* 60 % de phrases libres, 12 % à plusieurs trous, le reste construit à partir des repères,
    le plus souvent placés ailleurs qu'au début (sinon toutes les phrases commencent de la même façon). */
 function genItem(gp){
+  if(isTemi(gp)) return drawTemi(gp);
   if(gp==="pron") return buildPron(rand(PRON));
   if(gp==="cond") return buildMood(gp,rand(COND));
   if(gp==="imper") return buildMood(gp,rand(IMPER));
@@ -4775,7 +5267,7 @@ function genItem(gp){
 }
 /* Accepte aussi les identifiants des versions précédentes : on garde la phrase et le temps. */
 function rebuildById(id){
-  var p=String(id).split("|"); if("smfpx".indexOf(p[0])<0||p[0].length!==1) return null;
+  var p=String(id).split("|"); if("smfpxy".indexOf(p[0])<0||p[0].length!==1) return null;
   var it=buildItem(p[0],p[1],+p[2],p[3]||"");
   if(it) it.id=id;
   return it;
@@ -4822,6 +5314,7 @@ function blankLevel(bl,gp){
   return 1;
 }
 function itemLevel(it){
+  if(it.lv) return it.lv;
   if(it.gp==="pron") return {base:1,rif:2,ne:2,ci:2,pp:3,att:3}[it.rule];
   if(it.blanks.length>1) return 3;
   var l=blankLevel(it.blanks[0],it.gp), t=" "+it.tpl.toLowerCase();
@@ -4845,7 +5338,7 @@ function levelPool(gp,lv){
   return LV_POOL[gp][lv];
 }
 function drawItem(gp){
-  if(!level) return genItem(gp);
+  if(!level||isTemi(gp)) return genItem(gp);
   if(gp==="pron"||gp==="cond"||gp==="imper"){ var l=levelPool(gp,level), k=l[rand(l)]; return gp==="pron"?buildPron(k):buildMood(gp,k); }
   var q, n=0; do{ q=genItem(gp); n++; }while(itemLevel(q)!==level&&n<500);
   return q;
@@ -4984,7 +5477,7 @@ function rappelCond(item){
 /* Aide ouverte avant la réponse : même contenu, sans case surlignée, et la réponse est masquée dans les exemples. */
 function helpBody(item){
   if(item.gp==="pron") return rappelPron(item,true);
-  var forms=[]; item.blanks.forEach(function(bl){ forms=forms.concat(bl.accepts); });
+  var forms=[]; item.blanks.forEach(function(bl){ forms=forms.concat(bl.accepts,bl.mask||[]); });
   forms.sort(function(a,b){ return b.length-a.length; });
   var L="A-Za-zàèéìòùÀÈÉÌÒÙ", re=new RegExp("(^|[^"+L+"'])(?:"+forms.map(function(f){ return f.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }).join("|")+")(?!["+L+"])","gi");
   return rappelBody(item).replace(/ hit(?=['"])/g,"").replace(/<p[\s\S]*?<\/p>/g,function(p){
@@ -4994,6 +5487,7 @@ function rappelBody(item){
   if(item.gp==="pron") return rappelPron(item);
   if(item.gp==="imper") return rappelImper(item);
   if(item.gp==="cond") return rappelCond(item);
+  if(isTemi(item.gp)) return rappelTemi(item);
   var gp=item.gp, cols=["are","ere","ire"], use={are:[],ere:[],ire:[]}, irr=[], isc=[];
   item.blanks.forEach(function(bl){
     if(isRegular(bl,gp)){ var l=use[conjOf(bl.inf)]; if(l.indexOf(bl.inf)<0) l.push(bl.inf); if(ISC[bl.inf]&&(gp==="pres"||gp==="cong")) isc.push(bl.inf); }
@@ -5051,19 +5545,20 @@ function judgeDetail(raw, bl){
 /* Temps demandé, affiché au-dessus de la phrase : sans lui, plusieurs temps conviennent souvent (di solito dormo / dormivo). */
 var TENSE_NAME={cong:"Congiuntivo presente",congimp:"Congiuntivo imperfetto"};
 function tenseName(it){
+  if(isTemi(it.gp)) return temiTitle(it);
   if(it.gp==="cond") return it.blanks[0].kind==="pass"?"Condizionale passato":"Condizionale presente";
   return TENSE_NAME[it.gp]||IT_LABEL[it.gp];
 }
 
 /* ---------- Matière étudiée et langue de l'écran ----------
    PK : exercices de la langue apprise (PACKS.it ou PACKS.fr) · U : textes de l'écran, dans la langue de l'utilisateur. */
-var PACKS={ it:{ lang:"it", topics:TOPICS, tenses:MENU_TENSES, gram:["pron"], label:IT_LABEL, glue:/()\{(\d+)\}/g,
+var PACKS={ it:{ lang:"it", topics:TOPICS, tenses:MENU_TENSES, gram:["ipot","pron"], label:IT_LABEL, glue:/()\{(\d+)\}/g,
   draw:drawItem, rebuild:rebuildById, lvl:itemLevel, rule:rappelBody, help:helpBody, clean:clean, judge:judgeDetail, tense:tenseName } };
 if(typeof FR_PACK!=="undefined") PACKS.fr=FR_PACK;
 var TEXTS={
   fr:{ title:"Exercices", home:"Accueil", all:"Tous", all_low:"tous", topics_all:"Sujets : tous", tenses:"Temps", grammar:"Grammaire", ok:"Valider",
     n_topics:function(n){ return n+" sujets choisis"; }, missed:function(n){ return "Ratés ("+n+") : "; }, redo:function(n){ return "Réviser les ratés ("+n+")"; },
-    levels:LEVELS, mast:"Maîtrise : ", mast_title:function(p,n){ return "Maîtrise : "+p+" % sur tes "+n+" dernières réponses"; },
+    levels:LEVELS, mast_col:"% réussite", mast_title:function(p,n){ return "Maîtrise : "+p+" % sur tes "+n+" dernières réponses"; },
     mast_none:function(lv){ return "Pas encore de réponse dans ce sujet"+(lv?" à ce niveau":""); },
     score:"Score : ", streak:"série : ", dontknow:"Je ne sais pas", check:"Vérifier", next:"Suivant", back_ex:"Revenir aux exercices", help:"Aide", listen:"Écouter la phrase", answer:"réponse",
     do_pron:"Remplace les mots soulignés par des pronoms.", do_pron_verb:"Remplace les mots soulignés par des pronoms et conjugue le verbe.", do_prep:"Complète avec la bonne préposition.",
@@ -5072,7 +5567,7 @@ var TEXTS={
     empty:"Plus aucune phrase ratée.<br>Celles que tu manques arriveront ici.", empty_sel:function(n){ return "Plus aucune phrase ratée dans les sujets choisis.<br>Il t'en reste "+n+" dans les autres."; } },
   it:{ title:"Esercizi", home:"Home", all:"Tutti", all_low:"tutti", topics_all:"Argomenti: tutti", tenses:"Tempi verbali", grammar:"Grammatica", ok:"Conferma",
     n_topics:function(n){ return n+" argomenti scelti"; }, missed:function(n){ return "Errori ("+n+"): "; }, redo:function(n){ return "Ripassa gli errori ("+n+")"; },
-    levels:["Tutti i livelli","Facile","Intermedio","Difficile"], mast:"Padronanza: ", mast_title:function(p,n){ return "Padronanza: "+p+"% "+(n===1?"sulla tua ultima risposta":"sulle tue ultime "+n+" risposte"); },
+    levels:["Tutti i livelli","Facile","Intermedio","Difficile"], mast_col:"% corrette", mast_title:function(p,n){ return "Padronanza: "+p+"% "+(n===1?"sulla tua ultima risposta":"sulle tue ultime "+n+" risposte"); },
     mast_none:function(lv){ return "Ancora nessuna risposta su questo argomento"+(lv?" a questo livello":""); },
     score:"Punteggio: ", streak:"serie: ", dontknow:"Non lo so", check:"Verifica", next:"Avanti", back_ex:"Torna agli esercizi", help:"Aiuto", listen:"Ascolta la frase", answer:"risposta",
     do_pron:"Sostituisci le parole sottolineate con dei pronomi.", do_pron_verb:"Sostituisci le parole sottolineate con dei pronomi e coniuga il verbo.", do_prep:"Completa con la preposizione giusta, con l'articolo se serve (au, du, des…).",
@@ -5092,7 +5587,7 @@ function selArray(){ return PK.topics.filter(function(k){ return !!selSet[k]; })
 function activeTenses(){ var a=(selMode==="all")?PK.topics:selArray(); return a.length?a:PK.topics; }
 function missedIn(gps){ return Array.from(missed).filter(function(id){ return gps.indexOf(id.split("|")[1])>=0; }); }
 var recentStart=[],recentTopic=[];
-function topicOf(q){ return q.id.split("|").filter(function(_,k){ return k===0||k===2||(k===1&&"fvdq".indexOf(q.id.charAt(0))>=0); }).join("|"); }
+function topicOf(q){ return q.id.split("|").filter(function(_,k){ return k===0||k===2||(k===1&&"fvdqy".indexOf(q.id.charAt(0))>=0); }).join("|"); }
 /* tries : après beaucoup d'essais (petites sélections), on n'exige plus que l'essentiel */
 function tooClose(q,tries){
   if(q.id===lastId) return true;
@@ -5140,7 +5635,7 @@ function putSubject(tpl,show){
 function sentenceHtml(blankHtml){
   // ask : phrase affichée avant la réponse, quand elle doit cacher quelque chose (« Je / J' » ne dit pas quel est l'auxiliaire)
   var h=putSubject(escx(!answered&&cur.ask||cur.tpl),function(w){ return "<span class='nw"+(cur.drop?" subj'>("+w+")":"'>"+escx(w))+"</span>"; })
-    .replace(/\[([^\]]*)\]/g,"<u>$1</u>")
+    .replace(/\[([^\]]*)\]/g,"<u>$1</u>").replace(/\u0002([^\u0003]*)\u0003/g,"<span class='nw subj'>($1)</span>")
     .replace(PK.glue,function(_,pre,k){
       var bl=cur.blanks[+k], hint=bl.hint!=null?bl.hint:bl.inf, inf=hint?" <span class='inf'>("+escx(hint)+")</span>":"";
       return answered?pre+blankHtml(+k)+inf:"<span class='nw'>"+pre+blankHtml(+k)+inf+"</span>"; });
@@ -5153,7 +5648,7 @@ function render(keep){
     return "<input class='blank-input' data-k='"+k+"' type='text' aria-label='"+escx(cur.blanks[k].inf||U.answer)+"' enterkeyhint='go' autocomplete='off' autocapitalize='none' autocorrect='off' spellcheck='false' />"; });
   setFeedback(""); setCard("");
   $("mainbtn").textContent=U.check; $("dontknow").style.display="";
-  $("ex-cons").innerHTML=PK.gram.indexOf(cur.gp)<0?"<span class='ex-tense'>"+PK.tense(cur)+"</span>":(cur.gp==="fprep"?U.do_prep:(cur.blanks[0].inf?U.do_pron_verb:U.do_pron));
+  $("ex-cons").innerHTML=PK.gram.indexOf(cur.gp)<0||cur.gp==="ipot"?"<span class='ex-tense'>"+PK.tense(cur)+"</span>":(cur.gp==="fprep"?U.do_prep:(cur.blanks[0].inf?U.do_pron_verb:U.do_pron));
   hideRappel(); showRappel();
   var inps=document.querySelectorAll("#sentence .blank-input");
   Array.prototype.forEach.call(inps,function(inp){ inp.addEventListener("keydown",onEnter); });
@@ -5203,7 +5698,7 @@ function finish(values,keep){
 }
 /* Haut-parleur : lit la phrase juste, sans le sujet entre parenthèses ni les infinitifs. */
 function spokenSentence(forms){
-  var x=capFirst(putSubject(cur.tpl,function(w){ return cur.drop?"":w; }).replace(/[\[\]]/g,"").replace(/\{(\d+)\}/g,function(_,k){ return forms[+k]; }).replace(/\s+/g," ").trim().replace(/([.!?]\s+)([a-zàâèéêëìîïôòùûç])/g,function(_,p,c){ return p+c.toUpperCase(); }));
+  var x=capFirst(putSubject(cur.tpl,function(w){ return cur.drop?"":w; }).replace(/[\[\]]|\u0002[^\u0003]*\u0003/g,"").replace(/\{(\d+)\}/g,function(_,k){ return forms[+k]; }).replace(/\s+/g," ").trim().replace(/([.!?]\s+)([a-zàâèéêëìîïôòùûç])/g,function(_,p,c){ return p+c.toUpperCase(); }));
   return PK.tidy?PK.tidy(x):x;
 }
 function addSpeaker(forms){
@@ -5290,13 +5785,13 @@ function mastery(gp){
 }
 function showMastery(){
   document.querySelectorAll("#exroot .mast").forEach(function(el){
-    var m=mastery(el.getAttribute("data-m")+LV_KEY[level]), col=m.pct>=80?"#1f9d55":(m.pct>=50?"#e08a1e":"#d64550");
+    var m=mastery(el.getAttribute("data-m")+LV_KEY[level]), col=!m.n?["","#e6eaee"]:(m.pct>=80?["#1f9d55","#c9ecd6"]:(m.pct>=50?["#e08a1e","#fbe0b8"]:["#d64550","#f8cfd3"]));   // fond : teinte pâle de la barre, gris si le sujet n'a pas été travaillé
     el.className="mast"+(m.n<5?" few":"");
     el.title=m.n?U.mast_title(m.pct,m.n):U.mast_none(level);
-    el.innerHTML="<span class='mbar' aria-hidden='true'><i style='width:"+m.pct+"%;background:"+col+"'></i></span><span class='mpct'>"+(m.n?m.pct+"&nbsp;%":"–")+"</span>";
+    el.innerHTML="<span class='mbar' aria-hidden='true' style='background:"+col[1]+"'>"+"<i style='width:"+m.pct+"%;background:"+col[0]+"'></i></span><span class='mpct'>"+(m.n?m.pct+"&nbsp;%":"–")+"</span>";
   });
 }
-function openMenu(){ $("mast-lv").textContent=level?U.mast+U.levels[level].toLowerCase():""; showMastery(); wantRev=revision; menuBoxes().forEach(function(b){ var c=b.getAttribute("data-gp"); b.checked=(selMode==="all")||!!selSet[c]; }); syncMenu(); showMenu(true); }
+function openMenu(){ $("mast-lv").innerHTML=U.mast_col+(level?"<br>"+U.levels[level].toLowerCase():""); showMastery(); wantRev=revision; menuBoxes().forEach(function(b){ var c=b.getAttribute("data-gp"); b.checked=(selMode==="all")||!!selSet[c]; }); syncMenu(); showMenu(true); }
 function closeAny(){ if(lvOpen) showLevels(false); else closeMenu(); }
 function selKey(){ return (revision?"R:":"")+(selMode==="all"?"all":selArray().join()); }
 function closeMenu(){
